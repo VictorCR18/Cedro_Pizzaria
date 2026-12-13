@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-yellow: #FFD700;
+    --color-black: #1A1A1A;
+    --color-white: #FFFFFF;
+    --color-red: #D32F2F;
+  }
+
+  * {
+    @apply border-gray-200;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  body {
+    @apply bg-white text-kaleo-black font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    @apply bg-kaleo-yellow/30 text-kaleo-black;
+  }
+
+  :focus-visible {
+    outline: 3px solid #FFD700;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #1A1A1A;
+  }
+
+  /* Scrollbar personalizada */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
+
+@layer components {
+  .container-main {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-24 lg:py-32;
+  }
+
+  .section-sm {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  /* Botões */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-body font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-kaleo-yellow text-kaleo-black hover:bg-kaleo-yellow-hover active:scale-[0.98] focus-visible:ring-kaleo-yellow;
+  }
+
+  .btn-secondary {
+    @apply btn bg-kaleo-black text-white hover:bg-kaleo-black-light active:scale-[0.98] focus-visible:ring-kaleo-black;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-kaleo-black text-kaleo-black hover:bg-kaleo-black hover:text-white active:scale-[0.98] focus-visible:ring-kaleo-black;
+  }
+
+  .btn-ghost {
+    @apply btn text-kaleo-black hover:bg-gray-100 active:scale-[0.98] focus-visible:ring-gray-400;
+  }
+
+  .btn-danger {
+    @apply btn bg-kaleo-red text-white hover:bg-kaleo-red-light active:scale-[0.98] focus-visible:ring-kaleo-red;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-body-sm;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4 text-body-lg;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-body placeholder:text-gray-400 transition-all duration-200 focus:border-kaleo-yellow focus:ring-2 focus:ring-kaleo-yellow/20 focus-visible:outline-none disabled:bg-gray-50 disabled:cursor-not-allowed;
+  }
+
+  .input-error {
+    @apply border-kaleo-red focus:border-kaleo-red focus:ring-kaleo-red/20;
+  }
+
+  .label {
+    @apply block mb-1.5 text-body-sm font-medium text-kaleo-black;
+  }
+
+  .error-message {
+    @apply mt-1.5 text-body-sm text-kaleo-red;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-2xl bg-white border border-gray-100 shadow-soft transition-all duration-300 hover:shadow-medium;
+  }
+
+  .card-hover {
+    @apply card hover:-translate-y-1 hover:shadow-strong;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-caption font-medium;
+  }
+
+  .badge-yellow {
+    @apply badge bg-kaleo-yellow-light text-kaleo-black;
+  }
+
+  .badge-red {
+    @apply badge bg-kaleo-red-bg text-kaleo-red;
+  }
+
+  .badge-green {
+    @apply badge bg-green-50 text-green-700;
+  }
+
+  .badge-gray {
+    @apply badge bg-gray-100 text-gray-600;
+  }
+
+  /* Skeletons */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded-xl;
+  }
+
+  .skeleton-text {
+    @apply skeleton h-4 w-full;
+  }
+
+  .skeleton-title {
+    @apply skeleton h-6 w-3/4;
+  }
+
+  .skeleton-image {
+    @apply skeleton aspect-[4/3] w-full rounded-xl;
+  }
+
+  /* Toasts via Sonner - customização */
+  :root {
+    --sonner-color-yellow: #FFD700;
+    --sonner-color-red: #D32F2F;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-in {
+    animation: fadeIn 0.3s ease-out, slideUp 0.4s ease-out;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+
+  .gradient-yellow {
+    @apply bg-gradient-to-r from-kaleo-yellow to-yellow-400;
+  }
+
+  .gradient-black {
+    @apply bg-gradient-to-r from-kaleo-black to-gray-800;
+  }
+}

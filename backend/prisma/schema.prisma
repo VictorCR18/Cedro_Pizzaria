@@ -1,0 +1,69 @@
+/// Dica: antes de rodar `prisma migrate dev`, crie a extensão pgcrypto no Neon
+/// ou rode o SQL abaixo no console do Neon:
+///   CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDENTE
+  EM_PREPARO
+  EM_ENTREGA
+  CONCLUIDO
+  CANCELADO
+}
+
+model Category {
+  id        String   @id @default(dbgenerated("gen_random_uuid()"))
+  name      String
+  type      String   // "PIZZA" | "SORVETE" | "BEBIDA"
+  slug      String   @unique
+  products  Product[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
+  name        String
+  description String
+  price       Decimal  @db.Decimal(10, 2)
+  imageUrl    String?
+  categoryId  String
+  isAvailable Boolean  @default(true)
+  category    Category @relation(fields: [categoryId], references: [id])
+  orderItems  OrderItem[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Order {
+  id           String      @id @default(dbgenerated("gen_random_uuid()"))
+  customerName String
+  customerPhone String
+  address      String
+  paymentMethod String     // PIX | CARTAO_ENTREGA | DINHEIRO
+  total        Decimal     @db.Decimal(10, 2)
+  status       OrderStatus @default(PENDENTE)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  items        OrderItem[]
+}
+
+model OrderItem {
+  id         String   @id @default(dbgenerated("gen_random_uuid()"))
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id])
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id])
+  quantity   Int
+  observation String?
+  price      Decimal  @db.Decimal(10, 2) // preço unitário congelado no momento do pedido
+  createdAt  DateTime @default(now())
+}

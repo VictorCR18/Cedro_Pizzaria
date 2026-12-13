@@ -1,0 +1,193 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '../ui/Button';
+import { Input } from '../ui/Input';
+import { ImageUpload } from './ImageUpload';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/Select';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../ui/Dialog';
+import { productSchema, type ProductFormData } from '../../lib/validations';
+import { api } from '../../services/api';
+import { toast } from 'sonner';
+import type { Product, Category } from '../../types';
+
+interface ProductFormProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSuccess: () => void;
+  product?: Product | null;
+  categories: Category[];
+}
+
+export function ProductForm({ isOpen, onClose, onSuccess, product, categories }: ProductFormProps) {
+  const isEditing = !!product;
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<ProductFormData>({
+    resolver: zodResolver(productSchema),
+    defaultValues: {
+      name: '',
+      description: '',
+      price: 0,
+      imageUrl: '',
+      categoryId: '',
+      isAvailable: true,
+    },
+  });
+
+  const imageUrl = watch('imageUrl');
+
+  // Preenche formulário ao editar
+  useEffect(() => {
+    if (product) {
+      reset({
+        name: product.name,
+        description: product.description,
+        price: product.price,
+        imageUrl: product.imageUrl ?? '',
+        categoryId: product.categoryId,
+        isAvailable: product.isAvailable,
+      });
+    } else {
+      reset({
+        name: '',
+        description: '',
+        price: 0,
+        imageUrl: '',
+        categoryId: '',
+        isAvailable: true,
+      });
+    }
+  }, [product, reset]);
+
+  const onSubmit = async (data: ProductFormData) => {
+    try {
+      if (isEditing && product) {
+        await api.updateProduct(product.id, data);
+        toast.success('Produto atualizado com sucesso!');
+      } else {
+        await api.createProduct(data);
+        toast.success('Produto criado com sucesso!');
+      }
+      onSuccess();
+      onClose();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Erro ao salvar produto';
+      toast.error(message);
+    }
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>{isEditing ? 'Editar Produto' : 'Novo Produto'}</DialogTitle>
+        </DialogHeader>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          {/* Imagem */}
+          <div>
+            <label className="label">Imagem do produto</label>
+            <ImageUpload
+              value={imageUrl || null}
+              onChange={(url) => setValue('imageUrl', url ?? '')}
+              onRemove={() => setValue('imageUrl', '')}
+              accept="image/*"
+              maxSizeMB={5}
+            />
+          </div>
+
+          {/* Nome */}
+          <Input
+            label="Nome *"
+            placeholder="Ex: Pizza Margherita"
+            error={errors.name?.message}
+            {...register('name')}
+            autoComplete="off"
+          />
+
+          {/* Descrição */}
+          <div className="space-y-1.5">
+            <label className="label">Descrição *</label>
+            <textarea
+              {...register('description')}
+              className="input min-h-[100px] resize-y"
+              placeholder="Descreva os ingredientes e detalhes do produto..."
+              aria-invalid={errors.description ? 'true' : 'false'}
+            />
+            {errors.description && (
+              <p className="error-message" role="alert">{errors.description.message}</p>
+            )}
+          </div>
+
+          {/* Preço e Categoria */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Preço (R$) *"
+              type="number"
+              step="0.01"
+              min="0.01"
+              max="9999.99"
+              placeholder="29.90"
+              error={errors.price?.message}
+              {...register('price', { valueAsNumber: true })}
+            />
+            <div>
+              <label className="label">Categoria *</label>
+              <Select
+                onValueChange={(value) => setValue('categoryId', value)}
+                value={watch('categoryId')}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Selecione uma categoria" />
+                </SelectTrigger>
+                <SelectContent>
+                  {categories.map((cat) => (
+                    <SelectItem key={cat.id} value={cat.id}>
+                      {cat.name} ({cat.type})
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {errors.categoryId && (
+                <p className="error-message" role="alert">{errors.categoryId.message}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Disponibilidade */}
+          <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+            <input
+              type="checkbox"
+              id="isAvailable"
+              {...register('isAvailable')}
+              className="h-5 w-5 rounded border-gray-300 text-kaleo-yellow focus:ring-kaleo-yellow"
+            />
+            <label htmlFor="isAvailable" className="font-medium text-gray-700 cursor-pointer">
+              Produto disponível no cardápio
+            </label>
+          </div>
+
+          {/* Actions */}
+          <DialogFooter>
+            <Button type="button" variant="ghost" onClick={onClose}>
+              Cancelar
+            </Button>
+            <Button type="submit" isLoading={isSubmitting} disabled={isSubmitting}>
+              {isEditing ? 'Salvar alterações' : 'Criar produto'}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}

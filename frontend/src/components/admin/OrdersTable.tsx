@@ -1,0 +1,240 @@
+'use client';
+
+import { useState } from 'react';
+import { MoreVertical, Search, ArrowUpDown } from 'lucide-react';
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '../ui/Table';
+import { Button } from '../ui/Button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/Select';
+import { Input } from '../ui/Input';
+import { StatusBadge, getNextStatuses } from './StatusBadge';
+import { formatCurrency, formatDate } from '../../lib/utils';
+import type { Order, OrderStatus } from '../../types';
+import { api } from '../../services/api';
+import { toast } from 'sonner';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../ui/Dialog';
+
+interface OrdersTableProps {
+  orders: Order[];
+  isLoading?: boolean;
+  onRefresh: () => void;
+}
+
+const STATUS_OPTIONS: { value: OrderStatus; label: string }[] = [
+  { value: 'PENDENTE', label: 'Pendente' },
+  { value: 'EM_PREPARO', label: 'Em preparo' },
+  { value: 'EM_ENTREGA', label: 'Em entrega' },
+  { value: 'CONCLUIDO', label: 'Concluído' },
+  { value: 'CANCELADO', label: 'Cancelado' },
+];
+
+export function OrdersTable({ orders, isLoading, onRefresh }: OrdersTableProps) {
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<OrderStatus | 'all'>('all');
+  const [sortConfig, setSortConfig] = useState<{ key: keyof Order; direction: 'asc' | 'desc' }>({
+    key: 'createdAt',
+    direction: 'desc',
+  });
+  const [editingOrder, setEditingOrder] = useState<Order | null>(null);
+
+  const filteredOrders = orders
+    .filter((order) => {
+      const matchesSearch =
+        order.id.toLowerCase().includes(search.toLowerCase()) ||
+        order.customerName.toLowerCase().includes(search.toLowerCase()) ||
+        order.customerPhone.includes(search);
+      const matchesStatus = statusFilter === 'all' || order.status === statusFilter;
+      return matchesSearch && matchesStatus;
+    })
+    .sort((a, b) => {
+      const aVal = a[sortConfig.key];
+      const bVal = b[sortConfig.key];
+      if (aVal == null && bVal == null) return 0;
+      if (aVal == null) return 1;
+      if (bVal == null) return -1;
+      if (aVal < bVal) return sortConfig.direction === 'asc' ? -1 : 1;
+      if (aVal > bVal) return sortConfig.direction === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+  const handleSort = (key: keyof Order) => {
+    setSortConfig((prev) => ({
+      key,
+      direction: prev.key === key && prev.direction === 'asc' ? 'desc' : 'asc',
+    }));
+  };
+
+  const handleStatusChange = async (order: Order, newStatus: OrderStatus) => {
+    try {
+      await api.updateOrderStatus(order.id, newStatus);
+      toast.success(`Status atualizado para ${STATUS_OPTIONS.find(s => s.value === newStatus)?.label}`);
+      onRefresh();
+    } catch (error) {
+      toast.error('Erro ao atualizar status');
+    }
+  };
+
+  const nextStatuses = editingOrder ? getNextStatuses(editingOrder.status) : [];
+
+  return (
+    <div className="space-y-4">
+      {/* Toolbar */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="relative max-w-xs w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Input
+              placeholder="Buscar por ID, nome ou telefone..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-10"
+            />
+          </div>
+          <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value as OrderStatus | 'all')}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Todos os status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos</SelectItem>
+              {STATUS_OPTIONS.map((opt) => (
+                <SelectItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <Button variant="outline" size="sm" onClick={onRefresh} disabled={isLoading}>
+          <ArrowUpDown className="h-4 w-4 mr-2" />
+          Atualizar
+        </Button>
+      </div>
+
+      {/* Table */}
+      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
+        {isLoading ? (
+          <div className="p-8">
+            <div className="animate-pulse space-y-4">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <div key={i} className="h-12 bg-gray-100" />
+              ))}
+            </div>
+          </div>
+        ) : filteredOrders.length === 0 ? (
+          <div className="p-12 text-center">
+            <p className="text-gray-500">Nenhum pedido encontrado</p>
+          </div>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-36 cursor-pointer" onClick={() => handleSort('id')}>
+                  Pedido <ArrowUpDown className="h-4 w-4 inline ml-1" />
+                </TableHead>
+                <TableHead className="cursor-pointer" onClick={() => handleSort('customerName')}>
+                  Cliente <ArrowUpDown className="h-4 w-4 inline ml-1" />
+                </TableHead>
+                <TableHead>Itens</TableHead>
+                <TableHead className="cursor-pointer" onClick={() => handleSort('total')}>
+                  Total <ArrowUpDown className="h-4 w-4 inline ml-1" />
+                </TableHead>
+                <TableHead className="cursor-pointer" onClick={() => handleSort('status')}>
+                  Status <ArrowUpDown className="h-4 w-4 inline ml-1" />
+                </TableHead>
+                <TableHead className="cursor-pointer" onClick={() => handleSort('createdAt')}>
+                  Data <ArrowUpDown className="h-4 w-4 inline ml-1" />
+                </TableHead>
+                <TableHead className="w-48">Pagamento</TableHead>
+                <TableHead className="w-48">Ações</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filteredOrders.map((order) => (
+                <TableRow key={order.id}>
+                  <TableCell className="font-mono text-body-sm font-medium">
+                    #{order.id.slice(0, 8).toUpperCase()}
+                  </TableCell>
+                  <TableCell>
+                    <div>
+                      <p className="font-medium text-kaleo-black">{order.customerName}</p>
+                      <p className="text-body-sm text-gray-500">{order.customerPhone}</p>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-body-sm text-gray-600">
+                    {order.items.length} item{order.items.length !== 1 ? 's' : ''}
+                  </TableCell>
+                  <TableCell className="font-semibold text-kaleo-black">
+                    {formatCurrency(order.total)}
+                  </TableCell>
+                  <TableCell>
+                    <StatusBadge status={order.status} />
+                  </TableCell>
+                  <TableCell className="text-body-sm text-gray-600">
+                    {formatDate(order.createdAt)}
+                  </TableCell>
+                  <TableCell className="text-body-sm text-gray-600 capitalize">
+                    {order.paymentMethod.replace('_', ' ').toLowerCase()}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setEditingOrder(order)}
+                        aria-label={`Alterar status do pedido ${order.id}`}
+                      >
+                        <MoreVertical className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
+      </div>
+
+      {/* Status Change Dialog */}
+      <Dialog open={!!editingOrder} onOpenChange={(open) => !open && setEditingOrder(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Alterar status do pedido #{editingOrder?.id.slice(0, 8).toUpperCase()}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <p className="text-body text-gray-600">
+              Status atual:{' '}
+              <span className="font-semibold text-kaleo-black">{editingOrder?.status}</span>
+            </p>
+            <p className="text-body-sm text-gray-500">
+              Selecione o novo status:
+            </p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {nextStatuses.map((status) => (
+                <Button
+                  key={status}
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => handleStatusChange(editingOrder!, status)}
+                >
+                  {STATUS_OPTIONS.find(s => s.value === status)?.label}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setEditingOrder(null)}>
+              Cancelar
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
