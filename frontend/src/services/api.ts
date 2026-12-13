@@ -9,7 +9,7 @@ import type {
   CreateOrderInput,
 } from '../types';
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3333/api';
+const API_URL = import.meta.env.VITE_API_URL ?? '/api';
 
 class ApiClient {
   private client: AxiosInstance;
