@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import multer from 'multer';
 import { authRequired } from '../middleware/auth';
-import { uploadImage } from '../services/cloudflare';
+import { uploadImage } from '../services/r2';
 import { AppError } from '../middleware/errorHandler';
 
 const router = Router();

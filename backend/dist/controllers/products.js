@@ -7,7 +7,7 @@ exports.updateProduct = updateProduct;
 exports.deleteProduct = deleteProduct;
 const prisma_1 = require("../lib/prisma");
 const errorHandler_1 = require("../middleware/errorHandler");
-const cloudflare_1 = require("../services/cloudflare");
+const r2_1 = require("../services/r2");
 async function listProducts(req, res) {
     const { categoryId, categoryType, isAvailable, search, page = 1, limit = 20 } = req.query;
     const where = {};
@@ -82,13 +82,10 @@ async function updateProduct(req, res) {
         if (!category)
             throw new errorHandler_1.AppError('Categoria não encontrada', 404);
     }
-    // Se a imagem mudou, deleta a antiga do Cloudflare
+    // Se a imagem mudou, deleta a antiga do R2 quando ela pertence a este bucket.
     if (data.imageUrl !== undefined && data.imageUrl !== product.imageUrl && product.imageUrl) {
         try {
-            const oldImageId = product.imageUrl.split('/').filter(Boolean).pop();
-            if (oldImageId && !oldImageId.includes('.')) {
-                await (0, cloudflare_1.deleteImage)(oldImageId);
-            }
+            await (0, r2_1.deleteImage)(product.imageUrl);
         }
         catch (error) {
             console.warn('Falha ao deletar imagem antiga:', error);
@@ -107,13 +104,10 @@ async function deleteProduct(req, res) {
     const product = await prisma_1.prisma.product.findUnique({ where: { id } });
     if (!product)
         throw new errorHandler_1.AppError('Produto não encontrado', 404);
-    // Deleta imagem do Cloudflare se existir
+    // Deleta a imagem do R2 se ela pertencer a este bucket.
     if (product.imageUrl) {
         try {
-            const imageId = product.imageUrl.split('/').filter(Boolean).pop();
-            if (imageId && !imageId.includes('.')) {
-                await (0, cloudflare_1.deleteImage)(imageId);
-            }
+            await (0, r2_1.deleteImage)(product.imageUrl);
         }
         catch (error) {
             console.warn('Falha ao deletar imagem do produto:', error);

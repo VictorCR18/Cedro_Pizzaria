@@ -6,7 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const multer_1 = __importDefault(require("multer"));
 const auth_1 = require("../middleware/auth");
-const cloudflare_1 = require("../services/cloudflare");
+const r2_1 = require("../services/r2");
 const errorHandler_1 = require("../middleware/errorHandler");
 const router = (0, express_1.Router)();
 // Configuração do multer para upload em memória
@@ -28,7 +28,7 @@ router.post('/', auth_1.authRequired, upload.single('file'), async (req, res) =>
         return res.status(400).json({ error: 'Nenhum arquivo enviado' });
     }
     try {
-        const result = await (0, cloudflare_1.uploadImage)(req.file.buffer, req.file.originalname, req.file.mimetype);
+        const result = await (0, r2_1.uploadImage)(req.file.buffer, req.file.originalname, req.file.mimetype);
         res.status(201).json(result);
     }
     catch (error) {
