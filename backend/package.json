@@ -4,6 +4,7 @@
   "private": true,
   "description": "API da Kaleo Pizzaria - Delivery",
   "scripts": {
+    "postinstall": "prisma generate",
     "dev": "tsx watch src/server.ts",
     "build": "tsc && prisma generate",
     "start": "node dist/src/server.js",
