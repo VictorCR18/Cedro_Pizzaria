@@ -308,7 +308,7 @@ O arquivo `vercel.json` configura o frontend Vite e o backend Express como servi
 
 Antes do deploy:
 
-1. Configure `DATABASE_URL`, `JWT_SECRET` e as variaveis opcionais do R2 no projeto da Vercel.
-2. Defina `VITE_API_URL` apontando para a URL publica da API.
-3. Execute as migracoes do Prisma no banco de producao.
-4. Confirme que `https://kaleopizzaria.vercel.app` esta autorizado no CORS do backend.
+1. Configure `DATABASE_URL`, `JWT_SECRET` e uma `ADMIN_PASSWORD` forte e exclusiva no ambiente de producao da Vercel. Adicione as variaveis do R2 se o upload de imagens for usado.
+2. O frontend usa `/api` no mesmo dominio; o `vercel.json` encaminha as chamadas para o servico Express.
+3. Execute as migracoes do Prisma no banco de producao antes de habilitar o recebimento de pedidos.
+4. Verifique a publicacao em `https://kaleopizzaria.vercel.app`, incluindo o frontend, `/health` e uma rota publica `/api`.
