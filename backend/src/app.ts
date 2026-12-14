@@ -1,3 +1,4 @@
+import 'express-async-errors';
 import express, { Application } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -26,3 +27,5 @@ app.use('/api', routes);
 
 // Middleware global de erros (deve ser o último)
 app.use(errorHandler);
+
+export default app;
