@@ -3,12 +3,7 @@
   "services": {
     "backend": {
       "root": "backend",
-      "framework": "express",
-      "functions": {
-        "src/app.ts": {
-          "includeFiles": "node_modules/express-async-errors/**"
-        }
-      }
+      "framework": "express"
     },
     "frontend": {
       "root": "frontend",

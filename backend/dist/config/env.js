@@ -13,12 +13,17 @@ for (const key of required) {
         throw new Error(`Variável de ambiente obrigatória não definida: ${key}`);
     }
 }
+const nodeEnv = (process.env.NODE_ENV ?? 'development');
+const adminPassword = process.env.ADMIN_PASSWORD ?? 'kaleo2024';
+if (nodeEnv === 'production' && adminPassword === 'kaleo2024') {
+    throw new Error('Defina uma ADMIN_PASSWORD exclusiva para o ambiente de produção.');
+}
 exports.env = {
     PORT: Number(process.env.PORT ?? 3333),
-    NODE_ENV: (process.env.NODE_ENV ?? 'development'),
+    NODE_ENV: nodeEnv,
     DATABASE_URL: process.env.DATABASE_URL,
     JWT_SECRET: process.env.JWT_SECRET,
-    ADMIN_PASSWORD: process.env.ADMIN_PASSWORD ?? 'kaleo2024',
+    ADMIN_PASSWORD: adminPassword,
     CLOUDFLARE_R2_ENDPOINT: process.env.CLOUDFLARE_R2_ENDPOINT ?? '',
     CLOUDFLARE_R2_ACCESS_KEY_ID: process.env.CLOUDFLARE_R2_ACCESS_KEY_ID ?? '',
     CLOUDFLARE_R2_SECRET_ACCESS_KEY: process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY ?? '',
