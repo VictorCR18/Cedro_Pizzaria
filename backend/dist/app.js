@@ -13,7 +13,12 @@ const routes_1 = __importDefault(require("./routes"));
 exports.app = (0, express_1.default)();
 // Segurança
 exports.app.use((0, helmet_1.default)());
-exports.app.use((0, cors_1.default)());
+exports.app.use((0, cors_1.default)({
+    origin: [
+        'http://localhost:5173',
+        'https://kaleopizzaria.vercel.app',
+    ],
+}));
 exports.app.use(express_1.default.json({ limit: '2mb' }));
 // Health check
 exports.app.get('/health', (_req, res) => {
