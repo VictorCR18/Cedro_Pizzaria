@@ -13,6 +13,7 @@ import { productSchema, type ProductFormData } from '../../lib/validations';
 import { api } from '../../services/api';
 import { toast } from 'sonner';
 import type { Product, Category } from '../../types';
+import { getErrorMessage } from '../../lib/utils';
 
 interface ProductFormProps {
   isOpen: boolean;
@@ -113,7 +114,7 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
           <Input
             label="Nome *"
             placeholder="Ex: Pizza Margherita"
-            error={errors.name?.message}
+            error={errors.name ? getErrorMessage(errors.name.message, 'Nome inválido') : undefined}
             {...register('name')}
             autoComplete="off"
           />
@@ -129,7 +130,7 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
               aria-invalid={errors.description ? 'true' : 'false'}
             />
             {errors.description && (
-              <p className="error-message" role="alert">{errors.description.message}</p>
+              <p className="error-message" role="alert">{getErrorMessage(errors.description.message, 'Descrição inválida')}</p>
             )}
           </div>
 
@@ -142,7 +143,7 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
               min="0.01"
               max="9999.99"
               placeholder="29.90"
-              error={errors.price?.message}
+              error={errors.price ? getErrorMessage(errors.price.message, 'Preço inválido') : undefined}
               {...register('price', { valueAsNumber: true })}
             />
             <div>
@@ -169,7 +170,7 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
                 </p>
               )}
               {errors.categoryId && (
-                <p className="error-message" role="alert">{errors.categoryId.message}</p>
+                <p className="error-message" role="alert">{getErrorMessage(errors.categoryId.message, 'Selecione uma categoria')}</p>
               )}
             </div>
           </div>

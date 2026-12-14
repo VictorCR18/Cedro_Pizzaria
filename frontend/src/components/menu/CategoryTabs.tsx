@@ -25,7 +25,9 @@ const CATEGORY_LABELS: Record<CategoryType, string> = {
 
 export function CategoryTabs({ categories, activeCategory, onChange }: CategoryTabsProps) {
   // Filtra apenas categorias que têm produtos
-  const availableCategories = categories.filter((c) => (c._count?.products ?? 0) > 0);
+  const availableCategories = Array.isArray(categories)
+    ? categories.filter((c) => (c._count?.products ?? 0) > 0)
+    : [];
 
   return (
     <div className="sticky top-16 z-40 -mx-4 bg-gray-100 px-4 py-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" aria-label="Categorias do cardápio">

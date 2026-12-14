@@ -91,18 +91,18 @@ Requisitos recomendados:
 - Banco PostgreSQL, como Neon
 - Conta Cloudflare R2, opcional para usar imagens hospedadas
 
-Copie os arquivos de exemplo e informe os valores do seu ambiente:
+Copie o arquivo de exemplo e informe os valores do ambiente local:
 
 ```bash
 cp .env.example .env
-cp frontend/.env.example frontend/.env
+cp frontend/.env.example frontend/.env.development
 ```
 
 No Windows PowerShell, use:
 
 ```powershell
 Copy-Item .env.example .env
-Copy-Item frontend/.env.example frontend/.env
+Copy-Item frontend/.env.example frontend/.env.development
 ```
 
 ### Variaveis do backend

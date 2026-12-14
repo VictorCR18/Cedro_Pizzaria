@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { categorySchema, type CategoryFormData } from '../../lib/validations';
 import { api } from '../../services/api';
 import type { Category, CategoryType } from '../../types';
+import { getErrorMessage } from '../../lib/utils';
 
 interface CategoryFormProps {
   isOpen: boolean;
@@ -104,7 +105,7 @@ export function CategoryForm({ isOpen, onClose, onSuccess, category }: CategoryF
           <Input
             label="Nome *"
             placeholder="Ex: Pizzas doces"
-            error={errors.name?.message}
+            error={errors.name ? getErrorMessage(errors.name.message, 'Nome inválido') : undefined}
             {...register('name')}
             autoComplete="off"
           />
@@ -123,12 +124,12 @@ export function CategoryForm({ isOpen, onClose, onSuccess, category }: CategoryF
                 <SelectItem value="BEBIDA">Bebida</SelectItem>
               </SelectContent>
             </Select>
-            {errors.type && <p className="error-message" role="alert">{errors.type.message}</p>}
+            {errors.type && <p className="error-message" role="alert">{getErrorMessage(errors.type.message, 'Tipo inválido')}</p>}
           </div>
           <Input
             label="Slug *"
             placeholder="exemplo-de-categoria"
-            error={errors.slug?.message}
+            error={errors.slug ? getErrorMessage(errors.slug.message, 'Slug inválido') : undefined}
             {...register('slug')}
             autoComplete="off"
           />

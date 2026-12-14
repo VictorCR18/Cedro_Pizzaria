@@ -86,7 +86,7 @@ class ApiClient {
   // Categories
   async getCategories(): Promise<Category[]> {
     const { data } = await this.client.get<Category[]>('/categories');
-    return data;
+    return Array.isArray(data) ? data : [];
   }
 
   async getCategory(id: string): Promise<Category> {

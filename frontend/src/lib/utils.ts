@@ -4,6 +4,29 @@ export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
 }
 
+export function getErrorMessage(error: unknown, fallback = 'Erro inesperado'): string {
+  if (typeof error === 'string') return error;
+  if (error instanceof Error) return error.message;
+
+  if (typeof error === 'object' && error !== null) {
+    const record = error as Record<string, unknown>;
+
+    if (typeof record.message === 'string') return record.message;
+    if (typeof record.error === 'string') return record.error;
+
+    if (typeof record.response === 'object' && record.response !== null) {
+      const response = record.response as Record<string, unknown>;
+      if (typeof response.data === 'object' && response.data !== null) {
+        const data = response.data as Record<string, unknown>;
+        if (typeof data.error === 'string') return data.error;
+        if (typeof data.message === 'string') return data.message;
+      }
+    }
+  }
+
+  return fallback;
+}
+
 export function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',

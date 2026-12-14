@@ -11,7 +11,7 @@ import { checkoutSchema, type CheckoutFormData } from '../../lib/validations';
 import { useCart } from '../../hooks/useCart';
 import { api } from '../../services/api';
 import { toast } from 'sonner';
-import { formatCurrency } from '../../lib/utils';
+import { formatCurrency, getErrorMessage } from '../../lib/utils';
 
 interface CheckoutFormProps {
   onSuccess?: () => void;
@@ -81,7 +81,7 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
 
       onSuccess?.();
     } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : 'Erro ao processar pedido';
+      const message = getErrorMessage(error, 'Erro ao processar pedido');
       toast.error('Erro no pedido', { description: message });
     }
   };
@@ -200,7 +200,9 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
           onChange={(value) => setValue('paymentMethod', value, { shouldValidate: true })}
         />
         {errors.paymentMethod && (
-          <p className="error-message" role="alert">{errors.paymentMethod.message}</p>
+          <p className="error-message" role="alert">
+            {getErrorMessage(errors.paymentMethod.message, 'Selecione uma forma de pagamento')}
+          </p>
         )}
       </motion.section>
 

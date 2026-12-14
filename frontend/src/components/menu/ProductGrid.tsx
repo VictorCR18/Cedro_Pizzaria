@@ -16,7 +16,7 @@ interface ProductGridProps {
 export function ProductGrid({ products, isLoading, onAddToCart, onViewDetails, emptyMessage = 'Nenhum produto encontrado' }: ProductGridProps) {
   // Produtos disponíveis
   const availableProducts = useMemo(
-    () => products.filter((p) => p.isAvailable),
+    () => Array.isArray(products) ? products.filter((p) => p.isAvailable) : [],
     [products]
   );
 

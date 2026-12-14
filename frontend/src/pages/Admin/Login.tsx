@@ -11,6 +11,7 @@ import { Button } from '../../components/ui/Button';
 import { loginSchema, type LoginFormData } from '../../lib/validations';
 import { useAuth } from '../../hooks/useAuth';
 import { toast } from 'sonner';
+import { getErrorMessage } from '../../lib/utils';
 
 export function AdminLogin() {
   const { login } = useAuth();
@@ -34,10 +35,8 @@ export function AdminLogin() {
       navigate('/admin', { replace: true });
     } catch (error) {
       const message = isAxiosError<{ error?: string }>(error)
-        ? error.response?.data?.error ?? 'Não foi possível entrar. Tente novamente.'
-        : error instanceof Error
-          ? error.message
-          : 'Não foi possível entrar. Tente novamente.';
+        ? getErrorMessage(error, 'Não foi possível entrar. Tente novamente.')
+        : getErrorMessage(error, 'Não foi possível entrar. Tente novamente.');
       toast.error(message);
     } finally {
       setIsLoading(false);
@@ -145,7 +144,7 @@ export function AdminLogin() {
                 </div>
                 {errors.password && (
                   <p id="admin-password-error" className="mt-2 text-sm text-red-300" role="alert">
-                    {errors.password.message}
+                    {getErrorMessage(errors.password.message, 'Senha inválida')}
                   </p>
                 )}
               </div>
