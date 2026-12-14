@@ -32,27 +32,29 @@ export function CartDrawer() {
     <AnimatePresence>
       {/* Overlay */}
       <motion.div
+        key="cart-overlay"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={closeCart}
-        className="fixed inset-0 bg-black/50 z-50 lg:hidden"
+        className="fixed inset-0 bg-black/50 z-50"
         aria-hidden="true"
       />
 
       {/* Drawer */}
       <motion.aside
+        key="cart-drawer"
         initial={{ x: '100%' }}
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 flex flex-col shadow-strong lg:relative lg:max-w-none lg:w-auto lg:shadow-none lg:bg-transparent"
+        className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 flex flex-col shadow-strong"
         role="dialog"
         aria-modal="true"
         aria-label="Carrinho de compras"
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-100 sticky top-0 bg-white z-10 lg:hidden">
+        <div className="flex items-center justify-between p-4 border-b border-gray-100 sticky top-0 bg-white z-10">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-kaleo-yellow/10">
               <ShoppingCart className="h-6 w-6 text-kaleo-yellow" aria-hidden="true" />

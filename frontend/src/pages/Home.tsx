@@ -15,12 +15,12 @@ import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { Container } from '../components/layout/Container';
 import { SkeletonProductGrid } from '../components/ui/Skeleton';
-import type { CategoryType } from '../types';
+import type { CategoryType, Product } from '../types';
 
 export function Home() {
   const { data: categories = [], isLoading: categoriesLoading } = useCategories();
   const [activeCategory, setActiveCategory] = useState<CategoryType | 'all'>('all');
-  const [selectedProduct, setSelectedProduct] = useState<{ product: any; onClose: () => void } | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<{ product: Product; onClose: () => void } | null>(null);
 
   const { data: productsData, isLoading: productsLoading } = useProducts({
     categoryType: activeCategory !== 'all' ? activeCategory : undefined,
@@ -31,11 +31,11 @@ export function Home() {
   const products = productsData?.data ?? [];
   const { addItem } = useCart();
 
-  const handleAddToCart = (product: any) => {
-    addItem(product);
+  const handleAddToCart = (product: Product, quantity = 1, observation = '') => {
+    addItem(product, quantity, observation);
   };
 
-  const handleViewDetails = (product: any) => {
+  const handleViewDetails = (product: Product) => {
     setSelectedProduct({
       product,
       onClose: () => setSelectedProduct(null),
@@ -226,10 +226,7 @@ export function Home() {
           product={selectedProduct.product}
           isOpen={true}
           onClose={selectedProduct.onClose}
-          onAddToCart={(product) => {
-            handleAddToCart(product);
-            selectedProduct.onClose();
-          }}
+          onAddToCart={handleAddToCart}
         />
       )}
 

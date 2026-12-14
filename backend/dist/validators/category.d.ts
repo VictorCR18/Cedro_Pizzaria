@@ -48,22 +48,22 @@ export declare const updateCategorySchema: z.ZodObject<{
         id: string;
     }>;
 }, "strip", z.ZodTypeAny, {
-    params: {
-        id: string;
-    };
     body: {
         type?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
         name?: string | undefined;
         slug?: string | undefined;
+    };
+    params: {
+        id: string;
     };
 }, {
-    params: {
-        id: string;
-    };
     body: {
         type?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
         name?: string | undefined;
         slug?: string | undefined;
+    };
+    params: {
+        id: string;
     };
 }>;
 export declare const categoryParamsSchema: z.ZodObject<{

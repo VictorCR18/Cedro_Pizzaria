@@ -8,7 +8,6 @@ import { Button } from '../../components/ui/Button';
 import { StatsCards } from '../../components/admin/StatsCards';
 import { SalesChart } from '../../components/admin/SalesChart';
 import { OrdersTable } from '../../components/admin/OrdersTable';
-import { useAuth } from '../../hooks/useAuth';
 import { useAdminStats } from '../../hooks/useAdminStats';
 import { useOrders } from '../../hooks/useOrders';
 import { api } from '../../services/api';
@@ -17,17 +16,11 @@ import { cn } from '../../lib/utils';
 import type { SalesChartPoint } from '../../types';
 
 export function AdminDashboard() {
-  const { checkAuth } = useAuth();
   const { data: stats, isLoading: statsLoading, refetch: refetchStats } = useAdminStats();
   const { data: ordersResponse, isLoading: ordersLoading, refetch: refetchOrders } = useOrders({ limit: 10 });
   const orders = ordersResponse?.data ?? [];
   const [chartData, setChartData] = useState<SalesChartPoint[]>([]);
   const [chartLoading, setChartLoading] = useState(true);
-
-  // Verifica auth ao montar
-  useEffect(() => {
-    checkAuth();
-  }, [checkAuth]);
 
   // Carrega gráfico
   useEffect(() => {
@@ -50,10 +43,6 @@ export function AdminDashboard() {
     setChartData(data);
     toast.success('Dados atualizados');
   };
-
-  if (!checkAuth()) {
-    return null; // Será redirecionado pelo ProtectedRoute
-  }
 
   return (
     <div className="space-y-8">
@@ -183,6 +172,7 @@ export function AdminDashboard() {
           orders={orders}
           isLoading={ordersLoading}
           onRefresh={handleRefresh}
+          showRefresh={false}
         />
       </motion.div>
     </div>

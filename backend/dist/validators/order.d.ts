@@ -85,18 +85,18 @@ export declare const updateOrderStatusSchema: z.ZodObject<{
         id: string;
     }>;
 }, "strip", z.ZodTypeAny, {
-    params: {
-        id: string;
-    };
     body: {
         status: "PENDENTE" | "EM_PREPARO" | "EM_ENTREGA" | "CONCLUIDO" | "CANCELADO";
+    };
+    params: {
+        id: string;
     };
 }, {
-    params: {
-        id: string;
-    };
     body: {
         status: "PENDENTE" | "EM_PREPARO" | "EM_ENTREGA" | "CONCLUIDO" | "CANCELADO";
+    };
+    params: {
+        id: string;
     };
 }>;
 export declare const orderParamsSchema: z.ZodObject<{

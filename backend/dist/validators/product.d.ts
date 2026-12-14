@@ -72,9 +72,6 @@ export declare const updateProductSchema: z.ZodObject<{
         id: string;
     }>;
 }, "strip", z.ZodTypeAny, {
-    params: {
-        id: string;
-    };
     body: {
         name?: string | undefined;
         isAvailable?: boolean | undefined;
@@ -82,11 +79,11 @@ export declare const updateProductSchema: z.ZodObject<{
         price?: number | undefined;
         imageUrl?: string | null | undefined;
         categoryId?: string | undefined;
+    };
+    params: {
+        id: string;
     };
 }, {
-    params: {
-        id: string;
-    };
     body: {
         name?: string | undefined;
         isAvailable?: boolean | undefined;
@@ -94,6 +91,9 @@ export declare const updateProductSchema: z.ZodObject<{
         price?: number | undefined;
         imageUrl?: string | null | undefined;
         categoryId?: string | undefined;
+    };
+    params: {
+        id: string;
     };
 }>;
 export declare const productParamsSchema: z.ZodObject<{
@@ -117,7 +117,7 @@ export declare const productQuerySchema: z.ZodObject<{
     query: z.ZodObject<{
         categoryId: z.ZodOptional<z.ZodString>;
         categoryType: z.ZodOptional<z.ZodEnum<["PIZZA", "SORVETE", "BEBIDA"]>>;
-        isAvailable: z.ZodOptional<z.ZodBoolean>;
+        isAvailable: z.ZodOptional<z.ZodEffects<z.ZodEnum<["true", "false"]>, boolean, "true" | "false">>;
         search: z.ZodOptional<z.ZodString>;
         page: z.ZodDefault<z.ZodNumber>;
         limit: z.ZodDefault<z.ZodNumber>;
@@ -130,7 +130,7 @@ export declare const productQuerySchema: z.ZodObject<{
         categoryType?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
     }, {
         search?: string | undefined;
-        isAvailable?: boolean | undefined;
+        isAvailable?: "true" | "false" | undefined;
         categoryId?: string | undefined;
         categoryType?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
         page?: number | undefined;
@@ -148,7 +148,7 @@ export declare const productQuerySchema: z.ZodObject<{
 }, {
     query: {
         search?: string | undefined;
-        isAvailable?: boolean | undefined;
+        isAvailable?: "true" | "false" | undefined;
         categoryId?: string | undefined;
         categoryType?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
         page?: number | undefined;

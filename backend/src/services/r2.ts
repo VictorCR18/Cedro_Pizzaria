@@ -145,7 +145,7 @@ export async function uploadImage(
 
   return prisma.$transaction(async (transaction) => {
     // Serialize app uploads across instances so concurrent requests cannot exceed the quota.
-    await transaction.$queryRaw`SELECT pg_advisory_xact_lock(743109201, 10)`;
+    await transaction.$queryRaw`SELECT pg_advisory_xact_lock(743109201, 10) IS NULL`;
 
     const usedBytes = await getBucketUsageBytes(s3);
     if (usedBytes > STORAGE_LIMIT_BYTES || file.length > STORAGE_LIMIT_BYTES - usedBytes) {

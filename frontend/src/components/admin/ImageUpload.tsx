@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Upload, X, Cloud, CheckCircle } from 'lucide-react';
+import { isAxiosError } from 'axios';
 import { api } from '../../services/api';
 import { toast } from 'sonner';
 import { cn } from '../../lib/utils';
@@ -26,7 +27,6 @@ export function ImageUpload({
 }: ImageUploadProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const validateFile = useCallback((file: File): string | null => {
@@ -50,12 +50,12 @@ export function ImageUpload({
     try {
       const result = await api.uploadImage(file);
       onChange(result.url);
-      setPreviewUrl(result.url);
       toast.success('Imagem enviada com sucesso!');
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Erro ao enviar imagem';
+      const message = isAxiosError<{ error?: string }>(error)
+        ? error.response?.data?.error ?? 'Não foi possível enviar a imagem. Tente novamente.'
+        : error instanceof Error ? error.message : 'Erro ao enviar imagem';
       toast.error(message);
-      onChange(null);
     } finally {
       setIsUploading(false);
     }
@@ -91,12 +91,11 @@ export function ImageUpload({
 
   const handleRemove = () => {
     onChange(null);
-    setPreviewUrl(null);
     onRemove?.();
     toast.success('Imagem removida');
   };
 
-  const displayUrl = previewUrl ?? value;
+  const displayUrl = value;
 
   return (
     <div className="w-full">
@@ -174,7 +173,7 @@ export function ImageUpload({
               <div>
                 <p className="font-medium text-gray-700">Clique ou arraste uma imagem</p>
                 <p className="text-body-sm text-gray-500">
-                  PNG, JPG, WebP · Máx. {maxSizeMB}MB
+                  PNG, JPG, WebP, AVIF · Máx. {maxSizeMB}MB
                 </p>
               </div>
               <Upload className="h-6 w-6 text-gray-300" />

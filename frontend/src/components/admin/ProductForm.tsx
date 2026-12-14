@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { isAxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '../ui/Button';
@@ -80,7 +81,9 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
       onSuccess();
       onClose();
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Erro ao salvar produto';
+      const message = isAxiosError<{ error?: string }>(error) && error.response?.status && error.response.status < 500
+        ? error.response.data?.error ?? 'Não foi possível salvar o produto.'
+        : 'Não foi possível salvar o produto. Tente novamente.';
       toast.error(message);
     }
   };
@@ -89,7 +92,7 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] overflow-y-auto sm:w-full">
         <DialogHeader>
           <DialogTitle>{isEditing ? 'Editar Produto' : 'Novo Produto'}</DialogTitle>
         </DialogHeader>
@@ -117,8 +120,9 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
 
           {/* Descrição */}
           <div className="space-y-1.5">
-            <label className="label">Descrição *</label>
+            <label htmlFor="product-description" className="label">Descrição *</label>
             <textarea
+              id="product-description"
               {...register('description')}
               className="input min-h-[100px] resize-y"
               placeholder="Descreva os ingredientes e detalhes do produto..."
@@ -144,11 +148,12 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
             <div>
               <label className="label">Categoria *</label>
               <Select
+                disabled={categories.length === 0}
                 onValueChange={(value) => setValue('categoryId', value)}
                 value={watch('categoryId')}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Selecione uma categoria" />
+                  <SelectValue placeholder={categories.length ? 'Selecione uma categoria' : 'Nenhuma categoria disponível'} />
                 </SelectTrigger>
                 <SelectContent>
                   {categories.map((cat) => (
@@ -158,6 +163,11 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
                   ))}
                 </SelectContent>
               </Select>
+              {categories.length === 0 && (
+                <p className="mt-1.5 text-body-sm text-amber-700" role="status">
+                  Cadastre uma categoria antes de adicionar produtos ao cardápio.
+                </p>
+              )}
               {errors.categoryId && (
                 <p className="error-message" role="alert">{errors.categoryId.message}</p>
               )}

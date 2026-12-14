@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Search, Edit, Trash2, Eye, EyeOff } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AlertCircle, Edit, Eye, EyeOff, Package, Plus, RefreshCw, Search, SearchX, Trash2 } from 'lucide-react';
+import { isAxiosError } from 'axios';
 import {
   Table,
   TableHeader,
@@ -25,37 +27,60 @@ interface ProductTableProps {
   products: Product[];
   categories: Category[];
   isLoading?: boolean;
-  onRefresh: () => void;
+  isRefreshing?: boolean;
+  errorMessage?: string;
+  onRefresh: () => void | Promise<void>;
 }
 
-export function ProductTable({ products, categories, isLoading, onRefresh }: ProductTableProps) {
+export function ProductTable({
+  products,
+  categories,
+  isLoading,
+  isRefreshing,
+  errorMessage,
+  onRefresh,
+}: ProductTableProps) {
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [availabilityFilter, setAvailabilityFilter] = useState<'all' | 'available' | 'unavailable'>('all');
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [deletingProduct, setDeletingProduct] = useState<Product | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [updatingProductId, setUpdatingProductId] = useState<string | null>(null);
 
   const handleDelete = async (product: Product) => {
-    if (!confirm(`Tem certeza que deseja excluir "${product.name}"?`)) return;
+    setIsDeleting(true);
     try {
       await api.deleteProduct(product.id);
+      setDeletingProduct(null);
+      await onRefresh();
       toast.success('Produto excluído com sucesso!');
-      onRefresh();
     } catch (error) {
-      toast.error('Erro ao excluir produto');
+      const message = isAxiosError<{ error?: string }>(error) && error.response?.status && error.response.status < 500
+        ? error.response.data?.error ?? 'Não foi possível excluir o produto.'
+        : 'Não foi possível excluir o produto. Tente novamente.';
+      toast.error(message);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
   const handleToggleAvailability = async (product: Product) => {
+    setUpdatingProductId(product.id);
     try {
       await api.updateProduct(product.id, { isAvailable: !product.isAvailable });
+      await onRefresh();
       toast.success(
         product.isAvailable ? 'Produto desativado' : 'Produto ativado'
       );
-      onRefresh();
     } catch (error) {
-      toast.error('Erro ao alterar disponibilidade');
+      const message = isAxiosError<{ error?: string }>(error) && error.response?.status && error.response.status < 500
+        ? error.response.data?.error ?? 'Não foi possível alterar a disponibilidade.'
+        : 'Não foi possível alterar a disponibilidade. Tente novamente.';
+      toast.error(message);
+    } finally {
+      setUpdatingProductId(null);
     }
   };
 
@@ -71,12 +96,53 @@ export function ProductTable({ products, categories, isLoading, onRefresh }: Pro
     return matchesSearch && matchesType && matchesAvailability;
   });
 
+  const hasFilters = search.trim() !== '' || typeFilter !== 'all' || availabilityFilter !== 'all';
+  const clearFilters = () => {
+    setSearch('');
+    setTypeFilter('all');
+    setAvailabilityFilter('all');
+  };
+
+  const renderActions = (product: Product) => (
+    <div className="flex items-center justify-end gap-1">
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-9 w-9 p-0"
+        onClick={() => { setEditingProduct(product); setIsFormOpen(true); }}
+        aria-label={`Editar ${product.name}`}
+      >
+        <Edit className="h-4 w-4" />
+      </Button>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-9 w-9 p-0"
+        onClick={() => handleToggleAvailability(product)}
+        disabled={updatingProductId === product.id || isDeleting}
+        aria-label={product.isAvailable ? `Desativar ${product.name}` : `Ativar ${product.name}`}
+      >
+        {product.isAvailable ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+      </Button>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-9 w-9 p-0 text-kaleo-red hover:bg-kaleo-red-bg"
+        onClick={() => setDeletingProduct(product)}
+        disabled={isDeleting || updatingProductId === product.id}
+        aria-label={`Excluir ${product.name}`}
+      >
+        <Trash2 className="h-4 w-4" />
+      </Button>
+    </div>
+  );
+
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="flex flex-col sm:flex-row gap-3 flex-1">
-          <div className="relative flex-1 max-w-xs">
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="relative min-w-0 sm:col-span-2 lg:col-span-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
             <Input
               placeholder="Buscar por nome ou descrição..."
@@ -86,7 +152,7 @@ export function ProductTable({ products, categories, isLoading, onRefresh }: Pro
             />
           </div>
           <Select value={typeFilter} onValueChange={(value) => setTypeFilter(value)}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="Tipo" />
             </SelectTrigger>
             <SelectContent>
@@ -97,7 +163,7 @@ export function ProductTable({ products, categories, isLoading, onRefresh }: Pro
             </SelectContent>
           </Select>
           <Select value={availabilityFilter} onValueChange={(value) => setAvailabilityFilter(value as 'all' | 'available' | 'unavailable')}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="Disponibilidade" />
             </SelectTrigger>
             <SelectContent>
@@ -108,107 +174,172 @@ export function ProductTable({ products, categories, isLoading, onRefresh }: Pro
           </Select>
         </div>
 
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={onRefresh} disabled={isLoading}>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row lg:justify-end">
+          <Button
+            variant="outline"
+            onClick={() => { void onRefresh(); }}
+            disabled={isLoading || isRefreshing}
+            className="w-full sm:w-auto"
+          >
+            <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
             Atualizar
+          </Button>
+          <Button
+            onClick={() => { setEditingProduct(null); setIsFormOpen(true); }}
+            disabled={isLoading || categories.length === 0}
+            title={categories.length === 0 ? 'Cadastre uma categoria antes de criar produtos' : undefined}
+            className="w-full sm:w-auto"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Novo produto
           </Button>
         </div>
       </div>
 
       {/* Table */}
       <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
-        {isLoading ? (
-          <div className="p-8">
-            <div className="animate-pulse space-y-4">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="h-12 bg-gray-100" />
-              ))}
+        {errorMessage ? (
+          <div className="flex flex-col items-center gap-3 p-8 text-center sm:p-12" role="alert">
+            <AlertCircle className="h-9 w-9 text-kaleo-red" aria-hidden="true" />
+            <div>
+              <h2 className="font-semibold text-kaleo-black">Não foi possível carregar o catálogo</h2>
+              <p className="mt-1 text-body-sm text-gray-500">{errorMessage}</p>
             </div>
+            <Button
+              variant="outline"
+              onClick={() => { void onRefresh(); }}
+              disabled={isRefreshing}
+            >
+              Tentar novamente
+            </Button>
+          </div>
+        ) : isLoading ? (
+          <div className="space-y-3 p-4">
+            {[0, 1, 2, 3].map((item) => (
+              <div key={item} className="h-20 animate-pulse rounded-xl bg-gray-100" />
+            ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="p-12 text-center">
-            <p className="text-gray-500">Nenhum produto encontrado</p>
+          <div className="flex flex-col items-center gap-3 p-8 text-center sm:p-12">
+            {hasFilters ? (
+              <SearchX className="h-9 w-9 text-gray-400" aria-hidden="true" />
+            ) : (
+              <Package className="h-9 w-9 text-kaleo-yellow" aria-hidden="true" />
+            )}
+            <div>
+              <h2 className="font-semibold text-kaleo-black">
+                {products.length === 0 ? 'Seu cardápio ainda está vazio' : 'Nenhum produto encontrado'}
+              </h2>
+              <p className="mt-1 text-body-sm text-gray-500">
+                {products.length === 0
+                  ? 'Cadastre o primeiro produto para começar a montar o cardápio.'
+                  : 'Tente ajustar sua busca ou os filtros selecionados.'}
+              </p>
+            </div>
+            {products.length === 0 && categories.length > 0 ? (
+              <Button onClick={() => { setEditingProduct(null); setIsFormOpen(true); }}>
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                Cadastrar primeiro produto
+              </Button>
+            ) : hasFilters ? (
+              <Button variant="ghost" onClick={clearFilters}>Limpar filtros</Button>
+            ) : categories.length === 0 ? (
+              <div className="space-y-3">
+                <p className="text-body-sm text-amber-700">Cadastre uma categoria antes de adicionar produtos.</p>
+                <Link to="/admin/categories" className="btn-primary inline-flex gap-2">
+                  Cadastrar categoria
+                </Link>
+              </div>
+            ) : null}
           </div>
         ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-24">Imagem</TableHead>
-                <TableHead>Produto</TableHead>
-                <TableHead>Categoria</TableHead>
-                <TableHead className="text-right">Preço</TableHead>
-                <TableHead>Disponível</TableHead>
-                <TableHead className="w-48">Ações</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
+          <>
+            <div className="grid gap-3 p-3 sm:grid-cols-2 lg:hidden">
               {filteredProducts.map((product) => (
-                <TableRow key={product.id}>
-                  <TableCell>
+                <article key={product.id} className="rounded-xl border border-gray-100 p-3">
+                  <div className="flex gap-3">
                     {product.imageUrl ? (
                       <img
                         src={product.imageUrl}
                         alt={product.name}
-                        className="h-16 w-16 rounded-xl object-cover"
+                        className="h-20 w-20 shrink-0 rounded-lg object-cover"
                       />
                     ) : (
-                      <div className="h-16 w-16 rounded-xl bg-kaleo-yellow/10 flex items-center justify-center">
-                        <span className="text-2xl">🍕</span>
+                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-kaleo-yellow/10">
+                        <Package className="h-7 w-7 text-kaleo-yellow" aria-hidden="true" />
                       </div>
                     )}
-                  </TableCell>
-                  <TableCell>
-                    <div>
-                      <p className="font-medium text-kaleo-black">{product.name}</p>
-                      <p className="text-body-sm text-gray-500 line-clamp-1">{product.description}</p>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate font-semibold text-kaleo-black">{product.name}</h3>
+                      <p className="mt-1 line-clamp-2 text-body-sm text-gray-500">{product.description}</p>
+                      <Badge variant="yellow" size="sm" className="mt-2">
+                        {product.category?.name ?? 'Sem categoria'}
+                      </Badge>
                     </div>
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant="yellow" size="sm">
-                      {product.category?.name ?? 'Sem categoria'}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right font-semibold text-kaleo-black">
-                    {formatCurrency(product.price)}
-                  </TableCell>
-                  <TableCell>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3">
+                    <span className="font-semibold text-kaleo-black">{formatCurrency(product.price)}</span>
                     <Badge variant={product.isAvailable ? 'green' : 'red'} size="sm">
-                      {product.isAvailable ? 'Sim' : 'Não'}
+                      {product.isAvailable ? 'Disponível' : 'Indisponível'}
                     </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => { setEditingProduct(product); setIsFormOpen(true); }}
-                        aria-label={`Editar ${product.name}`}
-                      >
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleToggleAvailability(product)}
-                        aria-label={product.isAvailable ? `Desativar ${product.name}` : `Ativar ${product.name}`}
-                      >
-                        {product.isAvailable ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setDeletingProduct(product)}
-                        className="text-kaleo-red hover:bg-kaleo-red-bg"
-                        aria-label={`Excluir ${product.name}`}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
-                </TableRow>
+                  </div>
+                  <div className="mt-2">{renderActions(product)}</div>
+                </article>
               ))}
-            </TableBody>
-          </Table>
+            </div>
+
+            <div className="hidden lg:block">
+              <Table className="min-w-[900px]">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-24">Imagem</TableHead>
+                    <TableHead>Produto</TableHead>
+                    <TableHead>Categoria</TableHead>
+                    <TableHead className="text-right">Preço</TableHead>
+                    <TableHead>Disponibilidade</TableHead>
+                    <TableHead className="w-36 text-right">Ações</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredProducts.map((product) => (
+                    <TableRow key={product.id}>
+                      <TableCell>
+                        {product.imageUrl ? (
+                          <img
+                            src={product.imageUrl}
+                            alt={product.name}
+                            className="h-16 w-16 rounded-xl object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-kaleo-yellow/10">
+                            <Package className="h-7 w-7 text-kaleo-yellow" aria-hidden="true" />
+                          </div>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <div className="max-w-sm">
+                          <p className="font-medium text-kaleo-black">{product.name}</p>
+                          <p className="line-clamp-1 text-body-sm text-gray-500">{product.description}</p>
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="yellow" size="sm">{product.category?.name ?? 'Sem categoria'}</Badge>
+                      </TableCell>
+                      <TableCell className="text-right font-semibold text-kaleo-black">
+                        {formatCurrency(product.price)}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={product.isAvailable ? 'green' : 'red'} size="sm">
+                          {product.isAvailable ? 'Disponível' : 'Indisponível'}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>{renderActions(product)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </>
         )}
       </div>
 
@@ -222,21 +353,29 @@ export function ProductTable({ products, categories, isLoading, onRefresh }: Pro
       />
 
       {/* Delete Confirmation Dialog */}
-      <Dialog open={!!deletingProduct} onOpenChange={(open) => !open && setDeletingProduct(null)}>
-        <DialogContent>
+      <Dialog
+        open={!!deletingProduct}
+        onOpenChange={(open) => !open && !isDeleting && setDeletingProduct(null)}
+      >
+        <DialogContent className="w-[calc(100%-2rem)] sm:w-full">
           <DialogHeader>
             <DialogTitle>Excluir produto</DialogTitle>
           </DialogHeader>
           <p className="text-body text-gray-600">
             Tem certeza que deseja excluir <strong>{deletingProduct?.name}</strong>?
-            Esta ação não pode ser desfeita e a imagem será removida do Cloudflare.
+            Esta ação não pode ser desfeita e a imagem vinculada também será removida.
           </p>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setDeletingProduct(null)}>
+            <Button variant="ghost" onClick={() => setDeletingProduct(null)} disabled={isDeleting}>
               Cancelar
             </Button>
-            <Button variant="danger" onClick={() => { handleDelete(deletingProduct!); setDeletingProduct(null); }}>
-              Excluir
+            <Button
+              variant="danger"
+              onClick={() => { if (deletingProduct) void handleDelete(deletingProduct); }}
+              isLoading={isDeleting}
+              disabled={isDeleting}
+            >
+              {isDeleting ? 'Excluindo...' : 'Excluir produto'}
             </Button>
           </DialogFooter>
         </DialogContent>

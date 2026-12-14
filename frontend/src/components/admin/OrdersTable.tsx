@@ -24,6 +24,7 @@ interface OrdersTableProps {
   orders: Order[];
   isLoading?: boolean;
   onRefresh: () => void;
+  showRefresh?: boolean;
 }
 
 const STATUS_OPTIONS: { value: OrderStatus; label: string }[] = [
@@ -34,7 +35,7 @@ const STATUS_OPTIONS: { value: OrderStatus; label: string }[] = [
   { value: 'CANCELADO', label: 'Cancelado' },
 ];
 
-export function OrdersTable({ orders, isLoading, onRefresh }: OrdersTableProps) {
+export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }: OrdersTableProps) {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<OrderStatus | 'all'>('all');
   const [sortConfig, setSortConfig] = useState<{ key: keyof Order; direction: 'asc' | 'desc' }>({
@@ -111,10 +112,12 @@ export function OrdersTable({ orders, isLoading, onRefresh }: OrdersTableProps) 
           </Select>
         </div>
 
-        <Button variant="outline" size="sm" onClick={onRefresh} disabled={isLoading}>
-          <ArrowUpDown className="h-4 w-4 mr-2" />
-          Atualizar
-        </Button>
+        {showRefresh && (
+          <Button variant="outline" size="sm" onClick={onRefresh} disabled={isLoading}>
+            <ArrowUpDown className="h-4 w-4 mr-2" />
+            Atualizar
+          </Button>
+        )}
       </div>
 
       {/* Table */}

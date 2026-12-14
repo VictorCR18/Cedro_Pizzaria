@@ -115,7 +115,7 @@ async function uploadImage(file, filename, contentType) {
     const key = `${(0, node_crypto_1.randomUUID)()}${extension}`;
     return prisma_1.prisma.$transaction(async (transaction) => {
         // Serialize app uploads across instances so concurrent requests cannot exceed the quota.
-        await transaction.$queryRaw `SELECT pg_advisory_xact_lock(743109201, 10)`;
+        await transaction.$queryRaw `SELECT pg_advisory_xact_lock(743109201, 10) IS NULL`;
         const usedBytes = await getBucketUsageBytes(s3);
         if (usedBytes > STORAGE_LIMIT_BYTES || file.length > STORAGE_LIMIT_BYTES - usedBytes) {
             throw new errorHandler_1.AppError('Limite de armazenamento de 10 GB do bucket R2 atingido. Exclua arquivos antes de enviar outro.', 507);

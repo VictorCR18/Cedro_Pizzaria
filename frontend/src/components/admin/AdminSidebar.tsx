@@ -1,7 +1,7 @@
 'use client';
 
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ShoppingBag, Package, BarChart2, LogOut, Pizza, IceCream, Coffee } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Package, Tags, BarChart2, LogOut, Pizza, IceCream, Coffee } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/orders', label: 'Pedidos', icon: ShoppingBag },
   { href: '/admin/products', label: 'Produtos', icon: Package },
+  { href: '/admin/categories', label: 'Categorias', icon: Tags },
   { href: '/admin/analytics', label: 'Análises', icon: BarChart2 },
 ] as const;
 
