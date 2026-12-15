@@ -86,7 +86,7 @@ export function AdminCategories() {
               placeholder="Buscar por nome ou slug..."
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              className="pl-10"
+              className="pl-4"
             />
           </div>
           <Button variant="outline" onClick={() => void refetch()} disabled={isLoading || isFetching}>
@@ -131,7 +131,7 @@ export function AdminCategories() {
                       <TableCell className="font-medium text-kaleo-black">{category.name}</TableCell>
                       <TableCell>
                         <Badge variant="yellow">
-                          {category.type === 'PIZZA' ? 'Pizza' : category.type === 'SORVETE' ? 'Sorvete' : 'Bebida'}
+                          {category.type === 'PIZZA' ? 'Pizza' : category.type === 'GALETO' ? 'Galeto' : category.type === 'SORVETE' ? 'Sorvete' : 'Bebida'}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-gray-500">{category.slug}</TableCell>

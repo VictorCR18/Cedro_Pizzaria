@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Pizza, IceCream, Coffee } from 'lucide-react';
+import { Pizza, Drumstick, IceCream, Coffee } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import type { Category, CategoryType } from '../../types';
 
@@ -13,12 +13,14 @@ interface CategoryTabsProps {
 
 const CATEGORY_ICONS: Record<CategoryType, React.ComponentType<{ className?: string }>> = {
   PIZZA: Pizza,
+  GALETO: Drumstick,
   SORVETE: IceCream,
   BEBIDA: Coffee,
 };
 
 const CATEGORY_LABELS: Record<CategoryType, string> = {
   PIZZA: 'Pizzas',
+  GALETO: 'Galeto',
   SORVETE: 'Sorvetes',
   BEBIDA: 'Bebidas',
 };

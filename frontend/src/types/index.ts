@@ -1,4 +1,4 @@
-export type CategoryType = 'PIZZA' | 'SORVETE' | 'BEBIDA';
+export type CategoryType = 'PIZZA' | 'GALETO' | 'SORVETE' | 'BEBIDA';
 
 export interface Category {
   id: string;
@@ -21,6 +21,8 @@ export interface Product {
   imageUrl: string | null;
   categoryId: string;
   isAvailable: boolean;
+  isBestSeller?: boolean;
+  orderedQuantityLast30Days?: number;
   category?: Category;
   createdAt: string;
   updatedAt: string;
@@ -107,6 +109,7 @@ export interface CreateOrderInput {
 
 export const CATEGORY_LABELS: Record<CategoryType, string> = {
   PIZZA: 'Pizzas',
+  GALETO: 'Galeto',
   SORVETE: 'Sorvetes',
   BEBIDA: 'Bebidas',
 };

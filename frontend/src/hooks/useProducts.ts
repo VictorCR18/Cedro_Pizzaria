@@ -7,6 +7,7 @@ interface UseProductsParams {
   categoryType?: string;
   isAvailable?: boolean;
   search?: string;
+  sortBy?: 'popular';
   page?: number;
   limit?: number;
 }

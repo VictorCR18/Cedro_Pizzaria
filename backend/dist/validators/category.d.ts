@@ -2,26 +2,26 @@ import { z } from 'zod';
 export declare const createCategorySchema: z.ZodObject<{
     body: z.ZodObject<{
         name: z.ZodString;
-        type: z.ZodEnum<["PIZZA", "SORVETE", "BEBIDA"]>;
+        type: z.ZodEnum<["PIZZA", "GALETO", "SORVETE", "BEBIDA"]>;
         slug: z.ZodString;
     }, "strip", z.ZodTypeAny, {
-        type: "PIZZA" | "SORVETE" | "BEBIDA";
+        type: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA";
         name: string;
         slug: string;
     }, {
-        type: "PIZZA" | "SORVETE" | "BEBIDA";
+        type: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA";
         name: string;
         slug: string;
     }>;
 }, "strip", z.ZodTypeAny, {
     body: {
-        type: "PIZZA" | "SORVETE" | "BEBIDA";
+        type: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA";
         name: string;
         slug: string;
     };
 }, {
     body: {
-        type: "PIZZA" | "SORVETE" | "BEBIDA";
+        type: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA";
         name: string;
         slug: string;
     };
@@ -29,14 +29,14 @@ export declare const createCategorySchema: z.ZodObject<{
 export declare const updateCategorySchema: z.ZodObject<{
     body: z.ZodObject<{
         name: z.ZodOptional<z.ZodString>;
-        type: z.ZodOptional<z.ZodEnum<["PIZZA", "SORVETE", "BEBIDA"]>>;
+        type: z.ZodOptional<z.ZodEnum<["PIZZA", "GALETO", "SORVETE", "BEBIDA"]>>;
         slug: z.ZodOptional<z.ZodString>;
     }, "strip", z.ZodTypeAny, {
-        type?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
+        type?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
         name?: string | undefined;
         slug?: string | undefined;
     }, {
-        type?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
+        type?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
         name?: string | undefined;
         slug?: string | undefined;
     }>;
@@ -49,7 +49,7 @@ export declare const updateCategorySchema: z.ZodObject<{
     }>;
 }, "strip", z.ZodTypeAny, {
     body: {
-        type?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
+        type?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
         name?: string | undefined;
         slug?: string | undefined;
     };
@@ -58,7 +58,7 @@ export declare const updateCategorySchema: z.ZodObject<{
     };
 }, {
     body: {
-        type?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
+        type?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
         name?: string | undefined;
         slug?: string | undefined;
     };

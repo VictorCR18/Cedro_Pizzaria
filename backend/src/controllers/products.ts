@@ -1,11 +1,12 @@
 import { Request, Response } from 'express';
 import { prisma } from '../lib/prisma';
+import { getBestSellerProductIds, rankProductsByPopularity } from '../lib/productPopularity';
 import { AppError } from '../middleware/errorHandler';
 import { deleteImage } from '../services/r2';
 import type { CreateProductInput, UpdateProductInput, ProductParams, ProductQuery } from '../validators/product';
 
 export async function listProducts(req: Request<{}, {}, {}, ProductQuery>, res: Response) {
-  const { categoryId, categoryType, isAvailable, search, page = 1, limit = 20 } = req.query;
+  const { categoryId, categoryType, isAvailable, search, sortBy, page = 1, limit = 20 } = req.query;
 
   const where: Record<string, unknown> = {};
 
@@ -19,19 +20,46 @@ export async function listProducts(req: Request<{}, {}, {}, ProductQuery>, res: 
     ];
   }
 
-  const [products, total] = await Promise.all([
+  const now = new Date();
+  const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+  const [products, total, productSales] = await Promise.all([
     prisma.product.findMany({
       where,
       include: { category: { select: { id: true, name: true, type: true, slug: true } } },
       orderBy: { name: 'asc' },
-      skip: (page - 1) * limit,
-      take: limit,
+      ...(sortBy === 'popular' ? {} : { skip: (page - 1) * limit, take: limit }),
     }),
     prisma.product.count({ where }),
+    prisma.orderItem.groupBy({
+      by: ['productId'],
+      where: {
+        order: {
+          is: {
+            createdAt: { gte: thirtyDaysAgo, lte: now },
+            status: { not: 'CANCELADO' },
+          },
+        },
+      },
+      _sum: { quantity: true },
+    }),
   ]);
 
+  const bestSellerIds = getBestSellerProductIds(productSales);
+  const salesByProductId = new Map(
+    productSales.map((sale) => [sale.productId, sale._sum.quantity ?? 0])
+  );
+  const productsWithSales = products.map((product) => ({
+    ...product,
+    orderedQuantityLast30Days: salesByProductId.get(product.id) ?? 0,
+    isBestSeller: bestSellerIds.has(product.id),
+  }));
+  const data = sortBy === 'popular'
+    ? rankProductsByPopularity(productsWithSales, page, limit)
+    : productsWithSales;
+
   res.json({
-    data: products,
+    data,
     pagination: {
       page,
       limit,

@@ -72,13 +72,13 @@ export function AdminDashboard() {
       </motion.div>
 
       {/* Charts & Recent Orders */}
-      <div className="grid gap-8 lg:grid-cols-3">
+      <div className="grid gap-8 xl:grid-cols-3">
         {/* Sales Chart */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="lg:col-span-2"
+          className="xl:col-span-2"
         >
           <Card className="p-6">
             <div className="flex items-center justify-between mb-6">

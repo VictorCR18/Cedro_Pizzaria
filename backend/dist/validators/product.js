@@ -33,7 +33,7 @@ exports.productParamsSchema = zod_1.z.object({
 exports.productQuerySchema = zod_1.z.object({
     query: zod_1.z.object({
         categoryId: zod_1.z.string().uuid().optional(),
-        categoryType: zod_1.z.enum(['PIZZA', 'SORVETE', 'BEBIDA']).optional(),
+        categoryType: zod_1.z.enum(['PIZZA', 'GALETO', 'SORVETE', 'BEBIDA']).optional(),
         isAvailable: zod_1.z.enum(['true', 'false']).transform((value) => value === 'true').optional(),
         search: zod_1.z.string().optional(),
         page: zod_1.z.coerce.number().int().positive().default(1),

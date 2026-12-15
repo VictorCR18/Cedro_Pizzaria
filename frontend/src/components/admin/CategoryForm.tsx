@@ -120,6 +120,7 @@ export function CategoryForm({ isOpen, onClose, onSuccess, category }: CategoryF
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="PIZZA">Pizza</SelectItem>
+                <SelectItem value="GALETO">Galeto</SelectItem>
                 <SelectItem value="SORVETE">Sorvete</SelectItem>
                 <SelectItem value="BEBIDA">Bebida</SelectItem>
               </SelectContent>

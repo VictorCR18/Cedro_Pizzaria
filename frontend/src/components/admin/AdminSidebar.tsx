@@ -1,7 +1,7 @@
 'use client';
 
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ShoppingBag, Package, Tags, LogOut, Pizza, IceCream, Coffee } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Package, Tags, LogOut, Pizza, Drumstick, IceCream, Coffee } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -79,7 +79,7 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
       {/* Quick Actions */}
       <div className="p-4 border-t border-gray-100">
         <h3 className="text-caption font-semibold text-gray-500 uppercase tracking-wider mb-3">Tipos de Produto</h3>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2">
           <Link
             to={getProductTypeHref('PIZZA')}
             onClick={onNavigate}
@@ -90,6 +90,17 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
           >
             <Pizza className="h-5 w-5" />
             Pizzas
+          </Link>
+          <Link
+            to={getProductTypeHref('GALETO')}
+            onClick={onNavigate}
+            className={cn(
+              'flex flex-col items-center gap-1.5 p-3 rounded-xl text-body-sm font-medium transition-colors',
+              selectedProductType === 'GALETO' ? 'bg-kaleo-yellow text-kaleo-black' : 'text-gray-600 hover:bg-gray-50'
+            )}
+          >
+            <Drumstick className="h-5 w-5" />
+            Galeto
           </Link>
           <Link
             to={getProductTypeHref('SORVETE')}

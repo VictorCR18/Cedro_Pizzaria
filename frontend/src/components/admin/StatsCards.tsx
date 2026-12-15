@@ -54,7 +54,7 @@ const STAT_CONFIG = [
 export function StatsCards({ stats, isLoading }: StatsCardsProps) {
   if (isLoading) {
     return (
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {STAT_CONFIG.map((config) => (
           <Card key={config.key} className="animate-pulse">
             <div className="h-6 w-3/4 bg-gray-200 rounded mb-4" />
@@ -76,7 +76,7 @@ export function StatsCards({ stats, isLoading }: StatsCardsProps) {
   };
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
       {STAT_CONFIG.map((config, index) => {
         const value = statValues[config.key as keyof typeof statValues] ?? 0;
         const isCurrency = config.key === 'totalRevenue' || config.key === 'avgTicket';

@@ -116,7 +116,7 @@ export declare const productParamsSchema: z.ZodObject<{
 export declare const productQuerySchema: z.ZodObject<{
     query: z.ZodObject<{
         categoryId: z.ZodOptional<z.ZodString>;
-        categoryType: z.ZodOptional<z.ZodEnum<["PIZZA", "SORVETE", "BEBIDA"]>>;
+        categoryType: z.ZodOptional<z.ZodEnum<["PIZZA", "GALETO", "SORVETE", "BEBIDA"]>>;
         isAvailable: z.ZodOptional<z.ZodEffects<z.ZodEnum<["true", "false"]>, boolean, "true" | "false">>;
         search: z.ZodOptional<z.ZodString>;
         page: z.ZodDefault<z.ZodNumber>;
@@ -127,12 +127,12 @@ export declare const productQuerySchema: z.ZodObject<{
         search?: string | undefined;
         isAvailable?: boolean | undefined;
         categoryId?: string | undefined;
-        categoryType?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
+        categoryType?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
     }, {
         search?: string | undefined;
         isAvailable?: "true" | "false" | undefined;
         categoryId?: string | undefined;
-        categoryType?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
+        categoryType?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
         page?: number | undefined;
         limit?: number | undefined;
     }>;
@@ -143,14 +143,14 @@ export declare const productQuerySchema: z.ZodObject<{
         search?: string | undefined;
         isAvailable?: boolean | undefined;
         categoryId?: string | undefined;
-        categoryType?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
+        categoryType?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
     };
 }, {
     query: {
         search?: string | undefined;
         isAvailable?: "true" | "false" | undefined;
         categoryId?: string | undefined;
-        categoryType?: "PIZZA" | "SORVETE" | "BEBIDA" | undefined;
+        categoryType?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
         page?: number | undefined;
         limit?: number | undefined;
     };

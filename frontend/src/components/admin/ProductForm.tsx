@@ -153,7 +153,7 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
                 onValueChange={(value) => setValue('categoryId', value)}
                 value={watch('categoryId')}
               >
-                <SelectTrigger>
+                <SelectTrigger className="text-left">
                   <SelectValue placeholder={categories.length ? 'Selecione uma categoria' : 'Nenhuma categoria disponível'} />
                 </SelectTrigger>
                 <SelectContent>

@@ -44,7 +44,7 @@ export function ProductTable({
   const typeFromUrl = searchParams.get('type');
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>(
-    typeFromUrl === 'PIZZA' || typeFromUrl === 'SORVETE' || typeFromUrl === 'BEBIDA'
+    typeFromUrl === 'PIZZA' || typeFromUrl === 'GALETO' || typeFromUrl === 'SORVETE' || typeFromUrl === 'BEBIDA'
       ? typeFromUrl
       : 'all'
   );
@@ -58,7 +58,7 @@ export function ProductTable({
   useEffect(() => {
     const type = searchParams.get('type');
     setTypeFilter(
-      type === 'PIZZA' || type === 'SORVETE' || type === 'BEBIDA'
+      type === 'PIZZA' || type === 'GALETO' || type === 'SORVETE' || type === 'BEBIDA'
         ? type
         : 'all'
     );
@@ -177,7 +177,7 @@ export function ProductTable({
               placeholder="Buscar por nome ou descrição..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-10"
+              className="pl-4"
             />
           </div>
           <Select value={typeFilter} onValueChange={handleTypeFilterChange}>
@@ -187,6 +187,7 @@ export function ProductTable({
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
               <SelectItem value="PIZZA">Pizzas</SelectItem>
+              <SelectItem value="GALETO">Galeto</SelectItem>
               <SelectItem value="SORVETE">Sorvetes</SelectItem>
               <SelectItem value="BEBIDA">Bebidas</SelectItem>
             </SelectContent>

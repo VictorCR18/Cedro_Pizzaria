@@ -25,8 +25,8 @@ export const productSchema = z.object({
 
 export const categorySchema = z.object({
   name: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres').max(50),
-  type: z.enum(['PIZZA', 'SORVETE', 'BEBIDA'], {
-    errorMap: () => ({ message: 'Tipo deve ser PIZZA, SORVETE ou BEBIDA' }),
+  type: z.enum(['PIZZA', 'GALETO', 'SORVETE', 'BEBIDA'], {
+    errorMap: () => ({ message: 'Tipo deve ser PIZZA, GALETO, SORVETE ou BEBIDA' }),
   }),
   slug: z.string().min(2).max(50).regex(/^[a-z0-9-]+$/, 'Slug deve conter apenas letras minúsculas, números e hífens'),
 });

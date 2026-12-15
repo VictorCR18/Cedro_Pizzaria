@@ -25,6 +25,7 @@ export function Home() {
   const { data: productsData, isLoading: productsLoading } = useProducts({
     categoryType: activeCategory !== 'all' ? activeCategory : undefined,
     isAvailable: true,
+    sortBy: 'popular',
     limit: 20,
   });
 

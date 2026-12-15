@@ -49,6 +49,12 @@ export function ProductCard({ product, onAddToCart, onViewDetails, isLoading }: 
             </div>
           )}
 
+          {product.isBestSeller && (
+            <Badge variant="yellow" size="sm" className="absolute left-3 top-3 z-10 shadow-sm">
+              Mais pedido
+            </Badge>
+          )}
+
           {/* Badge de disponibilidade */}
           <AnimatePresence>
             {!product.isAvailable && (
