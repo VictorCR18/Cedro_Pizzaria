@@ -304,11 +304,11 @@ npm run build
 
 ## Deploy na Vercel
 
-O arquivo `vercel.json` configura o frontend Vite e o backend Express como servicos separados dentro do projeto.
+O frontend e o backend devem ser publicados como projetos separados na Vercel.
 
 Antes do deploy:
 
-1. Configure `DATABASE_URL`, `JWT_SECRET` e uma `ADMIN_PASSWORD` forte e exclusiva no ambiente de producao da Vercel. Adicione as variaveis do R2 se o upload de imagens for usado.
-2. O frontend usa `/api` no mesmo dominio; o `vercel.json` encaminha as chamadas para o servico Express.
+1. Configure o projeto do backend com o Root Directory `backend` e as variaveis `DATABASE_URL`, `JWT_SECRET` e `ADMIN_PASSWORD`. Adicione as variaveis do R2 se o upload de imagens for usado.
+2. Configure o projeto do frontend com o Root Directory `frontend` e `VITE_API_URL` apontando para a URL publica do backend, incluindo `/api` (por exemplo, `https://<backend-domain>/api`).
 3. Execute as migracoes do Prisma no banco de producao antes de habilitar o recebimento de pedidos.
-4. Verifique a publicacao em `https://kaleopizzaria.vercel.app`, incluindo o frontend, `/health` e uma rota publica `/api`.
+4. Verifique o backend em `/health` e `/api/categories`, e o frontend em `https://kaleopizzaria.vercel.app`.

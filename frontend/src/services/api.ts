@@ -9,7 +9,17 @@ import type {
   CreateOrderInput,
 } from '../types';
 
-const API_URL = import.meta.env.PROD ? '/api' : import.meta.env.VITE_API_URL ?? '/api';
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+
+if (import.meta.env.PROD && !/^https?:\/\//i.test(configuredApiUrl ?? '')) {
+  throw new Error('Configure VITE_API_URL com a URL pública do backend para produção.');
+}
+
+const API_URL = configuredApiUrl
+  ? configuredApiUrl.endsWith('/api')
+    ? configuredApiUrl
+    : `${configuredApiUrl}/api`
+  : '/api';
 
 class ApiClient {
   private client: AxiosInstance;
