@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Truck, ShieldCheck, Headphones, Facebook, Instagram, MessageSquare, MapPin, Phone, Mail } from 'lucide-react';
+import { Truck, ShieldCheck, Headphones, MapPin, Phone, Mail } from 'lucide-react';
 import { Container } from './Container';
 import { Logo } from './Logo';
 
@@ -16,17 +16,6 @@ export function Footer() {
             <p className="text-body text-gray-300 mb-6 max-w-xs">
               Pizzas artesanais e sorvetes feitos com ingredientes selecionados. Entrega rápida no conforto da sua casa.
             </p>
-            <div className="flex gap-4">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-kaleo-yellow transition-colors" aria-label="Instagram">
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-kaleo-yellow transition-colors" aria-label="Facebook">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="https://wa.me/5585999458074" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-kaleo-yellow transition-colors" aria-label="WhatsApp">
-                <MessageSquare className="h-5 w-5" />
-              </a>
-            </div>
           </div>
 
           {/* Links Rápidos */}

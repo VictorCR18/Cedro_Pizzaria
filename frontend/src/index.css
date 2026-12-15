@@ -8,6 +8,7 @@
     --color-black: #1A1A1A;
     --color-white: #FFFFFF;
     --color-red: #D32F2F;
+    color-scheme: light;
   }
 
   * {
@@ -53,7 +54,7 @@
     @apply bg-transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+    @apply bg-gray-300 hover:bg-gray-400;
   }
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-gray-400;
@@ -66,7 +67,7 @@
   }
 
   .section {
-    @apply py-16 sm:py-24 lg:py-32;
+    @apply py-20 sm:py-24 lg:py-32;
   }
 
   .section-sm {
@@ -75,7 +76,7 @@
 
   /* Botões */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-body font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-none px-6 py-3 text-body font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
@@ -99,16 +100,16 @@
   }
 
   .btn-sm {
-    @apply px-4 py-2 text-body-sm;
+    @apply min-h-10 px-4 py-2 text-body-sm;
   }
 
   .btn-lg {
-    @apply px-8 py-4 text-body-lg;
+    @apply min-h-14 px-8 py-4 text-body-lg;
   }
 
   /* Inputs */
   .input {
-    @apply w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-body placeholder:text-gray-400 transition-all duration-200 focus:border-kaleo-yellow focus:ring-2 focus:ring-kaleo-yellow/20 focus-visible:outline-none disabled:bg-gray-50 disabled:cursor-not-allowed;
+    @apply w-full min-h-12 rounded-none border border-gray-300 bg-white px-4 py-3 text-body placeholder:text-gray-400 transition-colors duration-200 focus:border-kaleo-black focus:ring-2 focus:ring-kaleo-yellow/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-gray-50;
   }
 
   .input-error {

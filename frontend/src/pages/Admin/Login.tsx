@@ -45,15 +45,6 @@ export function AdminLogin() {
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#11110f] text-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-48 top-[-12rem] h-[34rem] w-[34rem] rounded-full bg-kaleo-yellow/10 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-64 right-[-12rem] h-[36rem] w-[36rem] rounded-full bg-orange-500/10 blur-[130px]"
-      />
-
       <div className="relative mx-auto grid min-h-screen w-full max-w-7xl items-center gap-12 px-4 py-8 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <section className="hidden flex-col justify-between self-stretch py-10 lg:flex">
           <Link to="/" className="inline-flex w-fit items-center gap-3" aria-label="Kaleo Pizzaria">
@@ -71,10 +62,7 @@ export function AdminLogin() {
           </Link>
 
           <div className="max-w-xl py-16">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium tracking-wide text-white/70">
-              <span className="h-1.5 w-1.5 rounded-full bg-kaleo-yellow" />
-              ÁREA ADMINISTRATIVA
-            </p>
+            <p className="text-xs font-semibold tracking-wide text-kaleo-yellow">ÁREA ADMINISTRATIVA</p>
             <h1 className="mt-7 font-display text-5xl font-extrabold leading-[1.08] tracking-tight xl:text-6xl">
               O ritmo da casa,
               <br />
@@ -106,7 +94,7 @@ export function AdminLogin() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="rounded-3xl border border-white/10 bg-[#1b1b19]/95 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-10"
+            className="border border-white/10 bg-[#1b1b19] p-6 sm:p-10"
           >
             <div className="mb-8">
               <p className="text-xs font-semibold tracking-[0.2em] text-kaleo-yellow">ACESSO RESTRITO</p>

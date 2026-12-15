@@ -42,7 +42,7 @@ export function CategoryTabs({ categories, activeCategory, onChange }: CategoryT
             onClick={() => onChange('all')}
             whileTap={{ scale: 0.97 }}
             className={cn(
-              'flex items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-body font-semibold transition-colors duration-200',
+              'flex min-h-11 items-center gap-2 whitespace-nowrap border border-transparent px-5 py-2.5 text-body font-semibold transition-colors duration-200',
               activeCategory === 'all'
                 ? 'bg-kaleo-yellow text-kaleo-black'
                 : 'bg-white text-kaleo-black hover:bg-gray-200'
@@ -73,7 +73,7 @@ export function CategoryTabs({ categories, activeCategory, onChange }: CategoryT
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2, delay: index * 0.05 }}
                   className={cn(
-                    'flex items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-body font-semibold transition-colors duration-200',
+                    'flex min-h-11 items-center gap-2 whitespace-nowrap px-5 py-2.5 text-body font-semibold transition-colors duration-200',
                     isActive
                       ? 'bg-kaleo-yellow text-kaleo-black'
                       : 'bg-white text-kaleo-black hover:bg-gray-200'

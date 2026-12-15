@@ -1,6 +1,7 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
+import { useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, User, CreditCard, Truck, CheckCircle } from 'lucide-react';
@@ -35,6 +36,7 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
     handleSubmit,
     watch,
     setValue,
+    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
@@ -45,6 +47,13 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
   });
 
   const paymentMethod = watch('paymentMethod');
+
+  useEffect(() => {
+    const firstError = Object.keys(errors)[0];
+    if (firstError === 'customerName' || firstError === 'customerPhone' || firstError === 'address') {
+      setFocus(firstError);
+    }
+  }, [errors, setFocus]);
 
   const onSubmit = async (data: CheckoutFormData) => {
     try {

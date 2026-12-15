@@ -30,7 +30,7 @@ export function CartItem({ item, onUpdateQuantity, onUpdateObservation, onRemove
       {/* Imagem */}
       <div className="relative h-20 w-20 flex-shrink-0 rounded-xl overflow-hidden bg-gray-100">
         {hasImage ? (
-          <img src={product.imageUrl!} alt={product.name} className="w-full h-full object-cover" />
+          <img src={product.imageUrl!} alt={product.name} width={160} height={160} className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <svg className="h-8 w-8 text-kaleo-yellow/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

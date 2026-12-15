@@ -16,6 +16,8 @@ exports.app.use((0, helmet_1.default)());
 exports.app.use((0, cors_1.default)({
     origin: [
         'http://localhost:5173',
+        'http://127.0.0.1:5173',
+        'http://127.0.0.1:5174',
         'https://kaleopizzaria.vercel.app',
     ],
 }));

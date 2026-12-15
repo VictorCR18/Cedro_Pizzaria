@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AlertCircle, Edit, Eye, EyeOff, Package, Plus, RefreshCw, Search, SearchX, Trash2 } from 'lucide-react';
 import { isAxiosError } from 'axios';
 import {
@@ -40,14 +40,29 @@ export function ProductTable({
   errorMessage,
   onRefresh,
 }: ProductTableProps) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const typeFromUrl = searchParams.get('type');
   const [search, setSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState<string>('all');
+  const [typeFilter, setTypeFilter] = useState<string>(
+    typeFromUrl === 'PIZZA' || typeFromUrl === 'SORVETE' || typeFromUrl === 'BEBIDA'
+      ? typeFromUrl
+      : 'all'
+  );
   const [availabilityFilter, setAvailabilityFilter] = useState<'all' | 'available' | 'unavailable'>('all');
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [deletingProduct, setDeletingProduct] = useState<Product | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [updatingProductId, setUpdatingProductId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const type = searchParams.get('type');
+    setTypeFilter(
+      type === 'PIZZA' || type === 'SORVETE' || type === 'BEBIDA'
+        ? type
+        : 'all'
+    );
+  }, [searchParams]);
 
   const handleDelete = async (product: Product) => {
     setIsDeleting(true);
@@ -101,6 +116,20 @@ export function ProductTable({
     setSearch('');
     setTypeFilter('all');
     setAvailabilityFilter('all');
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('type');
+    setSearchParams(nextParams);
+  };
+
+  const handleTypeFilterChange = (value: string) => {
+    setTypeFilter(value);
+    const nextParams = new URLSearchParams(searchParams);
+    if (value === 'all') {
+      nextParams.delete('type');
+    } else {
+      nextParams.set('type', value);
+    }
+    setSearchParams(nextParams);
   };
 
   const renderActions = (product: Product) => (
@@ -151,7 +180,7 @@ export function ProductTable({
               className="pl-10"
             />
           </div>
-          <Select value={typeFilter} onValueChange={(value) => setTypeFilter(value)}>
+          <Select value={typeFilter} onValueChange={handleTypeFilterChange}>
             <SelectTrigger className="w-full">
               <SelectValue placeholder="Tipo" />
             </SelectTrigger>

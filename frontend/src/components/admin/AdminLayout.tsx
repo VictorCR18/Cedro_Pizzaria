@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AdminSidebar } from './AdminSidebar';
@@ -10,10 +10,31 @@ import { cn } from '../../lib/utils';
 export function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const sidebarRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setSidebarOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    sidebarRef.current?.querySelector<HTMLButtonElement>('button, a')?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSidebarOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      menuButtonRef.current?.focus();
+    };
+  }, [sidebarOpen]);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -25,26 +46,31 @@ export function AdminLayout() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSidebarOpen(false)}
-            className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+            className="fixed inset-0 z-40 bg-black/50 lg:hidden"
             aria-hidden="true"
           />
         )}
       </AnimatePresence>
 
-      {/* Sidebar */}
-      <aside
+      <div
+        id="admin-sidebar"
+        ref={sidebarRef}
         className={cn(
-          'fixed inset-y-0 left-0 z-50 w-64 transition-transform duration-300 lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 w-64 overflow-y-auto overscroll-contain transition-transform duration-300 lg:translate-x-0',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
-        <AdminSidebar />
-      </aside>
+        <AdminSidebar onNavigate={() => setSidebarOpen(false)} />
+      </div>
 
       {/* Main Content */}
       <div className={cn('lg:pl-64 transition-all duration-300')}>
-        <AdminHeader onMenuClick={() => setSidebarOpen(true)} />
-        <main className="p-4 sm:p-6 lg:p-8">
+        <AdminHeader
+          onMenuClick={() => setSidebarOpen((open) => !open)}
+          menuButtonRef={menuButtonRef}
+          sidebarOpen={sidebarOpen}
+        />
+        <main className="min-w-0 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

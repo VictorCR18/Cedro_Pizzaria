@@ -6,16 +6,27 @@ import { useAuth } from '../../hooks/useAuth';
 
 interface AdminHeaderProps {
   onMenuClick: () => void;
+  menuButtonRef?: React.RefObject<HTMLButtonElement>;
+  sidebarOpen?: boolean;
 }
 
-export function AdminHeader({ onMenuClick }: AdminHeaderProps) {
+export function AdminHeader({ onMenuClick, menuButtonRef, sidebarOpen }: AdminHeaderProps) {
   useAuth();
 
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-100">
       <div className="flex h-16 items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         {/* Mobile Menu Button */}
-        <Button variant="ghost" size="sm" onClick={onMenuClick} className="px-2 lg:hidden" aria-label="Abrir menu">
+        <Button
+          ref={menuButtonRef}
+          variant="ghost"
+          size="sm"
+          onClick={onMenuClick}
+          className="px-2 lg:hidden"
+          aria-label={sidebarOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={sidebarOpen}
+          aria-controls="admin-sidebar"
+        >
           <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M3 12h18M3 6h18M3 18h18" />
           </svg>

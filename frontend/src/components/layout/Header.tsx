@@ -63,7 +63,7 @@ export function Header() {
 
             <button
               type="button"
-              className="rounded-full p-2.5 text-white hover:bg-white/10 md:hidden"
+              className="min-h-11 min-w-11 rounded-none p-2.5 text-white hover:bg-white/10 md:hidden"
               onClick={() => setMenuOpen((open) => !open)}
               aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={menuOpen}

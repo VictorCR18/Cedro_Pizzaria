@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import { X, ShoppingCart } from 'lucide-react';
 import { useCart } from '../../hooks/useCart';
 import { CartItem } from './CartItem';
@@ -9,6 +10,7 @@ import { Button } from '../ui/Button';
 import { formatCurrency } from '../../lib/utils';
 
 export function CartDrawer() {
+  const drawerRef = useRef<HTMLElement>(null);
   const {
     items,
     isOpen,
@@ -25,6 +27,24 @@ export function CartDrawer() {
   const itemCount = getItemCount();
   const subtotal = getSubtotal();
   const total = getTotal();
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    drawerRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeCart();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, closeCart]);
 
   if (!isOpen) return null;
 
@@ -43,12 +63,14 @@ export function CartDrawer() {
 
       {/* Drawer */}
       <motion.aside
+        ref={drawerRef}
+        tabIndex={-1}
         key="cart-drawer"
         initial={{ x: '100%' }}
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 flex flex-col shadow-strong"
+        className="fixed right-0 top-0 h-full w-full max-w-md overflow-y-auto overscroll-contain bg-white z-50 flex flex-col shadow-strong"
         role="dialog"
         aria-modal="true"
         aria-label="Carrinho de compras"

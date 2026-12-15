@@ -9,20 +9,20 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', isLoading, disabled, children, ...props }, ref) => {
-    const baseClasses = 'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+    const baseClasses = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-none font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50';
 
     const variantClasses = {
-      primary: 'bg-kaleo-yellow text-kaleo-black hover:bg-kaleo-yellow-hover active:scale-[0.98] focus-visible:ring-kaleo-yellow shadow-soft hover:shadow-medium',
-      secondary: 'bg-kaleo-black text-white hover:bg-kaleo-black-light active:scale-[0.98] focus-visible:ring-kaleo-black',
-      outline: 'border-2 border-kaleo-black text-kaleo-black hover:bg-kaleo-black hover:text-white active:scale-[0.98] focus-visible:ring-kaleo-black',
-      ghost: 'text-kaleo-black hover:bg-gray-100 active:scale-[0.98] focus-visible:ring-gray-400',
-      danger: 'bg-kaleo-red text-white hover:bg-kaleo-red-light active:scale-[0.98] focus-visible:ring-kaleo-red',
+      primary: 'bg-kaleo-yellow text-kaleo-black hover:bg-kaleo-yellow-hover active:bg-yellow-500 focus-visible:ring-kaleo-yellow',
+      secondary: 'bg-kaleo-black text-white hover:bg-kaleo-black-light active:bg-black focus-visible:ring-kaleo-black',
+      outline: 'border-2 border-kaleo-black text-kaleo-black hover:bg-kaleo-black hover:text-white active:bg-black focus-visible:ring-kaleo-black',
+      ghost: 'text-kaleo-black hover:bg-gray-100 active:bg-gray-200 focus-visible:ring-gray-400',
+      danger: 'bg-kaleo-red text-white hover:bg-kaleo-red-light active:bg-red-800 focus-visible:ring-kaleo-red',
     };
 
     const sizeClasses = {
-      sm: 'px-4 py-2 text-body-sm rounded-lg',
-      md: 'px-6 py-3 text-body rounded-xl',
-      lg: 'px-8 py-4 text-body-lg rounded-2xl',
+      sm: 'px-4 py-2 text-body-sm',
+      md: 'px-6 py-3 text-body',
+      lg: 'px-8 py-4 text-body-lg',
     };
 
     return (

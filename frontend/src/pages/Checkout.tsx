@@ -46,7 +46,7 @@ export function Checkout() {
 
       <main className="pt-16 pb-20">
         {/* Progress Header */}
-        <div className="container-main px-4 py-6 border-b border-gray-100 sticky top-16 bg-white/95 backdrop-blur-md z-40">
+        <div className="container-main px-4 py-6 border-b border-gray-100 sticky top-16 bg-white z-40">
           <div className="flex items-center justify-between">
             <Link
               to="/"

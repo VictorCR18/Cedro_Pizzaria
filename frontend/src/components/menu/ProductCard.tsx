@@ -30,13 +30,15 @@ export function ProductCard({ product, onAddToCart, onViewDetails, isLoading }: 
       transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
       className="group"
     >
-      <div className="flex h-full flex-col overflow-hidden rounded-xl bg-white transition-transform duration-300 hover:-translate-y-1">
+      <div className="flex h-full flex-col overflow-hidden bg-white transition-transform duration-300 hover:-translate-y-1">
         {/* Imagem */}
         <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
           {hasImage ? (
             <motion.img
               src={product.imageUrl!}
               alt={product.name}
+              width={640}
+              height={480}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -75,7 +77,7 @@ export function ProductCard({ product, onAddToCart, onViewDetails, isLoading }: 
                   e.stopPropagation();
                   onAddToCart(product);
                 }}
-                className="absolute bottom-4 right-4 btn-primary btn-sm"
+                className="absolute bottom-4 right-4 z-20 btn-primary btn-sm"
                 aria-label={`Adicionar ${product.name} ao carrinho`}
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />

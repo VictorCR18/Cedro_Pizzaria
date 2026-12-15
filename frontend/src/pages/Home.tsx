@@ -67,7 +67,7 @@ export function Home() {
               transition={{ duration: 0.6 }}
               className="mb-12 grid gap-4 lg:grid-cols-2 lg:items-end"
             >
-              <h2 id="menu-heading" className="font-display font-extrabold text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.03em] text-kaleo-black">
+              <h2 id="menu-heading" className="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-[-0.035em] text-kaleo-black">
                 Cardápio
               </h2>
               <p className="max-w-md text-body-lg text-kaleo-black lg:justify-self-end">
@@ -121,7 +121,7 @@ export function Home() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="grid gap-10 lg:grid-cols-2 lg:items-end"
+              className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end"
             >
               <div>
                 <h2 id="cta-heading" className="font-display font-extrabold text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.03em]">

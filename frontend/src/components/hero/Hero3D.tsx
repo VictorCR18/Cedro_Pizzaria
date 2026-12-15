@@ -65,19 +65,18 @@ interface Hero3DProps {
 export function Hero3D({ className }: Hero3DProps) {
   return (
     <section className={cn('bg-kaleo-black text-white', className)} aria-labelledby="hero-heading">
-      <div className="container-main grid min-h-[calc(100svh-4rem)] items-center gap-6 py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:py-16">
+      <div className="container-main grid min-h-[calc(100svh-4rem)] items-center gap-8 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:py-16">
         <div>
           <motion.h1
             {...rise(0.1)}
             id="hero-heading"
-            className="font-display text-[clamp(2.25rem,4.6vw,4rem)] font-extrabold leading-[1] tracking-[-0.035em] text-balance"
+            className="max-w-[12ch] font-display text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold leading-[0.92] tracking-[-0.04em]"
           >
             Pizzas e sorvetes artesanais
           </motion.h1>
 
-          <motion.p {...rise(0.25)} className="mt-8 max-w-md text-body-lg text-white">
-            Massa fermentada naturalmente, ingredientes frescos e entrega em até 45 minutos.
-            Faça o pedido pelo WhatsApp.
+          <motion.p {...rise(0.25)} className="mt-7 max-w-md text-body-lg text-white">
+            Massa de 24 horas, forno a lenha e entrega em até 45 minutos.
           </motion.p>
 
           <motion.div {...rise(0.4)} className="mt-10 flex flex-col gap-3 sm:flex-row">

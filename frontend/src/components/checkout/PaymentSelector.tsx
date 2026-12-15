@@ -55,14 +55,14 @@ export function PaymentSelector({ value, onChange, disabled }: PaymentSelectorPr
                 disabled={disabled}
               />
               <div className={cn(
-                'relative flex flex-col items-center p-4 rounded-2xl border-2 transition-all duration-300',
+                'relative flex flex-col items-center p-4 rounded-none border-2 transition-colors duration-200',
                 'peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-kaleo-yellow peer-focus-visible:ring-offset-2',
                 value === option.value
                   ? 'border-kaleo-yellow bg-kaleo-yellow/5 shadow-soft'
                   : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50'
               )}>
                 <div className={cn(
-                  'w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-colors',
+                  'w-12 h-12 rounded-none flex items-center justify-center mb-3 transition-colors',
                   value === option.value
                     ? 'bg-kaleo-yellow text-kaleo-black'
                     : 'bg-gray-100 text-gray-600'

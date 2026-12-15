@@ -146,10 +146,6 @@ export function AdminDashboard() {
                   <TrendingUp className="h-4 w-4" />
                   Gerenciar produtos
                 </a>
-                <a href="/admin/analytics" className="btn-outline w-full justify-center gap-2">
-                  <TrendingUp className="h-4 w-4" />
-                  Ver análises completas
-                </a>
               </div>
             </Card>
           </div>

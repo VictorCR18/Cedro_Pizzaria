@@ -75,9 +75,9 @@ export function CartSummary({
         )}
 
         {isFreeDelivery && (
-          <div className="pt-2 flex items-center gap-2 text-body-sm text-kaleo-yellow bg-kaleo-yellow/10 px-3 py-2 rounded-xl">
+          <div className="pt-2 flex items-center gap-2 text-body-sm text-kaleo-black bg-kaleo-yellow/10 px-3 py-2 rounded-xl">
             <BadgeCheck className="h-4 w-4" aria-hidden="true" />
-            <span>Entrega grátis conquistada! 🎉</span>
+            <span>Entrega grátis conquistada</span>
           </div>
         )}
 
