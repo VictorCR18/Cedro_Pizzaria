@@ -134,34 +134,34 @@ export function ProductDrawer({ product, isOpen, onClose, onAddToCart }: Product
                 </p>
               </div>
 
-              {/* Quantidade */}
+              {/* Quantidade - mobile-friendly */}
               <div>
                 <label className="label">Quantidade</label>
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center border border-gray-300 rounded-xl overflow-hidden">
+                <div className="flex items-center gap-4 flex-wrap">
+                  <div className="flex items-center border border-gray-300 rounded-xl overflow-hidden min-h-[44px]">
                     <motion.button
-                      whileTap={{ scale: 0.9 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       disabled={quantity <= 1}
-                      className="p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                       aria-label="Diminuir quantidade"
                     >
                       <Minus className="h-5 w-5" />
                     </motion.button>
-                    <span className="px-6 font-bold text-body-lg text-kaleo-black min-w-[3rem] text-center">
+                    <span className="px-4 font-bold text-body-lg text-kaleo-black min-w-[3rem] text-center select-none">
                       {quantity}
                     </span>
                     <motion.button
-                      whileTap={{ scale: 0.9 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => setQuantity((q) => q + 1)}
                       disabled={quantity >= 50}
-                      className="p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                       aria-label="Aumentar quantidade"
                     >
                       <Plus className="h-5 w-5" />
                     </motion.button>
                   </div>
-                  <span className="text-body-sm text-gray-500">
+                  <span className="text-body-sm text-gray-500 whitespace-nowrap">
                     {formatCurrency(product.price)} cada
                   </span>
                 </div>

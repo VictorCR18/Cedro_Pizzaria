@@ -8,6 +8,7 @@ export interface Category {
   _count?: {
     products: number;
   };
+  availableProductCount?: number;
   products?: Product[];
   createdAt: string;
   updatedAt: string;

@@ -15,7 +15,7 @@ import { cn } from '../lib/utils';
 
 export function Checkout() {
   const navigate = useNavigate();
-  const { items, getSubtotal, getTotal, deliveryFee, closeCart } = useCart();
+  const { items, getSubtotal, getTotal, /* deliveryFee, // Comentado: taxa de entrega desativada */ closeCart } = useCart();
   const subtotal = getSubtotal();
   const total = getTotal();
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -121,6 +121,7 @@ export function Checkout() {
                       <span>Subtotal ({itemCount} itens)</span>
                       <span className="font-medium text-kaleo-black">{formatCurrency(subtotal)}</span>
                     </div>
+                    {/* 
                     <div className="flex justify-between text-body-sm text-gray-600">
                       <span className="flex items-center gap-1">
                         <Truck className="h-4 w-4 text-kaleo-yellow" aria-hidden="true" />
@@ -137,6 +138,7 @@ export function Checkout() {
                         )}
                       </span>
                     </div>
+                    */}
                     <div className="flex justify-between pt-2 border-t border-gray-100">
                       <span className="font-bold text-body-lg text-kaleo-black">Total</span>
                       <span className="font-bold text-display-sm text-kaleo-yellow">{formatCurrency(total)}</span>

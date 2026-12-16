@@ -10,8 +10,9 @@ import { cn } from '../../lib/utils';
 
 interface ImageUploadProps {
   value: string | null;
-  onChange: (url: string | null) => void;
+  onChange: (url: string | null, uploadedId?: string) => void | Promise<void>;
   onRemove?: () => void;
+  onUploadingChange?: (isUploading: boolean) => void;
   disabled?: boolean;
   accept?: string;
   maxSizeMB?: number;
@@ -21,6 +22,7 @@ export function ImageUpload({
   value,
   onChange,
   onRemove,
+  onUploadingChange,
   disabled,
   accept = 'image/*',
   maxSizeMB = 5,
@@ -40,6 +42,8 @@ export function ImageUpload({
   }, [maxSizeMB]);
 
   const handleUpload = async (file: File) => {
+    if (isUploading) return;
+
     const error = validateFile(file);
     if (error) {
       toast.error(error);
@@ -47,9 +51,10 @@ export function ImageUpload({
     }
 
     setIsUploading(true);
+    onUploadingChange?.(true);
     try {
       const result = await api.uploadImage(file);
-      onChange(result.url);
+      await onChange(result.url, result.id);
       toast.success('Imagem enviada com sucesso!');
     } catch (error) {
       const message = isAxiosError<{ error?: string }>(error)
@@ -58,6 +63,7 @@ export function ImageUpload({
       toast.error(message);
     } finally {
       setIsUploading(false);
+      onUploadingChange?.(false);
     }
   };
 
@@ -89,10 +95,17 @@ export function ImageUpload({
     if (file) handleUpload(file);
   };
 
-  const handleRemove = () => {
-    onChange(null);
-    onRemove?.();
-    toast.success('Imagem removida');
+  const handleRemove = async () => {
+    try {
+      await onChange(null);
+      onRemove?.();
+      toast.success('Imagem removida');
+    } catch (error) {
+      const message = isAxiosError<{ error?: string }>(error)
+        ? error.response?.data?.error ?? 'Não foi possível remover a imagem. Tente novamente.'
+        : error instanceof Error ? error.message : 'Erro ao remover imagem';
+      toast.error(message);
+    }
   };
 
   const displayUrl = value;
@@ -141,7 +154,8 @@ export function ImageUpload({
                 <motion.button
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  onClick={(e) => { e.stopPropagation(); handleRemove(); }}
+                  onClick={(e) => { e.stopPropagation(); void handleRemove(); }}
+                  disabled={isUploading}
                   className="absolute top-2 right-2 p-1.5 rounded-full bg-black/60 text-white hover:bg-black transition-colors"
                   aria-label="Remover imagem"
                 >

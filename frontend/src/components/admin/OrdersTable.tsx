@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { MoreVertical, Search, ArrowUpDown } from 'lucide-react';
 import {
   Table,
@@ -43,6 +43,8 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
     direction: 'desc',
   });
   const [editingOrder, setEditingOrder] = useState<Order | null>(null);
+  const [pendingStatus, setPendingStatus] = useState<OrderStatus | null>(null);
+  const statusChangeInFlight = useRef(false);
 
   const filteredOrders = orders
     .filter((order) => {
@@ -72,12 +74,20 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
   };
 
   const handleStatusChange = async (order: Order, newStatus: OrderStatus) => {
+    if (statusChangeInFlight.current) return;
+    statusChangeInFlight.current = true;
+    setPendingStatus(newStatus);
+
     try {
       await api.updateOrderStatus(order.id, newStatus);
+      setEditingOrder(null);
       toast.success(`Status atualizado para ${STATUS_OPTIONS.find(s => s.value === newStatus)?.label}`);
       onRefresh();
     } catch (error) {
       toast.error('Erro ao atualizar status');
+    } finally {
+      statusChangeInFlight.current = false;
+      setPendingStatus(null);
     }
   };
 
@@ -155,7 +165,7 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
                   Data <ArrowUpDown className="h-4 w-4 inline ml-1" />
                 </TableHead>
                 <TableHead className="w-48">Pagamento</TableHead>
-                <TableHead className="w-48">Ações</TableHead>
+                <TableHead className="w-24 text-right">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -186,10 +196,10 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
                     {order.paymentMethod.replace('_', ' ').toLowerCase()}
                   </TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-end">
                       <Button
                         variant="ghost"
-                        size="sm"
+                        size="icon"
                         onClick={() => setEditingOrder(order)}
                         aria-label={`Alterar status do pedido ${order.id}`}
                       >
@@ -205,7 +215,12 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
       </div>
 
       {/* Status Change Dialog */}
-      <Dialog open={!!editingOrder} onOpenChange={(open) => !open && setEditingOrder(null)}>
+      <Dialog
+        open={!!editingOrder}
+        onOpenChange={(open) => {
+          if (!open && !statusChangeInFlight.current) setEditingOrder(null);
+        }}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Alterar status do pedido #{editingOrder?.id.slice(0, 8).toUpperCase()}</DialogTitle>
@@ -225,6 +240,8 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
                   variant="outline"
                   className="w-full"
                   onClick={() => handleStatusChange(editingOrder!, status)}
+                  isLoading={pendingStatus === status}
+                  disabled={pendingStatus !== null}
                 >
                   {STATUS_OPTIONS.find(s => s.value === status)?.label}
                 </Button>
@@ -232,7 +249,13 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
             </div>
           </div>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setEditingOrder(null)}>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                if (!statusChangeInFlight.current) setEditingOrder(null);
+              }}
+              disabled={pendingStatus !== null}
+            >
               Cancelar
             </Button>
           </DialogFooter>

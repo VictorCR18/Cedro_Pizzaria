@@ -11,6 +11,7 @@ import { AppError } from '../middleware/errorHandler';
 import { prisma } from '../lib/prisma';
 
 const STORAGE_LIMIT_BYTES = 10_000_000_000;
+const UPLOADED_IMAGE_ID_PATTERN = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}(?:\.[a-zA-Z0-9.]{1,15})?$/i;
 
 export interface UploadResult {
   id: string;
@@ -78,7 +79,7 @@ function getObjectKey(imageUrl: string): string | null {
     return null;
   }
 
-  const basePath = publicBaseUrl.pathname;
+  const basePath = publicBaseUrl.pathname.replace(/\/+$/, '');
   const objectPathPrefix = `${basePath}/`;
   if (
     parsedImageUrl.origin !== publicBaseUrl.origin ||
@@ -95,6 +96,10 @@ function getObjectKey(imageUrl: string): string | null {
   } catch {
     throw new AppError('A URL da imagem contém uma chave inválida.', 400);
   }
+}
+
+function getPublicImageUrl(key: string, publicBaseUrl = getPublicBaseUrl()): string {
+  return `${publicBaseUrl.toString().replace(/\/+$/, '')}/${encodeURIComponent(key)}`;
 }
 
 async function getBucketUsageBytes(s3: S3Client): Promise<number> {
@@ -171,7 +176,7 @@ export async function uploadImage(
 
     return {
       id: key,
-      url: `${publicBaseUrl.toString().replace(/\/+$/, '')}/${encodeURIComponent(key)}`,
+      url: getPublicImageUrl(key, publicBaseUrl),
     };
   }, {
     maxWait: 10_000,
@@ -179,10 +184,7 @@ export async function uploadImage(
   });
 }
 
-export async function deleteImage(imageUrl: string): Promise<void> {
-  const key = getObjectKey(imageUrl);
-  if (!key) return;
-
+async function deleteObject(key: string): Promise<void> {
   try {
     await getClient().send(new DeleteObjectCommand({
       Bucket: env.CLOUDFLARE_R2_BUCKET_NAME,
@@ -192,4 +194,26 @@ export async function deleteImage(imageUrl: string): Promise<void> {
     console.error('[Cloudflare R2] Falha ao remover imagem:', error);
     throw new AppError('Falha ao remover imagem do Cloudflare R2.', 502);
   }
+}
+
+export async function deleteImage(imageUrl: string): Promise<void> {
+  const key = getObjectKey(imageUrl);
+  if (!key) return;
+
+  await deleteObject(key);
+}
+
+export async function deleteUploadedImage(id: string): Promise<void> {
+  if (!UPLOADED_IMAGE_ID_PATTERN.test(id)) {
+    throw new AppError('Identificador de imagem inválido.', 400);
+  }
+
+  const imageUrl = getPublicImageUrl(id);
+  const product = await prisma.product.findFirst({
+    where: { imageUrl },
+    select: { id: true },
+  });
+  if (product) return;
+
+  await deleteObject(id);
 }

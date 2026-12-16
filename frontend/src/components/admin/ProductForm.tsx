@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { isAxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -45,7 +45,56 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
     },
   });
 
+  const pendingImageIds = useRef(new Set<string>());
+  const activePendingImageId = useRef<string | null>(null);
+  const submitInFlight = useRef(false);
+  const [isImageUploading, setIsImageUploading] = useState(false);
   const imageUrl = watch('imageUrl');
+
+  const cleanupPendingImages = async (keepId?: string | null) => {
+    let failed = false;
+    for (const id of [...pendingImageIds.current]) {
+      if (id === keepId) continue;
+      try {
+        await api.deleteUploadedImage(id);
+        pendingImageIds.current.delete(id);
+      } catch {
+        failed = true;
+      }
+    }
+    if (failed) {
+      throw new Error('Não foi possível limpar todas as imagens temporárias.');
+    }
+  };
+
+  const handleImageChange = async (url: string | null, uploadedId?: string) => {
+    const previousId = activePendingImageId.current;
+    activePendingImageId.current = uploadedId ?? null;
+    if (uploadedId) pendingImageIds.current.add(uploadedId);
+    setValue('imageUrl', url ?? '', { shouldDirty: true });
+
+    if (previousId && previousId !== uploadedId) {
+      try {
+        await api.deleteUploadedImage(previousId);
+        pendingImageIds.current.delete(previousId);
+      } catch (error) {
+        if (!uploadedId) throw error;
+        toast.error('Não foi possível limpar a imagem anterior. A limpeza será tentada novamente ao salvar ou cancelar.');
+      }
+    }
+  };
+
+  const handleClose = async () => {
+    if (isSubmitting || submitInFlight.current || isImageUploading) return;
+    try {
+      await cleanupPendingImages();
+      activePendingImageId.current = null;
+      reset();
+      onClose();
+    } catch {
+      toast.error('Não foi possível limpar as imagens temporárias. Tente cancelar novamente.');
+    }
+  };
 
   // Preenche formulário ao editar
   useEffect(() => {
@@ -71,28 +120,50 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
   }, [product, reset]);
 
   const onSubmit = async (data: ProductFormData) => {
+    if (submitInFlight.current) return;
+    submitInFlight.current = true;
     try {
-      if (isEditing && product) {
-        await api.updateProduct(product.id, data);
-        toast.success('Produto atualizado com sucesso!');
-      } else {
-        await api.createProduct(data);
-        toast.success('Produto criado com sucesso!');
+      if (isImageUploading) {
+        toast.error('Aguarde o envio da imagem antes de salvar.');
+        return;
       }
-      onSuccess();
-      onClose();
-    } catch (error) {
-      const message = isAxiosError<{ error?: string }>(error) && error.response?.status && error.response.status < 500
-        ? error.response.data?.error ?? 'Não foi possível salvar o produto.'
-        : 'Não foi possível salvar o produto. Tente novamente.';
-      toast.error(message);
+
+      const committedImageId = activePendingImageId.current;
+      try {
+        await cleanupPendingImages(committedImageId);
+      } catch {
+        toast.error('Não foi possível limpar as imagens substituídas. Tente salvar novamente.');
+        return;
+      }
+
+      try {
+        if (isEditing && product) {
+          await api.updateProduct(product.id, data);
+          toast.success('Produto atualizado com sucesso!');
+        } else {
+          await api.createProduct(data);
+          toast.success('Produto criado com sucesso!');
+        }
+        if (committedImageId) pendingImageIds.current.delete(committedImageId);
+        activePendingImageId.current = null;
+        reset();
+        onSuccess();
+        onClose();
+      } catch (error) {
+        const message = isAxiosError<{ error?: string }>(error) && error.response?.status && error.response.status < 500
+          ? error.response.data?.error ?? 'Não foi possível salvar o produto.'
+          : 'Não foi possível salvar o produto. Tente novamente.';
+        toast.error(message);
+      }
+    } finally {
+      submitInFlight.current = false;
     }
   };
 
   if (!isOpen) return null;
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) void handleClose(); }}>
       <DialogContent className="w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] overflow-y-auto sm:w-full">
         <DialogHeader>
           <DialogTitle>{isEditing ? 'Editar Produto' : 'Novo Produto'}</DialogTitle>
@@ -103,8 +174,8 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
             <label className="label">Imagem do produto</label>
             <ImageUpload
               value={imageUrl || null}
-              onChange={(url) => setValue('imageUrl', url ?? '')}
-              onRemove={() => setValue('imageUrl', '')}
+              onChange={handleImageChange}
+              onUploadingChange={setIsImageUploading}
               accept="image/*"
               maxSizeMB={5}
             />
@@ -190,10 +261,10 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
 
           {/* Actions */}
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="ghost" onClick={() => void handleClose()} disabled={isSubmitting || isImageUploading}>
               Cancelar
             </Button>
-            <Button type="submit" isLoading={isSubmitting} disabled={isSubmitting}>
+            <Button type="submit" isLoading={isSubmitting} disabled={isSubmitting || isImageUploading}>
               {isEditing ? 'Salvar alterações' : 'Criar produto'}
             </Button>
           </DialogFooter>

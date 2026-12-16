@@ -1,29 +1,32 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useQueryClient } from '@tanstack/react-query';
 import { ProductTable } from '../../components/admin/ProductTable';
 import { useProducts } from '../../hooks/useProducts';
 import { useCategories } from '../../hooks/useCategories';
 
 export function AdminProducts() {
+  const queryClient = useQueryClient();
   const {
     data: productsResponse,
     isLoading: productsLoading,
     isFetching: productsFetching,
     isError: productsError,
-    refetch: refetchProducts,
   } = useProducts({ limit: 50 });
   const {
     data: categories,
     isLoading: categoriesLoading,
     isFetching: categoriesFetching,
     isError: categoriesError,
-    refetch: refetchCategories,
   } = useCategories();
   const products = productsResponse?.data ?? [];
 
   const handleRefresh = async () => {
-    await Promise.all([refetchProducts(), refetchCategories()]);
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['products'] }),
+      queryClient.invalidateQueries({ queryKey: ['categories'] }),
+    ]);
   };
 
   return (

@@ -113,12 +113,7 @@ export async function updateProduct(req: Request<ProductParams, {}, UpdateProduc
 
   // Se a imagem mudou, deleta a antiga do R2 quando ela pertence a este bucket.
   if (data.imageUrl !== undefined && data.imageUrl !== product.imageUrl && product.imageUrl) {
-    try {
-      await deleteImage(product.imageUrl);
-    } catch (error) {
-      console.warn('Falha ao deletar imagem antiga:', error);
-      // Não falha a requisição por isso
-    }
+    await deleteImage(product.imageUrl);
   }
 
   const updated = await prisma.product.update({
@@ -137,11 +132,7 @@ export async function deleteProduct(req: Request<ProductParams>, res: Response) 
 
   // Deleta a imagem do R2 se ela pertencer a este bucket.
   if (product.imageUrl) {
-    try {
-      await deleteImage(product.imageUrl);
-    } catch (error) {
-      console.warn('Falha ao deletar imagem do produto:', error);
-    }
+    await deleteImage(product.imageUrl);
   }
 
   await prisma.product.delete({ where: { id } });

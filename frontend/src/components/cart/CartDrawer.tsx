@@ -6,8 +6,6 @@ import { X, ShoppingCart } from 'lucide-react';
 import { useCart } from '../../hooks/useCart';
 import { CartItem } from './CartItem';
 import { CartSummary } from './CartSummary';
-import { Button } from '../ui/Button';
-import { formatCurrency } from '../../lib/utils';
 
 export function CartDrawer() {
   const drawerRef = useRef<HTMLElement>(null);
@@ -18,7 +16,7 @@ export function CartDrawer() {
     getItemCount,
     getSubtotal,
     getTotal,
-    deliveryFee,
+    /* deliveryFee, // Comentado: taxa de entrega desativada */
     updateQuantity,
     updateObservation,
     removeItem,
@@ -124,7 +122,6 @@ export function CartDrawer() {
               <CartSummary
                 itemCount={itemCount}
                 subtotal={subtotal}
-                deliveryFee={deliveryFee}
                 total={total}
                 onCheckout={() => {
                   // Navegar para checkout
@@ -134,23 +131,6 @@ export function CartDrawer() {
               />
             </>
           )}
-        </div>
-
-        {/* Footer mobile */}
-        <div className="lg:hidden p-4 border-t border-gray-100 bg-white sticky bottom-0">
-          <div className="flex items-center justify-between text-body mb-3">
-            <span className="font-medium text-gray-600">Subtotal</span>
-            <span className="font-bold text-body-lg text-kaleo-black">{formatCurrency(subtotal)}</span>
-          </div>
-          <Button
-            variant="primary"
-            className="w-full"
-            size="lg"
-            onClick={() => window.location.href = '/checkout'}
-            disabled={items.length === 0}
-          >
-            Finalizar — {formatCurrency(total)}
-          </Button>
         </div>
       </motion.aside>
     </AnimatePresence>

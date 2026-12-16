@@ -4,13 +4,27 @@ import { AppError } from '../middleware/errorHandler';
 import type { CreateCategoryInput, UpdateCategoryInput, CategoryParams } from '../validators/category';
 
 export async function listCategories(_req: Request, res: Response) {
-  const categories = await prisma.category.findMany({
-    orderBy: { name: 'asc' },
-    include: {
-      _count: { select: { products: true } },
-    },
-  });
-  res.json(categories);
+  const [categories, availableProductsByCategory] = await Promise.all([
+    prisma.category.findMany({
+      orderBy: { name: 'asc' },
+      include: {
+        _count: { select: { products: true } },
+      },
+    }),
+    prisma.product.groupBy({
+      by: ['categoryId'],
+      where: { isAvailable: true },
+      _count: { _all: true },
+    }),
+  ]);
+  const availableProductCounts = new Map(
+    availableProductsByCategory.map(({ categoryId, _count }) => [categoryId, _count._all])
+  );
+
+  res.json(categories.map((category) => ({
+    ...category,
+    availableProductCount: availableProductCounts.get(category.id) ?? 0,
+  })));
 }
 
 export async function getCategory(req: Request<CategoryParams>, res: Response) {

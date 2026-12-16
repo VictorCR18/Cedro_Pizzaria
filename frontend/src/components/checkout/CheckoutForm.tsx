@@ -23,7 +23,7 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
     items,
     getSubtotal,
     getTotal,
-    deliveryFee,
+    /* deliveryFee, // Comentado: taxa de entrega desativada */
     clearCart,
   } = useCart();
 
@@ -41,7 +41,7 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
   } = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
-      deliveryFee,
+      /* deliveryFee, // Comentado: taxa de entrega desativada */
       paymentMethod: 'PIX',
     },
   });
@@ -70,7 +70,7 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
         address: data.address,
         paymentMethod: data.paymentMethod,
         items: orderItems,
-        deliveryFee: data.deliveryFee,
+        deliveryFee: 0, // Taxa de entrega desativada
       };
 
       // Chama API
@@ -134,6 +134,7 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
             <span className="font-medium text-gray-600">Subtotal</span>
             <span className="font-semibold text-body-lg text-kaleo-black">{formatCurrency(subtotal)}</span>
           </div>
+          {/* 
           <div className="flex items-center justify-between text-gray-600">
             <span className="flex items-center gap-2">
               <Truck className="h-4 w-4 text-kaleo-yellow" aria-hidden="true" />
@@ -150,6 +151,7 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
               )}
             </span>
           </div>
+          */}
           <div className="flex items-center justify-between pt-2 border-t border-gray-200">
             <span className="font-bold text-body-lg text-kaleo-black">Total</span>
             <span className="font-bold text-display-sm text-kaleo-yellow">{formatCurrency(total)}</span>

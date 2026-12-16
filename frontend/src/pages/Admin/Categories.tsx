@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { isAxiosError } from 'axios';
 import { AlertCircle, Edit, Plus, RefreshCw, Search, Trash2 } from 'lucide-react';
@@ -22,6 +22,7 @@ export function AdminCategories() {
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [deletingCategory, setDeletingCategory] = useState<Category | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const deleteInFlight = useRef(false);
 
   const filteredCategories = categories.filter((category) =>
     category.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -39,7 +40,8 @@ export function AdminCategories() {
   };
 
   const handleDelete = async () => {
-    if (!deletingCategory) return;
+    if (!deletingCategory || deleteInFlight.current) return;
+    deleteInFlight.current = true;
     setIsDeleting(true);
     try {
       await api.deleteCategory(deletingCategory.id);
@@ -52,6 +54,7 @@ export function AdminCategories() {
         : 'Não foi possível excluir a categoria. Tente novamente.';
       toast.error(message);
     } finally {
+      deleteInFlight.current = false;
       setIsDeleting(false);
     }
   };
@@ -111,7 +114,7 @@ export function AdminCategories() {
                   <TableHead>Tipo</TableHead>
                   <TableHead>Slug</TableHead>
                   <TableHead>Produtos</TableHead>
-                  <TableHead className="w-32 text-right">Ações</TableHead>
+                  <TableHead className="w-36 text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -140,8 +143,7 @@ export function AdminCategories() {
                         <div className="flex justify-end gap-1">
                           <Button
                             variant="ghost"
-                            size="sm"
-                            className="h-9 w-9 p-0"
+                            size="icon"
                             onClick={() => openEdit(category)}
                             aria-label={`Editar ${category.name}`}
                           >
@@ -149,8 +151,8 @@ export function AdminCategories() {
                           </Button>
                           <Button
                             variant="ghost"
-                            size="sm"
-                            className="h-9 w-9 p-0 text-kaleo-red hover:bg-kaleo-red-bg"
+                            size="icon"
+                            className="text-kaleo-red hover:bg-kaleo-red-bg"
                             onClick={() => setDeletingCategory(category)}
                             aria-label={`Excluir ${category.name}`}
                             disabled={(category._count?.products ?? 0) > 0}
@@ -175,7 +177,12 @@ export function AdminCategories() {
         category={editingCategory}
       />
 
-      <Dialog open={!!deletingCategory} onOpenChange={(open) => !open && setDeletingCategory(null)}>
+      <Dialog
+        open={!!deletingCategory}
+        onOpenChange={(open) => {
+          if (!open && !deleteInFlight.current) setDeletingCategory(null);
+        }}
+      >
         <DialogContent className="w-[calc(100%-2rem)] max-w-md sm:w-full">
           <DialogHeader>
             <DialogTitle>Excluir categoria</DialogTitle>
@@ -184,7 +191,13 @@ export function AdminCategories() {
             Tem certeza que deseja excluir <strong>{deletingCategory?.name}</strong>? Esta ação não pode ser desfeita.
           </p>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setDeletingCategory(null)} disabled={isDeleting}>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                if (!deleteInFlight.current) setDeletingCategory(null);
+              }}
+              disabled={isDeleting}
+            >
               Cancelar
             </Button>
             <Button variant="danger" onClick={() => void handleDelete()} isLoading={isDeleting} disabled={isDeleting}>

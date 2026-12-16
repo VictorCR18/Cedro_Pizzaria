@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { isAxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -33,6 +33,7 @@ function createSlug(value: string) {
 
 export function CategoryForm({ isOpen, onClose, onSuccess, category }: CategoryFormProps) {
   const isEditing = !!category;
+  const submitInFlight = useRef(false);
   const {
     register,
     handleSubmit,
@@ -75,6 +76,8 @@ export function CategoryForm({ isOpen, onClose, onSuccess, category }: CategoryF
   }, [isEditing, name, setValue]);
 
   const onSubmit = async (data: CategoryFormData) => {
+    if (submitInFlight.current) return;
+    submitInFlight.current = true;
     try {
       if (isEditing && category) {
         await api.updateCategory(category.id, data);
@@ -90,13 +93,20 @@ export function CategoryForm({ isOpen, onClose, onSuccess, category }: CategoryF
         ? error.response.data?.error ?? 'Não foi possível salvar a categoria.'
         : 'Não foi possível salvar a categoria. Tente novamente.';
       toast.error(message);
+    } finally {
+      submitInFlight.current = false;
     }
   };
 
   if (!isOpen) return null;
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open && !isSubmitting && !submitInFlight.current) onClose();
+      }}
+    >
       <DialogContent className="w-[calc(100%-2rem)] max-w-lg sm:w-full">
         <DialogHeader>
           <DialogTitle>{isEditing ? 'Editar Categoria' : 'Nova Categoria'}</DialogTitle>
@@ -135,7 +145,14 @@ export function CategoryForm({ isOpen, onClose, onSuccess, category }: CategoryF
             autoComplete="off"
           />
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                if (!submitInFlight.current) onClose();
+              }}
+              disabled={isSubmitting}
+            >
               Cancelar
             </Button>
             <Button type="submit" isLoading={isSubmitting} disabled={isSubmitting}>

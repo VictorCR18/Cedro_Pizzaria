@@ -1,31 +1,32 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Truck, BadgeCheck } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { formatCurrency } from '../../lib/utils';
 
 interface CartSummaryProps {
   itemCount: number;
   subtotal: number;
-  deliveryFee: number;
+  /* deliveryFee: number; // Comentado: taxa de entrega desativada */
   total: number;
   onCheckout: () => void;
   isEmpty: boolean;
-  freeDeliveryThreshold?: number;
+  /* freeDeliveryThreshold?: number; // Comentado: entrega grátis desativada */
 }
 
 export function CartSummary({
   itemCount,
   subtotal,
-  deliveryFee,
+  /* deliveryFee, // Comentado: taxa de entrega desativada */
   total,
   onCheckout,
   isEmpty,
-  freeDeliveryThreshold = 50,
+  /* freeDeliveryThreshold = 50, // Comentado: entrega grátis desativada */
 }: CartSummaryProps) {
+  /* 
   const isFreeDelivery = subtotal >= freeDeliveryThreshold;
   const remainingForFreeDelivery = Math.max(0, freeDeliveryThreshold - subtotal);
+  */
 
   return (
     <motion.div
@@ -40,6 +41,7 @@ export function CartSummary({
           <span className="font-semibold text-kaleo-black">{formatCurrency(subtotal)}</span>
         </div>
 
+        {/* 
         <div className="flex items-center justify-between text-body text-gray-600">
           <div className="flex items-center gap-2">
             <Truck className="h-5 w-5 text-kaleo-yellow" aria-hidden="true" />
@@ -57,7 +59,7 @@ export function CartSummary({
           </span>
         </div>
 
-        {/* Progresso para entrega grátis */}
+        // Progresso para entrega grátis
         {!isFreeDelivery && subtotal > 0 && (
           <div className="pt-2 space-y-2">
             <div className="flex items-center justify-between text-body-sm text-gray-500">
@@ -80,6 +82,7 @@ export function CartSummary({
             <span>Entrega grátis conquistada</span>
           </div>
         )}
+        */}
 
         <div className="border-t border-gray-200 pt-3 flex items-center justify-between">
           <span className="font-bold text-body-lg text-kaleo-black">Total</span>

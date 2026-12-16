@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import multer from 'multer';
 import { authRequired } from '../middleware/auth';
-import { uploadImage } from '../services/r2';
+import { deleteUploadedImage, uploadImage } from '../services/r2';
 import { AppError } from '../middleware/errorHandler';
 
 const router = Router();
@@ -33,6 +33,11 @@ router.post('/', authRequired, upload.single('file'), async (req, res) => {
     console.error('Erro no upload:', error);
     throw error;
   }
+});
+
+router.delete('/:id', authRequired, async (req, res) => {
+  await deleteUploadedImage(req.params.id);
+  res.status(204).send();
 });
 
 export default router;

@@ -76,8 +76,8 @@ export function CartItem({ item, onUpdateQuantity, onUpdateObservation, onRemove
           </div>
         </div>
 
-        {/* Preço e Quantidade */}
-        <div className="mt-3 flex items-center justify-between">
+        {/* Preço e Quantidade - responsive layout */}
+        <div className="mt-3 flex flex-col gap-3">
           <div className="flex items-center gap-2">
             <span className="font-bold text-body-lg text-kaleo-black">
               {formatCurrency(itemTotal)}
@@ -87,28 +87,28 @@ export function CartItem({ item, onUpdateQuantity, onUpdateObservation, onRemove
             </Badge>
           </div>
 
-          {/* Controle de quantidade */}
-          <div className="flex items-center border border-gray-300 rounded-xl overflow-hidden">
+          {/* Controle de quantidade - mobile-friendly */}
+          <div className="grid grid-cols-3 items-center border border-gray-300 rounded-xl overflow-hidden min-h-[48px] w-full lg:max-w-[180px] lg:self-end">
             <motion.button
-              whileTap={{ scale: 0.9 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => onUpdateQuantity(product.id, quantity - 1)}
               disabled={quantity <= 1}
-              className="p-2 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="w-full p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Diminuir quantidade"
             >
-              <Minus className="h-4 w-4" />
+              <Minus className="h-5 w-5" />
             </motion.button>
-            <span className="px-3 font-semibold text-body text-kaleo-black min-w-[2.5rem] text-center">
+            <span className="w-full px-3 font-semibold text-body-lg text-kaleo-black min-w-[2.5rem] text-center select-none">
               {quantity}
             </span>
             <motion.button
-              whileTap={{ scale: 0.9 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => onUpdateQuantity(product.id, quantity + 1)}
               disabled={quantity >= 50}
-              className="p-2 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="w-full p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Aumentar quantidade"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-5 w-5" />
             </motion.button>
           </div>
         </div>

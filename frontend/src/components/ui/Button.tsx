@@ -3,7 +3,7 @@ import { cn } from '../../lib/utils';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'icon';
   isLoading?: boolean;
 }
 
@@ -23,6 +23,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       sm: 'px-4 py-2 text-body-sm',
       md: 'px-6 py-3 text-body',
       lg: 'px-8 py-4 text-body-lg',
+      icon: 'h-12 w-12 shrink-0 p-0',
     };
 
     return (

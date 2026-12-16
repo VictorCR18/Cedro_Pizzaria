@@ -26,9 +26,9 @@ const CATEGORY_LABELS: Record<CategoryType, string> = {
 };
 
 export function CategoryTabs({ categories, activeCategory, onChange }: CategoryTabsProps) {
-  // Filtra apenas categorias que têm produtos
+  // Filtra categorias que têm produtos disponíveis no cardápio
   const availableCategories = Array.isArray(categories)
-    ? categories.filter((c) => (c._count?.products ?? 0) > 0)
+    ? categories.filter((c) => (c.availableProductCount ?? 0) > 0)
     : [];
 
   return (
@@ -83,16 +83,16 @@ export function CategoryTabs({ categories, activeCategory, onChange }: CategoryT
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                   <span>{label}</span>
-                  {category._count?.products && (
+                  {category.availableProductCount ? (
                     <span className={cn(
                       'rounded-full px-2 py-0.5 text-caption font-medium',
                       isActive
                         ? 'bg-kaleo-black text-white'
                         : 'bg-gray-100 text-kaleo-black'
                     )}>
-                      {category._count.products}
+                      {category.availableProductCount}
                     </span>
-                  )}
+                  ) : null}
                 </motion.button>
               );
             })}

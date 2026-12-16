@@ -211,6 +211,10 @@ class ApiClient {
     });
     return data;
   }
+
+  async deleteUploadedImage(id: string): Promise<void> {
+    await this.client.delete(`/upload/${encodeURIComponent(id)}`);
+  }
 }
 
 export const api = new ApiClient();

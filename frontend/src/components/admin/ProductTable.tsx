@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AlertCircle, Edit, Eye, EyeOff, Package, Plus, RefreshCw, Search, SearchX, Trash2 } from 'lucide-react';
 import { isAxiosError } from 'axios';
@@ -32,6 +32,8 @@ interface ProductTableProps {
   onRefresh: () => void | Promise<void>;
 }
 
+type ProductAction = 'availability' | 'delete';
+
 export function ProductTable({
   products,
   categories,
@@ -52,8 +54,27 @@ export function ProductTable({
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [deletingProduct, setDeletingProduct] = useState<Product | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [updatingProductId, setUpdatingProductId] = useState<string | null>(null);
+  const [pendingProductActions, setPendingProductActions] = useState<Map<string, ProductAction>>(() => new Map());
+  const pendingProductActionsRef = useRef(new Map<string, ProductAction>());
+  const isDeleting = deletingProduct
+    ? pendingProductActions.get(deletingProduct.id) === 'delete'
+    : false;
+
+  const startProductAction = (productId: string, action: ProductAction) => {
+    if (pendingProductActionsRef.current.has(productId)) return false;
+    const nextActions = new Map(pendingProductActionsRef.current);
+    nextActions.set(productId, action);
+    pendingProductActionsRef.current = nextActions;
+    setPendingProductActions(nextActions);
+    return true;
+  };
+
+  const finishProductAction = (productId: string) => {
+    const nextActions = new Map(pendingProductActionsRef.current);
+    nextActions.delete(productId);
+    pendingProductActionsRef.current = nextActions;
+    setPendingProductActions(nextActions);
+  };
 
   useEffect(() => {
     const type = searchParams.get('type');
@@ -65,7 +86,7 @@ export function ProductTable({
   }, [searchParams]);
 
   const handleDelete = async (product: Product) => {
-    setIsDeleting(true);
+    if (!startProductAction(product.id, 'delete')) return;
     try {
       await api.deleteProduct(product.id);
       setDeletingProduct(null);
@@ -77,12 +98,12 @@ export function ProductTable({
         : 'Não foi possível excluir o produto. Tente novamente.';
       toast.error(message);
     } finally {
-      setIsDeleting(false);
+      finishProductAction(product.id);
     }
   };
 
   const handleToggleAvailability = async (product: Product) => {
-    setUpdatingProductId(product.id);
+    if (!startProductAction(product.id, 'availability')) return;
     try {
       await api.updateProduct(product.id, { isAvailable: !product.isAvailable });
       await onRefresh();
@@ -95,7 +116,7 @@ export function ProductTable({
         : 'Não foi possível alterar a disponibilidade. Tente novamente.';
       toast.error(message);
     } finally {
-      setUpdatingProductId(null);
+      finishProductAction(product.id);
     }
   };
 
@@ -136,29 +157,29 @@ export function ProductTable({
     <div className="flex items-center justify-end gap-1">
       <Button
         variant="ghost"
-        size="sm"
-        className="h-9 w-9 p-0"
+        size="icon"
         onClick={() => { setEditingProduct(product); setIsFormOpen(true); }}
+        disabled={pendingProductActions.has(product.id)}
         aria-label={`Editar ${product.name}`}
       >
         <Edit className="h-4 w-4" />
       </Button>
       <Button
         variant="ghost"
-        size="sm"
-        className="h-9 w-9 p-0"
+        size="icon"
         onClick={() => handleToggleAvailability(product)}
-        disabled={updatingProductId === product.id || isDeleting}
+        isLoading={pendingProductActions.get(product.id) === 'availability'}
+        disabled={pendingProductActions.has(product.id)}
         aria-label={product.isAvailable ? `Desativar ${product.name}` : `Ativar ${product.name}`}
       >
         {product.isAvailable ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </Button>
       <Button
         variant="ghost"
-        size="sm"
-        className="h-9 w-9 p-0 text-kaleo-red hover:bg-kaleo-red-bg"
+        size="icon"
+        className="text-kaleo-red hover:bg-kaleo-red-bg"
         onClick={() => setDeletingProduct(product)}
-        disabled={isDeleting || updatingProductId === product.id}
+        disabled={pendingProductActions.has(product.id)}
         aria-label={`Excluir ${product.name}`}
       >
         <Trash2 className="h-4 w-4" />
@@ -327,7 +348,7 @@ export function ProductTable({
                     <TableHead>Categoria</TableHead>
                     <TableHead className="text-right">Preço</TableHead>
                     <TableHead>Disponibilidade</TableHead>
-                    <TableHead className="w-36 text-right">Ações</TableHead>
+                    <TableHead className="w-48 text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -385,7 +406,11 @@ export function ProductTable({
       {/* Delete Confirmation Dialog */}
       <Dialog
         open={!!deletingProduct}
-        onOpenChange={(open) => !open && !isDeleting && setDeletingProduct(null)}
+        onOpenChange={(open) => {
+          if (!open && (!deletingProduct || !pendingProductActionsRef.current.has(deletingProduct.id))) {
+            setDeletingProduct(null);
+          }
+        }}
       >
         <DialogContent className="w-[calc(100%-2rem)] sm:w-full">
           <DialogHeader>
@@ -396,7 +421,15 @@ export function ProductTable({
             Esta ação não pode ser desfeita e a imagem vinculada também será removida.
           </p>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setDeletingProduct(null)} disabled={isDeleting}>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                if (!deletingProduct || !pendingProductActionsRef.current.has(deletingProduct.id)) {
+                  setDeletingProduct(null);
+                }
+              }}
+              disabled={isDeleting}
+            >
               Cancelar
             </Button>
             <Button

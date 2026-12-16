@@ -6,7 +6,7 @@ import { formatCurrency } from '../lib/utils';
 interface CartState {
   items: CartItem[];
   isOpen: boolean;
-  deliveryFee: number;
+  /* deliveryFee: number; // Comentado: taxa de entrega desativada */
 
   // Actions
   addItem: (product: Product, quantity?: number, observation?: string) => void;
@@ -17,7 +17,7 @@ interface CartState {
   toggleCart: () => void;
   openCart: () => void;
   closeCart: () => void;
-  setDeliveryFee: (fee: number) => void;
+  /* setDeliveryFee: (fee: number) => void; // Comentado: taxa de entrega desativada */
 
   // Computed
   getItemCount: () => number;
@@ -25,7 +25,7 @@ interface CartState {
   getTotal: () => number;
   getFormattedSubtotal: () => string;
   getFormattedTotal: () => string;
-  getFormattedDeliveryFee: () => string;
+  /* getFormattedDeliveryFee: () => string; // Comentado: taxa de entrega desativada */
 }
 
 export const useCart = create<CartState>()(
@@ -33,7 +33,7 @@ export const useCart = create<CartState>()(
     (set, get) => ({
       items: [],
       isOpen: false,
-      deliveryFee: 5.0,
+      /* deliveryFee: 5.0, // Comentado: taxa de entrega desativada */
 
       addItem: (product, quantity = 1, observation = '') => {
         set((state) => {
@@ -86,25 +86,25 @@ export const useCart = create<CartState>()(
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
 
-      setDeliveryFee: (fee) => set({ deliveryFee: fee }),
+      /* setDeliveryFee: (fee) => set({ deliveryFee: fee }); // Comentado: taxa de entrega desativada */
 
       getItemCount: () => get().items.reduce((sum, item) => sum + item.quantity, 0),
 
       getSubtotal: () => get().items.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
 
-      getTotal: () => get().getSubtotal() + get().deliveryFee,
+      getTotal: () => get().getSubtotal(), // Comentado: taxa de entrega desativada
 
       getFormattedSubtotal: () => formatCurrency(get().getSubtotal()),
 
       getFormattedTotal: () => formatCurrency(get().getTotal()),
 
-      getFormattedDeliveryFee: () => formatCurrency(get().deliveryFee),
+      /* getFormattedDeliveryFee: () => formatCurrency(get().deliveryFee); // Comentado: taxa de entrega desativada */
     }),
     {
       name: 'kaleo-cart',
       partialize: (state) => ({
         items: state.items,
-        deliveryFee: state.deliveryFee,
+        /* deliveryFee: state.deliveryFee, // Comentado: taxa de entrega desativada */
       }),
     }
   )
