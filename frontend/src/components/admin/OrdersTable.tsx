@@ -79,9 +79,16 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
     setPendingStatus(newStatus);
 
     try {
-      await api.updateOrderStatus(order.id, newStatus);
+      const updated = await api.updateOrderStatus(order.id, newStatus);
       setEditingOrder(null);
-      toast.success(`Status atualizado para ${STATUS_OPTIONS.find(s => s.value === newStatus)?.label}`);
+      const label = STATUS_OPTIONS.find((s) => s.value === newStatus)?.label;
+      if (updated.whatsappNotification === 'failed') {
+        toast.warning(`Status atualizado para ${label}`, {
+          description: 'Não foi possível avisar o cliente no WhatsApp.',
+        });
+      } else {
+        toast.success(`Status atualizado para ${label}`);
+      }
       onRefresh();
     } catch (error) {
       toast.error('Erro ao atualizar status');

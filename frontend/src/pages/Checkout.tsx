@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Truck, ShieldCheck, CreditCard, CheckCircle } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -15,6 +15,7 @@ import { cn } from '../lib/utils';
 
 export function Checkout() {
   const navigate = useNavigate();
+  const justPlacedOrder = useRef(false);
   const { items, getSubtotal, getTotal, /* deliveryFee, // Comentado: taxa de entrega desativada */ closeCart } = useCart();
   const subtotal = getSubtotal();
   const total = getTotal();
@@ -22,7 +23,7 @@ export function Checkout() {
 
   // Redireciona se carrinho vazio
   useEffect(() => {
-    if (items.length === 0) {
+    if (items.length === 0 && !justPlacedOrder.current) {
       navigate('/');
     }
   }, [items.length, navigate]);
@@ -36,8 +37,9 @@ export function Checkout() {
     return null; // Será redirecionado
   }
 
-  const handleSuccess = () => {
-    navigate('/');
+  const handleSuccess = (orderId: string) => {
+    justPlacedOrder.current = true;
+    navigate(`/pedido/${orderId}`, { replace: true });
   };
 
   return (

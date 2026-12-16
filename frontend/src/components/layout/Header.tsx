@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingCart, Menu, X } from 'lucide-react';
+import { ShoppingCart, Menu, X, Package } from 'lucide-react';
 import { useCart } from '../../hooks/useCart';
+import { getLastOrderId } from '../../lib/lastOrder';
 import { Button } from '../ui/Button';
 import { Logo } from './Logo';
 
@@ -19,6 +20,7 @@ export function Header() {
   const itemCount = getItemCount();
   const total = getFormattedTotal();
   const isHome = location.pathname === '/';
+  const lastOrderId = getLastOrderId();
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 bg-cedro-black text-white">
@@ -26,7 +28,7 @@ export function Header() {
         <div className="flex h-16 items-center justify-between gap-4">
           <Logo />
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-6 md:flex lg:gap-8">
             {LINKS.map((link) => (
               <li key={link.href}>
                 <a href={link.href} className="text-body font-medium text-white transition-colors hover:text-cedro-yellow">
@@ -34,6 +36,17 @@ export function Header() {
                 </a>
               </li>
             ))}
+            {lastOrderId && (
+              <li>
+                <Link
+                  to={`/pedido/${lastOrderId}`}
+                  className="inline-flex items-center gap-1.5 text-body font-medium text-cedro-yellow transition-colors hover:text-cedro-yellow-hover"
+                >
+                  <Package className="h-4 w-4" aria-hidden="true" />
+                  Acompanhar pedido
+                </Link>
+              </li>
+            )}
           </ul>
 
           <div className="flex items-center gap-2">
@@ -95,6 +108,18 @@ export function Header() {
                 </a>
               </li>
             ))}
+            {lastOrderId && (
+              <li>
+                <Link
+                  to={`/pedido/${lastOrderId}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-2 py-3 text-body-lg font-medium text-cedro-yellow"
+                >
+                  <Package className="h-5 w-5" aria-hidden="true" />
+                  Acompanhar pedido
+                </Link>
+              </li>
+            )}
           </motion.ul>
         )}
       </AnimatePresence>

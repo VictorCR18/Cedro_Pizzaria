@@ -122,6 +122,21 @@ As variaveis do backend podem ficar na raiz do projeto ou em `backend/.env`. A c
 | `CLOUDFLARE_R2_BUCKET_NAME` | Nao | Nome do bucket R2 |
 | `CLOUDFLARE_R2_PUBLIC_BASE_URL` | Nao | URL publica das imagens |
 | `WHATSAPP_NUMBER` | Nao | Numero usado no link do WhatsApp |
+| `WUZAPI_URL` | Nao | URL base da instancia WuzAPI (avisos automaticos de status) |
+| `WUZAPI_TOKEN` | Nao | Token do usuario WuzAPI |
+| `FRONTEND_URL` | Nao | URL publica do frontend para links de acompanhamento; padrao `http://localhost:5173` em dev e `https://cedropizzaria.vercel.app` em producao |
+
+### Acompanhamento de pedidos e WuzAPI
+
+Cada pedido tem uma pagina publica em `/pedido/:id` que atualiza o status automaticamente a cada 10 segundos. Ao mudar o status no painel admin, o backend tambem envia uma mensagem ao cliente pelo WhatsApp usando a WuzAPI.
+
+Para ativar os avisos automaticos:
+
+1. Suba uma instancia da WuzAPI (projeto gratuito e self-hosted) acessivel pela internet; a URL precisa ser alcancavel pelo backend hospedado na Vercel.
+2. Crie um usuario/token, conecte o numero da pizzaria via QR code e defina `WUZAPI_URL` e `WUZAPI_TOKEN`.
+3. Defina `FRONTEND_URL` com a URL publica do site, por exemplo `https://cedropizzaria.vercel.app`.
+
+Sem `WUZAPI_URL` e `WUZAPI_TOKEN`, o status e a pagina de acompanhamento continuam funcionando; apenas o aviso automatico e ignorado. Como a WuzAPI usa o protocolo do WhatsApp Web, use um numero dedicado e monitore a conexao.
 
 Antes de executar as migracoes no Neon, habilite a extensao `pgcrypto`:
 

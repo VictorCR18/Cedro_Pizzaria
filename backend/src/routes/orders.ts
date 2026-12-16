@@ -13,6 +13,7 @@ const router = Router();
 
 // Cliente (público)
 router.post('/', validate(createOrderSchema), ctrl.createOrder as any);
+router.get('/:id/tracking', validate(orderParamsSchema), ctrl.getOrderTracking as any);
 
 // Admin (protegidas)
 router.get('/', authRequired, validate(orderQuerySchema), ctrl.listOrders as any);

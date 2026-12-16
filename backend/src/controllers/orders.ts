@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../lib/prisma';
 import { AppError } from '../middleware/errorHandler';
-import { generateOrderWhatsAppLink } from '../services/whatsapp';
+import { generateOrderWhatsAppLink, sendOrderStatusNotification } from '../services/whatsapp';
 import type { CreateOrderInput, UpdateOrderStatusInput, OrderParams, OrderQuery } from '../validators/order';
 
 interface OrderItemWithPrice {
@@ -45,6 +45,26 @@ export async function listOrders(req: Request<{}, {}, {}, OrderQuery>, res: Resp
   res.json({
     data: orders,
     pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+  });
+}
+
+export async function getOrderTracking(req: Request<OrderParams>, res: Response) {
+  const { id } = req.params;
+  const order = await prisma.order.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      status: true,
+      total: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+  if (!order) throw new AppError('Pedido não encontrado', 404);
+
+  res.json({
+    ...order,
+    total: Number(order.total),
   });
 }
 
@@ -141,7 +161,17 @@ export async function updateOrderStatus(req: Request<OrderParams, {}, UpdateOrde
     },
   });
 
-  res.json(updated);
+  const statusChanged = order.status !== updated.status;
+  const whatsappNotification = statusChanged
+    ? await sendOrderStatusNotification({
+        id: updated.id,
+        customerName: updated.customerName,
+        customerPhone: updated.customerPhone,
+        status: updated.status,
+      })
+    : 'skipped';
+
+  res.json({ ...updated, whatsappNotification });
 }
 
 export async function getOrderStats(_req: Request, res: Response) {

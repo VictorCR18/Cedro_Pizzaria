@@ -13,9 +13,10 @@ import { useCart } from '../../hooks/useCart';
 import { api } from '../../services/api';
 import { toast } from 'sonner';
 import { digitsOnly, formatCurrency, formatPhone, getErrorMessage } from '../../lib/utils';
+import { saveLastOrderId } from '../../lib/lastOrder';
 
 interface CheckoutFormProps {
-  onSuccess?: () => void;
+  onSuccess?: (orderId: string) => void;
 }
 
 export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
@@ -77,19 +78,21 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
       // Chama API
       const response = await api.createOrder(orderData);
 
+      saveLastOrderId(response.id);
+
       // Limpa carrinho
       clearCart();
 
-      // Redireciona para WhatsApp
+      // Abre o WhatsApp em outra aba e mantém esta para acompanhar o pedido
       if (response.whatsappUrl) {
         window.open(response.whatsappUrl, '_blank', 'noopener,noreferrer');
       }
 
       toast.success('Pedido enviado!', {
-        description: 'Redirecionando para o WhatsApp para confirmar...',
+        description: 'Abrimos o WhatsApp em outra aba. Acompanhe o status por aqui.',
       });
 
-      onSuccess?.();
+      onSuccess?.(response.id);
     } catch (error: unknown) {
       const message = getErrorMessage(error, 'Erro ao processar pedido');
       toast.error('Erro no pedido', { description: message });

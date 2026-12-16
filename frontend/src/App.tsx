@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { Home } from './pages/Home';
 import { Checkout } from './pages/Checkout';
+import { OrderTracking } from './pages/OrderTracking';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { AdminLogin } from './pages/Admin/Login';
@@ -33,6 +34,7 @@ function App() {
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/checkout" element={<Checkout />} />
+          <Route path="/pedido/:id" element={<OrderTracking />} />
 
           {/* Admin Login (Public) */}
           <Route path="/admin/login" element={<AdminLogin />} />

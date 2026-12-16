@@ -3,6 +3,8 @@ import type {
   Category,
   Product,
   Order,
+  OrderTracking,
+  UpdateOrderStatusResponse,
   PaginatedResponse,
   OrderStats,
   SalesChartPoint,
@@ -191,8 +193,13 @@ class ApiClient {
     return data;
   }
 
-  async updateOrderStatus(id: string, status: string): Promise<Order> {
-    const { data } = await this.client.patch<Order>(`/orders/${id}/status`, { status });
+  async getOrderTracking(id: string): Promise<OrderTracking> {
+    const { data } = await this.client.get<OrderTracking>(`/orders/${id}/tracking`);
+    return data;
+  }
+
+  async updateOrderStatus(id: string, status: string): Promise<UpdateOrderStatusResponse> {
+    const { data } = await this.client.patch<UpdateOrderStatusResponse>(`/orders/${id}/status`, { status });
     return data;
   }
 

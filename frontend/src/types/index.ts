@@ -58,6 +58,20 @@ export interface Order {
   whatsappUrl?: string;
 }
 
+export type WhatsAppNotificationResult = 'sent' | 'skipped' | 'failed';
+
+export interface OrderTracking {
+  id: string;
+  status: OrderStatus;
+  total: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type UpdateOrderStatusResponse = Order & {
+  whatsappNotification?: WhatsAppNotificationResult;
+};
+
 export interface AdminNotification {
   id: string;
   type: 'new-order';
