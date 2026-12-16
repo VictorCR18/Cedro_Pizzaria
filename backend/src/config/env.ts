@@ -31,8 +31,6 @@ export const env = {
   CLOUDFLARE_R2_BUCKET_NAME: process.env.CLOUDFLARE_R2_BUCKET_NAME ?? '',
   CLOUDFLARE_R2_PUBLIC_BASE_URL: process.env.CLOUDFLARE_R2_PUBLIC_BASE_URL ?? '',
   WHATSAPP_NUMBER: process.env.WHATSAPP_NUMBER ?? '5585999458074',
-  WUZAPI_URL: process.env.WUZAPI_URL ?? '',
-  WUZAPI_TOKEN: process.env.WUZAPI_TOKEN ?? '',
   FRONTEND_URL: (
     process.env.FRONTEND_URL ??
     (nodeEnv === 'production' ? 'https://cedropizzaria.vercel.app' : 'http://localhost:5173')

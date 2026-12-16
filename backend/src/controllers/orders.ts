@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../lib/prisma';
 import { AppError } from '../middleware/errorHandler';
-import { generateOrderWhatsAppLink, sendOrderStatusNotification } from '../services/whatsapp';
+import { generateOrderWhatsAppLink } from '../services/whatsapp';
 import type { CreateOrderInput, UpdateOrderStatusInput, OrderParams, OrderQuery } from '../validators/order';
 
 interface OrderItemWithPrice {
@@ -161,17 +161,7 @@ export async function updateOrderStatus(req: Request<OrderParams, {}, UpdateOrde
     },
   });
 
-  const statusChanged = order.status !== updated.status;
-  const whatsappNotification = statusChanged
-    ? await sendOrderStatusNotification({
-        id: updated.id,
-        customerName: updated.customerName,
-        customerPhone: updated.customerPhone,
-        status: updated.status,
-      })
-    : 'skipped';
-
-  res.json({ ...updated, whatsappNotification });
+  res.json(updated);
 }
 
 export async function getOrderStats(_req: Request, res: Response) {
