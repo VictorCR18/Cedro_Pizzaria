@@ -115,17 +115,28 @@ export function ImageUpload({
       {/* Drop Zone / Preview */}
       <div
         className={cn(
-          'relative aspect-[4/3] rounded-2xl border-2 transition-all',
+          'relative aspect-[4/3] rounded-2xl border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cedro-yellow focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900',
           disabled
-            ? 'bg-gray-50 border-gray-200 cursor-not-allowed'
+            ? 'bg-gray-50 border-gray-200 cursor-not-allowed dark:bg-gray-800 dark:border-gray-700'
             : isDragging
-            ? 'border-kaleo-yellow bg-kaleo-yellow/5'
-            : 'border-gray-200 bg-white hover:border-gray-300'
+            ? 'border-cedro-yellow bg-cedro-yellow/5'
+            : 'border-gray-200 bg-white hover:border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:hover:border-gray-500'
         )}
+        role="button"
+        tabIndex={disabled || isUploading ? -1 : 0}
+        aria-label="Selecionar imagem do produto"
+        aria-disabled={disabled || isUploading}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => !disabled && !isUploading && fileInputRef.current?.click()}
+        onKeyDown={(event) => {
+          if (event.target !== event.currentTarget || disabled || isUploading) return;
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            fileInputRef.current?.click();
+          }
+        }}
       >
         <input
           ref={fileInputRef}
@@ -179,18 +190,18 @@ export function ImageUpload({
               className="w-full h-full flex flex-col items-center justify-center gap-3 p-6 text-center"
             >
               <div className={cn(
-                'p-3 rounded-full bg-gray-100 text-gray-400',
+                'rounded-full bg-gray-100 p-3 text-gray-400 dark:bg-gray-800 dark:text-gray-500',
                 disabled && 'opacity-50'
               )}>
                 <Cloud className="h-8 w-8" />
               </div>
               <div>
-                <p className="font-medium text-gray-700">Clique ou arraste uma imagem</p>
-                <p className="text-body-sm text-gray-500">
+                <p className="font-medium text-gray-700 dark:text-gray-200">Clique ou arraste uma imagem</p>
+                <p className="text-body-sm text-gray-500 dark:text-gray-400">
                   PNG, JPG, WebP, AVIF · Máx. {maxSizeMB}MB
                 </p>
               </div>
-              <Upload className="h-6 w-6 text-gray-300" />
+              <Upload className="h-6 w-6 text-gray-300 dark:text-gray-600" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -199,7 +210,7 @@ export function ImageUpload({
       {/* Status */}
       <div className="mt-3 flex items-center gap-3 text-body-sm">
         {isUploading && (
-          <div className="flex items-center gap-2 text-kaleo-yellow">
+          <div className="flex items-center gap-2 text-cedro-yellow">
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
             <span>Enviando para Cloudflare...</span>
           </div>
@@ -211,7 +222,7 @@ export function ImageUpload({
           </div>
         )}
         {!displayUrl && !isUploading && (
-          <span className="text-gray-400">Nenhuma imagem selecionada</span>
+          <span className="text-gray-400 dark:text-gray-500">Nenhuma imagem selecionada</span>
         )}
       </div>
     </div>

@@ -27,7 +27,7 @@ The client-side polling option is selected to keep the change small while stayin
 
 - Add `AdminNotification` type: `id` (order id), `type: 'new-order'`, `title`, `description`, `createdAt`.
 - New hook `useAdminNotifications`: queries `GET /api/orders?limit=50` with React Query (`queryKey: ['orders', { limit: 50 }]`, `refetchInterval: 30000`, `staleTime: 30000`) so it shares cache with the orders page and updates after status changes. Maps pending orders (newest first) to notifications.
-- Persisted Zustand store (key `kaleo-admin-notifications`) keeps `readIds` (capped to the most recent 200) with `markAsRead(id)` and `markAllAsRead(ids)`. Unread count is the number of current notifications whose id is not in `readIds`. Pending orders that leave `PENDENTE` disappear automatically.
+- Persisted Zustand store (key `cedro-admin-notifications`) keeps `readIds` (capped to the most recent 200) with `markAsRead(id)` and `markAllAsRead(ids)`. Unread count is the number of current notifications whose id is not in `readIds`. Pending orders that leave `PENDENTE` disappear automatically.
 
 ### UI
 

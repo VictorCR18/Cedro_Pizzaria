@@ -58,15 +58,15 @@ class ApiClient {
   setToken(token: string | null) {
     this.token = token;
     if (token) {
-      localStorage.setItem('kaleo_admin_token', token);
+      localStorage.setItem('cedro_admin_token', token);
     } else {
-      localStorage.removeItem('kaleo_admin_token');
+      localStorage.removeItem('cedro_admin_token');
     }
   }
 
   getToken(): string | null {
     if (!this.token && typeof window !== 'undefined') {
-      this.token = localStorage.getItem('kaleo_admin_token');
+      this.token = localStorage.getItem('cedro_admin_token');
     }
     return this.token;
   }
@@ -74,7 +74,7 @@ class ApiClient {
   clearToken() {
     this.token = null;
     if (typeof window !== 'undefined') {
-      localStorage.removeItem('kaleo_admin_token');
+      localStorage.removeItem('cedro_admin_token');
     }
   }
 
@@ -91,6 +91,10 @@ class ApiClient {
 
   async logout(): Promise<void> {
     this.clearToken();
+  }
+
+  async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    await this.client.put('/auth/password', { currentPassword, newPassword });
   }
 
   // Categories

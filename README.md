@@ -1,4 +1,4 @@
-# Kaleo Pizzaria
+# Cedro Pizzaria
 
 Aplicacao full-stack de delivery para pizzaria, com cardapio publico, carrinho de compras, checkout, envio do pedido pelo WhatsApp e painel administrativo protegido.
 
@@ -55,7 +55,7 @@ Aplicacao full-stack de delivery para pizzaria, com cardapio publico, carrinho d
 ## Estrutura do projeto
 
 ```text
-kaleo-pizzaria/
+cedro-pizzaria/
 ├── backend/
 │   ├── prisma/
 │   │   ├── migrations/
@@ -219,7 +219,7 @@ POST /api/auth/login
 Content-Type: application/json
 
 {
-  "password": "kaleo2024"
+  "password": "cedro2024"
 }
 ```
 
@@ -271,7 +271,7 @@ Authorization: Bearer SEU_TOKEN
 A API permite requicoes das origens:
 
 - `http://localhost:5173`
-- `https://kaleopizzaria.vercel.app`
+- `https://cedropizzaria.vercel.app`
 
 Para adicionar outras origens, configure o `origin` no middleware CORS em `backend/src/app.ts`.
 
@@ -311,4 +311,4 @@ Antes do deploy:
 1. Configure o projeto do backend com o Root Directory `backend` e as variaveis `DATABASE_URL`, `JWT_SECRET` e `ADMIN_PASSWORD`. Adicione as variaveis do R2 se o upload de imagens for usado.
 2. Configure o projeto do frontend com o Root Directory `frontend` e `VITE_API_URL` apontando para a URL publica do backend, incluindo `/api` (por exemplo, `https://<backend-domain>/api`).
 3. Execute as migracoes do Prisma no banco de producao antes de habilitar o recebimento de pedidos.
-4. Verifique o backend em `/health` e `/api/categories`, e o frontend em `https://kaleopizzaria.vercel.app`.
+4. Verifique o backend em `/health` e `/api/categories`, e o frontend em `https://cedropizzaria.vercel.app`.

@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.uploadImage = uploadImage;
 exports.deleteImage = deleteImage;
+exports.deleteUploadedImage = deleteUploadedImage;
 const node_crypto_1 = require("node:crypto");
 const node_path_1 = require("node:path");
 const client_s3_1 = require("@aws-sdk/client-s3");
@@ -9,6 +10,7 @@ const env_1 = require("../config/env");
 const errorHandler_1 = require("../middleware/errorHandler");
 const prisma_1 = require("../lib/prisma");
 const STORAGE_LIMIT_BYTES = 10_000_000_000;
+const UPLOADED_IMAGE_ID_PATTERN = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}(?:\.[a-zA-Z0-9.]{1,15})?$/i;
 let client;
 function getClient() {
     const required = {
@@ -61,7 +63,7 @@ function getObjectKey(imageUrl) {
     catch {
         return null;
     }
-    const basePath = publicBaseUrl.pathname;
+    const basePath = publicBaseUrl.pathname.replace(/\/+$/, '');
     const objectPathPrefix = `${basePath}/`;
     if (parsedImageUrl.origin !== publicBaseUrl.origin ||
         !parsedImageUrl.pathname.startsWith(objectPathPrefix)) {
@@ -76,6 +78,9 @@ function getObjectKey(imageUrl) {
     catch {
         throw new errorHandler_1.AppError('A URL da imagem contém uma chave inválida.', 400);
     }
+}
+function getPublicImageUrl(key, publicBaseUrl = getPublicBaseUrl()) {
+    return `${publicBaseUrl.toString().replace(/\/+$/, '')}/${encodeURIComponent(key)}`;
 }
 async function getBucketUsageBytes(s3) {
     let totalBytes = 0;
@@ -136,17 +141,14 @@ async function uploadImage(file, filename, contentType) {
         }
         return {
             id: key,
-            url: `${publicBaseUrl.toString().replace(/\/+$/, '')}/${encodeURIComponent(key)}`,
+            url: getPublicImageUrl(key, publicBaseUrl),
         };
     }, {
         maxWait: 10_000,
         timeout: 60_000,
     });
 }
-async function deleteImage(imageUrl) {
-    const key = getObjectKey(imageUrl);
-    if (!key)
-        return;
+async function deleteObject(key) {
     try {
         await getClient().send(new client_s3_1.DeleteObjectCommand({
             Bucket: env_1.env.CLOUDFLARE_R2_BUCKET_NAME,
@@ -157,4 +159,23 @@ async function deleteImage(imageUrl) {
         console.error('[Cloudflare R2] Falha ao remover imagem:', error);
         throw new errorHandler_1.AppError('Falha ao remover imagem do Cloudflare R2.', 502);
     }
+}
+async function deleteImage(imageUrl) {
+    const key = getObjectKey(imageUrl);
+    if (!key)
+        return;
+    await deleteObject(key);
+}
+async function deleteUploadedImage(id) {
+    if (!UPLOADED_IMAGE_ID_PATTERN.test(id)) {
+        throw new errorHandler_1.AppError('Identificador de imagem inválido.', 400);
+    }
+    const imageUrl = getPublicImageUrl(id);
+    const product = await prisma_1.prisma.product.findFirst({
+        where: { imageUrl },
+        select: { id: true },
+    });
+    if (product)
+        return;
+    await deleteObject(id);
 }

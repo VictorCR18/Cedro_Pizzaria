@@ -177,7 +177,7 @@ export function ProductTable({
       <Button
         variant="ghost"
         size="icon"
-        className="text-kaleo-red hover:bg-kaleo-red-bg"
+        className="text-cedro-red hover:bg-cedro-red-bg"
         onClick={() => setDeletingProduct(product)}
         disabled={pendingProductActions.has(product.id)}
         aria-label={`Excluir ${product.name}`}
@@ -248,13 +248,13 @@ export function ProductTable({
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
         {errorMessage ? (
           <div className="flex flex-col items-center gap-3 p-8 text-center sm:p-12" role="alert">
-            <AlertCircle className="h-9 w-9 text-kaleo-red" aria-hidden="true" />
+            <AlertCircle className="h-9 w-9 text-cedro-red" aria-hidden="true" />
             <div>
-              <h2 className="font-semibold text-kaleo-black">Não foi possível carregar o catálogo</h2>
-              <p className="mt-1 text-body-sm text-gray-500">{errorMessage}</p>
+              <h2 className="font-semibold text-cedro-black dark:text-gray-100">Não foi possível carregar o catálogo</h2>
+              <p className="mt-1 text-body-sm text-gray-500 dark:text-gray-400">{errorMessage}</p>
             </div>
             <Button
               variant="outline"
@@ -267,7 +267,7 @@ export function ProductTable({
         ) : isLoading ? (
           <div className="space-y-3 p-4">
             {[0, 1, 2, 3].map((item) => (
-              <div key={item} className="h-20 animate-pulse rounded-xl bg-gray-100" />
+              <div key={item} className="h-20 animate-pulse rounded-xl bg-gray-100 dark:bg-gray-800" />
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
@@ -275,13 +275,13 @@ export function ProductTable({
             {hasFilters ? (
               <SearchX className="h-9 w-9 text-gray-400" aria-hidden="true" />
             ) : (
-              <Package className="h-9 w-9 text-kaleo-yellow" aria-hidden="true" />
+              <Package className="h-9 w-9 text-cedro-yellow" aria-hidden="true" />
             )}
             <div>
-              <h2 className="font-semibold text-kaleo-black">
+              <h2 className="font-semibold text-cedro-black dark:text-gray-100">
                 {products.length === 0 ? 'Seu cardápio ainda está vazio' : 'Nenhum produto encontrado'}
               </h2>
-              <p className="mt-1 text-body-sm text-gray-500">
+              <p className="mt-1 text-body-sm text-gray-500 dark:text-gray-400">
                 {products.length === 0
                   ? 'Cadastre o primeiro produto para começar a montar o cardápio.'
                   : 'Tente ajustar sua busca ou os filtros selecionados.'}
@@ -307,7 +307,7 @@ export function ProductTable({
           <>
             <div className="grid gap-3 p-3 sm:grid-cols-2 lg:hidden">
               {filteredProducts.map((product) => (
-                <article key={product.id} className="rounded-xl border border-gray-100 p-3">
+                <article key={product.id} className="rounded-xl border border-gray-100 p-3 dark:border-gray-800">
                   <div className="flex gap-3">
                     {product.imageUrl ? (
                       <img
@@ -316,20 +316,20 @@ export function ProductTable({
                         className="h-20 w-20 shrink-0 rounded-lg object-cover"
                       />
                     ) : (
-                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-kaleo-yellow/10">
-                        <Package className="h-7 w-7 text-kaleo-yellow" aria-hidden="true" />
+                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-cedro-yellow/10">
+                        <Package className="h-7 w-7 text-cedro-yellow" aria-hidden="true" />
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <h3 className="truncate font-semibold text-kaleo-black">{product.name}</h3>
-                      <p className="mt-1 line-clamp-2 text-body-sm text-gray-500">{product.description}</p>
+                      <h3 className="truncate font-semibold text-cedro-black dark:text-gray-100">{product.name}</h3>
+                      <p className="mt-1 line-clamp-2 text-body-sm text-gray-500 dark:text-gray-400">{product.description}</p>
                       <Badge variant="yellow" size="sm" className="mt-2">
                         {product.category?.name ?? 'Sem categoria'}
                       </Badge>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3">
-                    <span className="font-semibold text-kaleo-black">{formatCurrency(product.price)}</span>
+                  <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3 dark:border-gray-800">
+                    <span className="font-semibold text-cedro-black dark:text-gray-100">{formatCurrency(product.price)}</span>
                     <Badge variant={product.isAvailable ? 'green' : 'red'} size="sm">
                       {product.isAvailable ? 'Disponível' : 'Indisponível'}
                     </Badge>
@@ -362,21 +362,21 @@ export function ProductTable({
                             className="h-16 w-16 rounded-xl object-cover"
                           />
                         ) : (
-                          <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-kaleo-yellow/10">
-                            <Package className="h-7 w-7 text-kaleo-yellow" aria-hidden="true" />
+                          <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-cedro-yellow/10">
+                            <Package className="h-7 w-7 text-cedro-yellow" aria-hidden="true" />
                           </div>
                         )}
                       </TableCell>
                       <TableCell>
                         <div className="max-w-sm">
-                          <p className="font-medium text-kaleo-black">{product.name}</p>
-                          <p className="line-clamp-1 text-body-sm text-gray-500">{product.description}</p>
+                          <p className="font-medium text-cedro-black dark:text-gray-100">{product.name}</p>
+                          <p className="line-clamp-1 text-body-sm text-gray-500 dark:text-gray-400">{product.description}</p>
                         </div>
                       </TableCell>
                       <TableCell>
                         <Badge variant="yellow" size="sm">{product.category?.name ?? 'Sem categoria'}</Badge>
                       </TableCell>
-                      <TableCell className="text-right font-semibold text-kaleo-black">
+                      <TableCell className="text-right font-semibold text-cedro-black dark:text-gray-100">
                         {formatCurrency(product.price)}
                       </TableCell>
                       <TableCell>
@@ -416,7 +416,7 @@ export function ProductTable({
           <DialogHeader>
             <DialogTitle>Excluir produto</DialogTitle>
           </DialogHeader>
-          <p className="text-body text-gray-600">
+          <p className="text-body text-gray-600 dark:text-gray-300">
             Tem certeza que deseja excluir <strong>{deletingProduct?.name}</strong>?
             Esta ação não pode ser desfeita e a imagem vinculada também será removida.
           </p>

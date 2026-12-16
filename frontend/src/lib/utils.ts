@@ -34,6 +34,44 @@ export function formatCurrency(value: number): string {
   }).format(value);
 }
 
+export function formatRelativeTime(date: string | Date, now: Date = new Date()): string {
+  const formatter = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
+  const diffSeconds = Math.round((new Date(date).getTime() - now.getTime()) / 1000);
+  const absSeconds = Math.abs(diffSeconds);
+
+  if (absSeconds < 60) return formatter.format(diffSeconds, 'second');
+
+  const diffMinutes = Math.round(diffSeconds / 60);
+  if (Math.abs(diffMinutes) < 60) return formatter.format(diffMinutes, 'minute');
+
+  const diffHours = Math.round(diffMinutes / 60);
+  if (Math.abs(diffHours) < 24) return formatter.format(diffHours, 'hour');
+
+  const diffDays = Math.round(diffHours / 24);
+  return formatter.format(diffDays, 'day');
+}
+
+export function digitsOnly(value: string, maxLength?: number): string {
+  const digits = value.replace(/\D/g, '');
+  return typeof maxLength === 'number' ? digits.slice(0, maxLength) : digits;
+}
+
+export function formatPhone(value: string): string {
+  const digits = digitsOnly(value, 11);
+  if (digits.length === 0) return '';
+  if (digits.length <= 2) return `(${digits}`;
+  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+
+  const areaCode = digits.slice(0, 2);
+  const number = digits.slice(2);
+
+  if (digits.length <= 10) {
+    return `(${areaCode}) ${number.slice(0, 4)}-${number.slice(4)}`;
+  }
+
+  return `(${areaCode}) ${number.slice(0, 5)}-${number.slice(5)}`;
+}
+
 export function formatDate(date: string | Date): string {
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',

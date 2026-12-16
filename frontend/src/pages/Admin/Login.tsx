@@ -47,8 +47,8 @@ export function AdminLogin() {
     <main className="relative isolate min-h-screen overflow-hidden bg-[#11110f] text-white">
       <div className="relative mx-auto grid min-h-screen w-full max-w-7xl items-center gap-12 px-4 py-8 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <section className="hidden flex-col justify-between self-stretch py-10 lg:flex">
-          <Link to="/" className="inline-flex w-fit items-center gap-3" aria-label="Kaleo Pizzaria">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-kaleo-yellow text-kaleo-black shadow-[0_8px_32px_rgba(255,215,0,0.18)]">
+          <Link to="/" className="inline-flex w-fit items-center gap-3" aria-label="Cedro Pizzaria">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cedro-yellow text-cedro-black shadow-[0_8px_32px_rgba(255,215,0,0.18)]">
               <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                 <path d="M12 2L2 7l10 5 10-5-10-5z" />
                 <path d="M2 17l10 5 10-5" />
@@ -56,38 +56,38 @@ export function AdminLogin() {
               </svg>
             </span>
             <span>
-              <span className="block font-display text-lg font-bold leading-tight tracking-wide">KALEO</span>
+              <span className="block font-display text-lg font-bold leading-tight tracking-wide">CEDRO</span>
               <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">Pizzaria</span>
             </span>
           </Link>
 
           <div className="max-w-xl py-16">
-            <p className="text-xs font-semibold tracking-wide text-kaleo-yellow">ÁREA ADMINISTRATIVA</p>
+            <p className="text-xs font-semibold tracking-wide text-cedro-yellow">ÁREA ADMINISTRATIVA</p>
             <h1 className="mt-7 font-display text-5xl font-extrabold leading-[1.08] tracking-tight xl:text-6xl">
               O ritmo da casa,
               <br />
-              <span className="text-kaleo-yellow">em boas mãos.</span>
+              <span className="text-cedro-yellow">em boas mãos.</span>
             </h1>
             <p className="mt-6 max-w-md text-base leading-7 text-white/55">
-              Acompanhe pedidos e mantenha o cardápio da Kaleo sempre atualizado.
+              Acompanhe pedidos e mantenha o cardápio da Cedro sempre atualizado.
             </p>
           </div>
 
           <p className="text-xs font-medium tracking-[0.18em] text-white/30">
-            KALEO <span className="mx-2 text-kaleo-yellow/60">/</span> PAINEL ADMINISTRATIVO
+            CEDRO <span className="mx-2 text-cedro-yellow/60">/</span> PAINEL ADMINISTRATIVO
           </p>
         </section>
 
         <div className="mx-auto w-full max-w-[440px]">
-          <Link to="/" className="mb-8 inline-flex items-center gap-3 lg:hidden" aria-label="Kaleo Pizzaria">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-kaleo-yellow text-kaleo-black">
+          <Link to="/" className="mb-8 inline-flex items-center gap-3 lg:hidden" aria-label="Cedro Pizzaria">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-cedro-yellow text-cedro-black">
               <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                 <path d="M12 2L2 7l10 5 10-5-10-5z" />
                 <path d="M2 17l10 5 10-5" />
                 <path d="M2 12l10 5 10-5" />
               </svg>
             </span>
-            <span className="font-display text-lg font-bold tracking-wide">KALEO ADMIN</span>
+            <span className="font-display text-lg font-bold tracking-wide">CEDRO ADMIN</span>
           </Link>
 
           <motion.section
@@ -97,7 +97,7 @@ export function AdminLogin() {
             className="border border-white/10 bg-[#1b1b19] p-6 sm:p-10"
           >
             <div className="mb-8">
-              <p className="text-xs font-semibold tracking-[0.2em] text-kaleo-yellow">ACESSO RESTRITO</p>
+              <p className="text-xs font-semibold tracking-[0.2em] text-cedro-yellow">ACESSO RESTRITO</p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white">Entre no painel</h2>
               <p className="mt-2 text-sm leading-6 text-white/50">
                 Use sua senha de administrador para continuar.
@@ -117,13 +117,13 @@ export function AdminLogin() {
                     autoComplete="current-password"
                     aria-invalid={errors.password ? 'true' : 'false'}
                     aria-describedby={errors.password ? 'admin-password-error' : undefined}
-                    className="h-14 w-full rounded-xl border border-white/10 bg-[#11110f] px-4 pr-12 text-sm text-white outline-none transition placeholder:text-white/30 hover:border-white/20 focus:border-kaleo-yellow/70 focus:ring-4 focus:ring-kaleo-yellow/10 aria-[invalid=true]:border-red-400"
+                    className="h-14 w-full rounded-xl border border-white/10 bg-[#11110f] px-4 pr-12 text-sm text-white outline-none transition placeholder:text-white/30 hover:border-white/20 focus:border-cedro-yellow/70 focus:ring-4 focus:ring-cedro-yellow/10 aria-[invalid=true]:border-red-400"
                     {...register('password')}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
-                    className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center rounded-r-xl text-white/45 transition hover:text-kaleo-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-kaleo-yellow"
+                    className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center rounded-r-xl text-white/45 transition hover:text-cedro-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cedro-yellow"
                     aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
                     aria-pressed={showPassword}
                   >
@@ -152,7 +152,7 @@ export function AdminLogin() {
             <div className="mt-7 border-t border-white/[0.08] pt-5">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 text-sm font-medium text-white/50 transition hover:text-kaleo-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kaleo-yellow"
+                className="inline-flex items-center gap-2 text-sm font-medium text-white/50 transition hover:text-cedro-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cedro-yellow"
               >
                 Voltar ao site
                 <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" />
@@ -162,7 +162,7 @@ export function AdminLogin() {
 
           <p className="mt-5 flex items-center justify-center gap-2 text-center text-xs text-white/35">
             <LockKeyhole className="h-3.5 w-3.5" aria-hidden="true" />
-            Acesso exclusivo para a equipe Kaleo
+            Acesso exclusivo para a equipe Cedro
           </p>
         </div>
       </div>

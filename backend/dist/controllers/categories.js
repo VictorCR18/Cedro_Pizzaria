@@ -8,13 +8,24 @@ exports.deleteCategory = deleteCategory;
 const prisma_1 = require("../lib/prisma");
 const errorHandler_1 = require("../middleware/errorHandler");
 async function listCategories(_req, res) {
-    const categories = await prisma_1.prisma.category.findMany({
-        orderBy: { name: 'asc' },
-        include: {
-            _count: { select: { products: true } },
-        },
-    });
-    res.json(categories);
+    const [categories, availableProductsByCategory] = await Promise.all([
+        prisma_1.prisma.category.findMany({
+            orderBy: { name: 'asc' },
+            include: {
+                _count: { select: { products: true } },
+            },
+        }),
+        prisma_1.prisma.product.groupBy({
+            by: ['categoryId'],
+            where: { isAvailable: true },
+            _count: { _all: true },
+        }),
+    ]);
+    const availableProductCounts = new Map(availableProductsByCategory.map(({ categoryId, _count }) => [categoryId, _count._all]));
+    res.json(categories.map((category) => ({
+        ...category,
+        availableProductCount: availableProductCounts.get(category.id) ?? 0,
+    })));
 }
 async function getCategory(req, res) {
     const { id } = req.params;

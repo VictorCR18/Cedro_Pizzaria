@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        kaleo: {
+        cedro: {
           yellow: '#FFD700',
           'yellow-hover': '#E6C200',
           'yellow-light': '#FFF8D6',

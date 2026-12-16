@@ -10,6 +10,7 @@ import { AdminDashboard } from './pages/Admin/Dashboard';
 import { AdminOrders } from './pages/Admin/Orders';
 import { AdminProducts } from './pages/Admin/Products';
 import { AdminCategories } from './pages/Admin/Categories';
+import { AdminSettings } from './pages/Admin/Settings';
 import './index.css';
 
 // Query Client
@@ -42,6 +43,7 @@ function App() {
             <Route path="/admin/orders" element={<AdminOrders />} />
             <Route path="/admin/products" element={<AdminProducts />} />
             <Route path="/admin/categories" element={<AdminCategories />} />
+            <Route path="/admin/settings" element={<AdminSettings />} />
             {/* <Route path="/admin/analytics" element={<AdminAnalytics />} /> */}
           </Route>
         </Routes>

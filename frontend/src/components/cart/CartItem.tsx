@@ -33,7 +33,7 @@ export function CartItem({ item, onUpdateQuantity, onUpdateObservation, onRemove
           <img src={product.imageUrl!} alt={product.name} width={160} height={160} className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <svg className="h-8 w-8 text-kaleo-yellow/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <svg className="h-8 w-8 text-cedro-yellow/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M12 2L2 7l10 5 10-5-10-5z" />
               <path d="M2 17l10 5 10-5" />
               <path d="M2 12l10 5 10-5" />
@@ -46,13 +46,13 @@ export function CartItem({ item, onUpdateQuantity, onUpdateObservation, onRemove
       <div className="flex-1 min-w-0 flex flex-col justify-between">
         <div>
           <div className="flex items-start justify-between gap-2">
-            <h4 className="font-semibold text-body text-kaleo-black truncate pr-2">
+            <h4 className="font-semibold text-body text-cedro-black truncate pr-2">
               {product.name}
             </h4>
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => onRemove(product.id)}
-              className="p-1 rounded-lg text-gray-400 hover:text-kaleo-red hover:bg-kaleo-red-bg transition-colors flex-shrink-0"
+              className="p-1 rounded-lg text-gray-400 hover:text-cedro-red hover:bg-cedro-red-bg transition-colors flex-shrink-0"
               aria-label={`Remover ${product.name} do carrinho`}
             >
               <Trash2 className="h-5 w-5" />
@@ -79,7 +79,7 @@ export function CartItem({ item, onUpdateQuantity, onUpdateObservation, onRemove
         {/* Preço e Quantidade - responsive layout */}
         <div className="mt-3 flex flex-col gap-3">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-body-lg text-kaleo-black">
+            <span className="font-bold text-body-lg text-cedro-black">
               {formatCurrency(itemTotal)}
             </span>
             <Badge variant="gray" size="sm">
@@ -93,19 +93,19 @@ export function CartItem({ item, onUpdateQuantity, onUpdateObservation, onRemove
               whileTap={{ scale: 0.95 }}
               onClick={() => onUpdateQuantity(product.id, quantity - 1)}
               disabled={quantity <= 1}
-              className="w-full p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="w-full p-3 text-cedro-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Diminuir quantidade"
             >
               <Minus className="h-5 w-5" />
             </motion.button>
-            <span className="w-full px-3 font-semibold text-body-lg text-kaleo-black min-w-[2.5rem] text-center select-none">
+            <span className="w-full px-3 font-semibold text-body-lg text-cedro-black min-w-[2.5rem] text-center select-none">
               {quantity}
             </span>
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => onUpdateQuantity(product.id, quantity + 1)}
               disabled={quantity >= 50}
-              className="w-full p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="w-full p-3 text-cedro-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Aumentar quantidade"
             >
               <Plus className="h-5 w-5" />

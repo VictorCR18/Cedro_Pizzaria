@@ -38,18 +38,18 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
   };
 
   return (
-    <aside className="flex h-dvh w-64 flex-col border-r border-gray-100 bg-white">
+    <aside className="flex h-dvh w-64 flex-col border-r border-gray-200 bg-white transition-colors dark:border-gray-800 dark:bg-gray-900">
       {/* Logo */}
-      <div className="flex h-16 items-center justify-center px-4 border-b border-gray-100">
-        <Link to="/admin" onClick={onNavigate} className="flex items-center gap-2" aria-label="Kaleo Admin - Início">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-kaleo-yellow">
-            <svg className="h-6 w-6 text-kaleo-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+      <div className="flex h-16 items-center justify-center border-b border-gray-200 px-4 dark:border-gray-800">
+        <Link to="/admin" onClick={onNavigate} className="flex items-center gap-2" aria-label="Cedro Admin - Início">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cedro-yellow">
+            <svg className="h-6 w-6 text-cedro-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
               <path d="M12 2L2 7l10 5 10-5-10-5z" />
               <path d="M2 17l10 5 10-5" />
               <path d="M2 12l10 5 10-5" />
             </svg>
           </div>
-          <span className="font-display font-bold text-display-sm text-kaleo-black">Kaleo Admin</span>
+          <span className="font-display font-bold text-display-sm text-cedro-black dark:text-gray-100">Cedro Admin</span>
         </Link>
       </div>
 
@@ -63,10 +63,10 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
               to={item.href}
               onClick={onNavigate}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-body font-medium transition-all duration-200',
+                'flex items-center gap-3 rounded-xl px-3 py-2.5 text-body font-medium transition-colors',
                 isActive
-                  ? 'bg-kaleo-yellow text-kaleo-black shadow-soft'
-                  : 'text-gray-600 hover:text-kaleo-black hover:bg-gray-50'
+                  ? 'bg-cedro-yellow text-cedro-black'
+                  : 'text-gray-600 hover:bg-gray-100 hover:text-cedro-black dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white'
               )}
             >
               <item.icon className="h-5 w-5" aria-hidden="true" />
@@ -77,15 +77,15 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
       </nav>
 
       {/* Quick Actions */}
-      <div className="p-4 border-t border-gray-100">
-        <h3 className="text-caption font-semibold text-gray-500 uppercase tracking-wider mb-3">Tipos de Produto</h3>
+      <div className="border-t border-gray-200 p-4 dark:border-gray-800">
+        <h3 className="mb-3 text-caption font-semibold text-gray-500 dark:text-gray-400">Tipos de Produto</h3>
         <div className="grid grid-cols-2 gap-2">
           <Link
             to={getProductTypeHref('PIZZA')}
             onClick={onNavigate}
             className={cn(
               'flex flex-col items-center gap-1.5 p-3 rounded-xl text-body-sm font-medium transition-colors',
-              selectedProductType === 'PIZZA' ? 'bg-kaleo-yellow text-kaleo-black' : 'text-gray-600 hover:bg-gray-50'
+              selectedProductType === 'PIZZA' ? 'bg-cedro-yellow text-cedro-black' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
             )}
           >
             <Pizza className="h-5 w-5" />
@@ -96,7 +96,7 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
             onClick={onNavigate}
             className={cn(
               'flex flex-col items-center gap-1.5 p-3 rounded-xl text-body-sm font-medium transition-colors',
-              selectedProductType === 'GALETO' ? 'bg-kaleo-yellow text-kaleo-black' : 'text-gray-600 hover:bg-gray-50'
+              selectedProductType === 'GALETO' ? 'bg-cedro-yellow text-cedro-black' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
             )}
           >
             <Drumstick className="h-5 w-5" />
@@ -107,7 +107,7 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
             onClick={onNavigate}
             className={cn(
               'flex flex-col items-center gap-1.5 p-3 rounded-xl text-body-sm font-medium transition-colors',
-              selectedProductType === 'SORVETE' ? 'bg-kaleo-yellow text-kaleo-black' : 'text-gray-600 hover:bg-gray-50'
+              selectedProductType === 'SORVETE' ? 'bg-cedro-yellow text-cedro-black' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
             )}
           >
             <IceCream className="h-5 w-5" />
@@ -118,7 +118,7 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
             onClick={onNavigate}
             className={cn(
               'flex flex-col items-center gap-1.5 p-3 rounded-xl text-body-sm font-medium transition-colors',
-              selectedProductType === 'BEBIDA' ? 'bg-kaleo-yellow text-kaleo-black' : 'text-gray-600 hover:bg-gray-50'
+              selectedProductType === 'BEBIDA' ? 'bg-cedro-yellow text-cedro-black' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
             )}
           >
             <Coffee className="h-5 w-5" />
@@ -128,13 +128,13 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
       </div>
 
       {/* Logout */}
-      <div className="p-4 border-t border-gray-100">
+      <div className="border-t border-gray-200 p-4 dark:border-gray-800">
         <button
           onClick={() => {
             onNavigate?.();
             logout();
           }}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-body font-medium text-gray-600 hover:text-kaleo-red hover:bg-kaleo-red-bg transition-colors"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-body font-medium text-gray-600 transition-colors hover:bg-cedro-red-bg hover:text-cedro-red dark:text-gray-300 dark:hover:bg-red-950 dark:hover:text-red-300"
         >
           <LogOut className="h-5 w-5" />
           Sair

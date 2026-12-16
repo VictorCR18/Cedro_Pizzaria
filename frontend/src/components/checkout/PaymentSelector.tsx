@@ -56,28 +56,28 @@ export function PaymentSelector({ value, onChange, disabled }: PaymentSelectorPr
               />
               <div className={cn(
                 'relative flex flex-col items-center p-4 rounded-none border-2 transition-colors duration-200',
-                'peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-kaleo-yellow peer-focus-visible:ring-offset-2',
+                'peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-cedro-yellow peer-focus-visible:ring-offset-2',
                 value === option.value
-                  ? 'border-kaleo-yellow bg-kaleo-yellow/5 shadow-soft'
+                  ? 'border-cedro-yellow bg-cedro-yellow/5 shadow-soft'
                   : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50'
               )}>
                 <div className={cn(
                   'w-12 h-12 rounded-none flex items-center justify-center mb-3 transition-colors',
                   value === option.value
-                    ? 'bg-kaleo-yellow text-kaleo-black'
+                    ? 'bg-cedro-yellow text-cedro-black'
                     : 'bg-gray-100 text-gray-600'
                 )}>
                   <option.icon className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <span className={cn(
                   'font-semibold text-body text-center transition-colors',
-                  value === option.value ? 'text-kaleo-black' : 'text-gray-700'
+                  value === option.value ? 'text-cedro-black' : 'text-gray-700'
                 )}>
                   {option.label}
                 </span>
                 <p className={cn(
                   'mt-1 text-caption text-center transition-colors',
-                  value === option.value ? 'text-kaleo-yellow/80' : 'text-gray-500'
+                  value === option.value ? 'text-cedro-yellow/80' : 'text-gray-500'
                 )}>
                   {option.description}
                 </p>
@@ -89,9 +89,9 @@ export function PaymentSelector({ value, onChange, disabled }: PaymentSelectorPr
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       exit={{ scale: 0, opacity: 0 }}
-                      className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-kaleo-yellow flex items-center justify-center"
+                      className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-cedro-yellow flex items-center justify-center"
                     >
-                      <svg className="h-3.5 w-3.5 text-kaleo-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+                      <svg className="h-3.5 w-3.5 text-cedro-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </motion.div>

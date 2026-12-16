@@ -14,14 +14,14 @@ app.use(cors({
     'http://localhost:5173',
     'http://127.0.0.1:5173',
     'http://127.0.0.1:5174',
-    'https://kaleopizzaria.vercel.app',
+    'https://cedropizzaria.vercel.app',
   ],
 }));
 app.use(express.json({ limit: '2mb' }));
 
 // Health check
 app.get('/health', (_req, res) => {
-  res.json({ ok: true, service: 'kaleo-backend', env: process.env.NODE_ENV });
+  res.json({ ok: true, service: 'cedro-backend', env: process.env.NODE_ENV });
 });
 
 // Rotas da API

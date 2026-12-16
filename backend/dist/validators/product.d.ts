@@ -9,26 +9,26 @@ export declare const createProductSchema: z.ZodObject<{
         isAvailable: z.ZodDefault<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         name: string;
-        isAvailable: boolean;
         description: string;
         price: number;
         categoryId: string;
+        isAvailable: boolean;
         imageUrl?: string | undefined;
     }, {
         name: string;
         description: string;
         price: number;
         categoryId: string;
-        isAvailable?: boolean | undefined;
         imageUrl?: string | undefined;
+        isAvailable?: boolean | undefined;
     }>;
 }, "strip", z.ZodTypeAny, {
     body: {
         name: string;
-        isAvailable: boolean;
         description: string;
         price: number;
         categoryId: string;
+        isAvailable: boolean;
         imageUrl?: string | undefined;
     };
 }, {
@@ -37,8 +37,8 @@ export declare const createProductSchema: z.ZodObject<{
         description: string;
         price: number;
         categoryId: string;
-        isAvailable?: boolean | undefined;
         imageUrl?: string | undefined;
+        isAvailable?: boolean | undefined;
     };
 }>;
 export declare const updateProductSchema: z.ZodObject<{
@@ -51,18 +51,18 @@ export declare const updateProductSchema: z.ZodObject<{
         isAvailable: z.ZodOptional<z.ZodBoolean>;
     }, "strip", z.ZodTypeAny, {
         name?: string | undefined;
-        isAvailable?: boolean | undefined;
         description?: string | undefined;
         price?: number | undefined;
         imageUrl?: string | null | undefined;
         categoryId?: string | undefined;
+        isAvailable?: boolean | undefined;
     }, {
         name?: string | undefined;
-        isAvailable?: boolean | undefined;
         description?: string | undefined;
         price?: number | undefined;
         imageUrl?: string | null | undefined;
         categoryId?: string | undefined;
+        isAvailable?: boolean | undefined;
     }>;
     params: z.ZodObject<{
         id: z.ZodString;
@@ -74,11 +74,11 @@ export declare const updateProductSchema: z.ZodObject<{
 }, "strip", z.ZodTypeAny, {
     body: {
         name?: string | undefined;
-        isAvailable?: boolean | undefined;
         description?: string | undefined;
         price?: number | undefined;
         imageUrl?: string | null | undefined;
         categoryId?: string | undefined;
+        isAvailable?: boolean | undefined;
     };
     params: {
         id: string;
@@ -86,11 +86,11 @@ export declare const updateProductSchema: z.ZodObject<{
 }, {
     body: {
         name?: string | undefined;
-        isAvailable?: boolean | undefined;
         description?: string | undefined;
         price?: number | undefined;
         imageUrl?: string | null | undefined;
         categoryId?: string | undefined;
+        isAvailable?: boolean | undefined;
     };
     params: {
         id: string;
@@ -119,20 +119,23 @@ export declare const productQuerySchema: z.ZodObject<{
         categoryType: z.ZodOptional<z.ZodEnum<["PIZZA", "GALETO", "SORVETE", "BEBIDA"]>>;
         isAvailable: z.ZodOptional<z.ZodEffects<z.ZodEnum<["true", "false"]>, boolean, "true" | "false">>;
         search: z.ZodOptional<z.ZodString>;
+        sortBy: z.ZodOptional<z.ZodEnum<["popular"]>>;
         page: z.ZodDefault<z.ZodNumber>;
         limit: z.ZodDefault<z.ZodNumber>;
     }, "strip", z.ZodTypeAny, {
         page: number;
         limit: number;
         search?: string | undefined;
-        isAvailable?: boolean | undefined;
         categoryId?: string | undefined;
+        isAvailable?: boolean | undefined;
         categoryType?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
+        sortBy?: "popular" | undefined;
     }, {
         search?: string | undefined;
-        isAvailable?: "true" | "false" | undefined;
         categoryId?: string | undefined;
+        isAvailable?: "true" | "false" | undefined;
         categoryType?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
+        sortBy?: "popular" | undefined;
         page?: number | undefined;
         limit?: number | undefined;
     }>;
@@ -141,16 +144,18 @@ export declare const productQuerySchema: z.ZodObject<{
         page: number;
         limit: number;
         search?: string | undefined;
-        isAvailable?: boolean | undefined;
         categoryId?: string | undefined;
+        isAvailable?: boolean | undefined;
         categoryType?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
+        sortBy?: "popular" | undefined;
     };
 }, {
     query: {
         search?: string | undefined;
-        isAvailable?: "true" | "false" | undefined;
         categoryId?: string | undefined;
+        isAvailable?: "true" | "false" | undefined;
         categoryType?: "PIZZA" | "GALETO" | "SORVETE" | "BEBIDA" | undefined;
+        sortBy?: "popular" | undefined;
         page?: number | undefined;
         limit?: number | undefined;
     };

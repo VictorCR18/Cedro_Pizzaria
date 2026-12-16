@@ -11,6 +11,10 @@
     color-scheme: light;
   }
 
+  :root.dark {
+    color-scheme: dark;
+  }
+
   * {
     @apply border-gray-200;
   }
@@ -31,13 +35,17 @@
   }
 
   body {
-    @apply bg-white text-kaleo-black font-sans antialiased;
+    @apply bg-white text-cedro-black font-sans antialiased;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  :root.dark body {
+    @apply bg-gray-900 text-gray-100;
+  }
+
   ::selection {
-    @apply bg-kaleo-yellow/30 text-kaleo-black;
+    @apply bg-cedro-yellow/30 text-cedro-black;
   }
 
   :focus-visible {
@@ -54,7 +62,7 @@
     @apply bg-transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 hover:bg-gray-400;
+    @apply bg-gray-300 hover:bg-gray-400 dark:bg-gray-700 dark:hover:bg-gray-600;
   }
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-gray-400;
@@ -80,23 +88,23 @@
   }
 
   .btn-primary {
-    @apply btn bg-kaleo-yellow text-kaleo-black hover:bg-kaleo-yellow-hover active:scale-[0.98] focus-visible:ring-kaleo-yellow;
+    @apply btn bg-cedro-yellow text-cedro-black hover:bg-cedro-yellow-hover active:scale-[0.98] focus-visible:ring-cedro-yellow;
   }
 
   .btn-secondary {
-    @apply btn bg-kaleo-black text-white hover:bg-kaleo-black-light active:scale-[0.98] focus-visible:ring-kaleo-black;
+    @apply btn bg-cedro-black text-white hover:bg-cedro-black-light active:scale-[0.98] focus-visible:ring-cedro-black;
   }
 
   .btn-outline {
-    @apply btn border-2 border-kaleo-black text-kaleo-black hover:bg-kaleo-black hover:text-white active:scale-[0.98] focus-visible:ring-kaleo-black;
+    @apply btn border-2 border-cedro-black text-cedro-black hover:bg-cedro-black hover:text-white active:scale-[0.98] focus-visible:ring-cedro-black dark:border-gray-500 dark:text-gray-100 dark:hover:border-gray-100 dark:hover:bg-gray-100 dark:hover:text-gray-900;
   }
 
   .btn-ghost {
-    @apply btn text-kaleo-black hover:bg-gray-100 active:scale-[0.98] focus-visible:ring-gray-400;
+    @apply btn text-cedro-black hover:bg-gray-100 active:scale-[0.98] focus-visible:ring-gray-400 dark:text-gray-100 dark:hover:bg-gray-800 dark:active:bg-gray-700;
   }
 
   .btn-danger {
-    @apply btn bg-kaleo-red text-white hover:bg-kaleo-red-light active:scale-[0.98] focus-visible:ring-kaleo-red;
+    @apply btn bg-cedro-red text-white hover:bg-cedro-red-light active:scale-[0.98] focus-visible:ring-cedro-red;
   }
 
   .btn-sm {
@@ -109,28 +117,28 @@
 
   /* Inputs */
   .input {
-    @apply w-full min-h-12 rounded-none border border-gray-300 bg-white px-4 py-3 text-body placeholder:text-gray-400 transition-colors duration-200 focus:border-kaleo-black focus:ring-2 focus:ring-kaleo-yellow/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-gray-50;
+    @apply w-full min-h-12 rounded-none border border-gray-300 bg-white px-4 py-3 text-body text-cedro-black placeholder:text-gray-400 transition-colors duration-200 focus:border-cedro-black focus:ring-2 focus:ring-cedro-yellow/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-cedro-yellow dark:disabled:bg-gray-800;
   }
 
   .input-error {
-    @apply border-kaleo-red focus:border-kaleo-red focus:ring-kaleo-red/20;
+    @apply border-cedro-red focus:border-cedro-red focus:ring-cedro-red/20;
   }
 
   .label {
-    @apply block mb-1.5 text-body-sm font-medium text-kaleo-black;
+    @apply block mb-1.5 text-body-sm font-medium text-cedro-black dark:text-gray-200;
   }
 
   .error-message {
-    @apply mt-1.5 text-body-sm text-kaleo-red;
+    @apply mt-1.5 text-body-sm text-cedro-red;
   }
 
   /* Cards */
   .card {
-    @apply rounded-2xl bg-white border border-gray-100 shadow-soft transition-all duration-300 hover:shadow-medium;
+    @apply rounded-2xl border border-gray-100 bg-white shadow-soft transition-colors duration-200 dark:border-gray-800 dark:bg-gray-900 dark:shadow-none;
   }
 
   .card-hover {
-    @apply card hover:-translate-y-1 hover:shadow-strong;
+    @apply card hover:shadow-medium dark:hover:bg-gray-800;
   }
 
   /* Badges */
@@ -139,11 +147,11 @@
   }
 
   .badge-yellow {
-    @apply badge bg-kaleo-yellow-light text-kaleo-black;
+    @apply badge bg-cedro-yellow-light text-cedro-black;
   }
 
   .badge-red {
-    @apply badge bg-kaleo-red-bg text-kaleo-red;
+    @apply badge bg-cedro-red-bg text-cedro-red;
   }
 
   .badge-green {
@@ -192,10 +200,10 @@
   }
 
   .gradient-yellow {
-    @apply bg-gradient-to-r from-kaleo-yellow to-yellow-400;
+    @apply bg-gradient-to-r from-cedro-yellow to-yellow-400;
   }
 
   .gradient-black {
-    @apply bg-gradient-to-r from-kaleo-black to-gray-800;
+    @apply bg-gradient-to-r from-cedro-black to-gray-800;
   }
 }

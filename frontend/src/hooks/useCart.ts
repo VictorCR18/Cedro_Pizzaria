@@ -101,7 +101,7 @@ export const useCart = create<CartState>()(
       /* getFormattedDeliveryFee: () => formatCurrency(get().deliveryFee); // Comentado: taxa de entrega desativada */
     }),
     {
-      name: 'kaleo-cart',
+      name: 'cedro-cart',
       partialize: (state) => ({
         items: state.items,
         /* deliveryFee: state.deliveryFee, // Comentado: taxa de entrega desativada */

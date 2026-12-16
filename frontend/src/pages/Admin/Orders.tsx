@@ -21,8 +21,8 @@ export function AdminOrders() {
         className="flex flex-col gap-1"
       >
         <div>
-          <h1 className="font-display font-bold text-display-lg text-kaleo-black">Gestão de Pedidos</h1>
-          <p className="text-body text-gray-500 mt-1">Acompanhe e atualize o status dos pedidos</p>
+          <h1 className="font-display font-bold text-display-lg text-cedro-black dark:text-gray-100">Gestão de Pedidos</h1>
+          <p className="mt-1 text-body text-gray-500 dark:text-gray-400">Acompanhe e atualize o status dos pedidos</p>
         </div>
       </motion.div>
 

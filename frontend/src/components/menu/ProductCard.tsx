@@ -44,7 +44,7 @@ export function ProductCard({ product, onAddToCart, onViewDetails, isLoading }: 
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-kaleo-black">
+            <div className="flex h-full w-full items-center justify-center bg-cedro-black">
               <PizzaMark className="h-20 w-20" />
             </div>
           )}
@@ -96,10 +96,10 @@ export function ProductCard({ product, onAddToCart, onViewDetails, isLoading }: 
         {/* Conteúdo */}
         <div className="p-4 flex flex-col flex-1">
           <div className="flex items-start justify-between gap-2 mb-2">
-            <h3 className="font-semibold text-body text-kaleo-black line-clamp-1 flex-1 pr-2">
+            <h3 className="font-semibold text-body text-cedro-black line-clamp-1 flex-1 pr-2">
               {product.name}
             </h3>
-            <span className="font-bold text-body-lg text-kaleo-black shrink-0">
+            <span className="font-bold text-body-lg text-cedro-black shrink-0">
               {formatCurrency(product.price)}
             </span>
           </div>
@@ -114,7 +114,7 @@ export function ProductCard({ product, onAddToCart, onViewDetails, isLoading }: 
             <motion.button
               whileTap={{ scale: 0.98 }}
               onClick={() => onViewDetails(product)}
-              className="ml-auto flex items-center gap-1 text-body-sm font-semibold text-kaleo-black underline underline-offset-4 decoration-kaleo-yellow decoration-2 hover:decoration-kaleo-black"
+              className="ml-auto flex items-center gap-1 text-body-sm font-semibold text-cedro-black underline underline-offset-4 decoration-cedro-yellow decoration-2 hover:decoration-cedro-black"
               aria-label={`Ver detalhes de ${product.name}`}
             >
               Ver detalhes

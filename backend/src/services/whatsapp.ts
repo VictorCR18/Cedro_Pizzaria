@@ -53,7 +53,7 @@ function formatDate(date: Date): string {
 export function buildWhatsAppMessage(order: OrderWithItems): string {
   const lines: string[] = [];
 
-  lines.push('🍕 *NOVO PEDIDO - KALEO PIZZARIA*');
+  lines.push('🍕 *NOVO PEDIDO - CEDRO PIZZARIA*');
   lines.push('');
   lines.push(`📋 *Pedido:* #${order.id.slice(0, 8).toUpperCase()}`);
   lines.push(`📅 *Data:* ${formatDate(order.createdAt)}`);
@@ -87,7 +87,7 @@ export function buildWhatsAppMessage(order: OrderWithItems): string {
   lines.push('');
 
   lines.push('---');
-  lines.push('🍕 Kaleo Pizzaria - Delivery');
+  lines.push('🍕 Cedro Pizzaria - Delivery');
 
   return lines.join('\n');
 }

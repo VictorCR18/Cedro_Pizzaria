@@ -1,8 +1,8 @@
-# Deploy Vercel da Kaleo Pizzaria
+# Deploy Vercel da Cedro Pizzaria
 
 ## Intencao
 
-Publicar frontend e API no mesmo projeto Vercel, com `https://kaleopizzaria.vercel.app` como endereco publico, para que o cliente use a loja e o painel administrativo com uma API integrada.
+Publicar frontend e API no mesmo projeto Vercel, com `https://cedropizzaria.vercel.app` como endereco publico, para que o cliente use a loja e o painel administrativo com uma API integrada.
 
 ## Objetivos
 
@@ -23,7 +23,7 @@ Publicar frontend e API no mesmo projeto Vercel, com `https://kaleopizzaria.verc
 
 ## Desenho
 
-Manter o destino publico em `https://kaleopizzaria.vercel.app`. Corrigir a configuracao de producao do frontend para usar `/api`, validar a configuracao de servicos Vercel para o monorepo e confirmar que o backend e executavel no runtime da Vercel. Fazer build, publicar front e back, entao testar `/health` e um endpoint publico sob `/api`. A origem da URL da API deve permanecer a mesma da pagina.
+Manter o destino publico em `https://cedropizzaria.vercel.app`. Corrigir a configuracao de producao do frontend para usar `/api`, validar a configuracao de servicos Vercel para o monorepo e confirmar que o backend e executavel no runtime da Vercel. Fazer build, publicar front e back, entao testar `/health` e um endpoint publico sob `/api`. A origem da URL da API deve permanecer a mesma da pagina.
 
 ## Restricoes e pre-requisitos
 

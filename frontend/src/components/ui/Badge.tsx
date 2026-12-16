@@ -7,13 +7,13 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses = {
-  default: 'bg-gray-100 text-gray-700',
-  yellow: 'bg-kaleo-yellow-light text-kaleo-black',
-  red: 'bg-kaleo-red-bg text-kaleo-red',
-  green: 'bg-green-50 text-green-700',
-  gray: 'bg-gray-100 text-gray-600',
-  blue: 'bg-blue-50 text-blue-700',
-  purple: 'bg-purple-50 text-purple-700',
+  default: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200',
+  yellow: 'bg-cedro-yellow-light text-cedro-black dark:bg-yellow-400/15 dark:text-yellow-300',
+  red: 'bg-cedro-red-bg text-cedro-red dark:bg-red-950 dark:text-red-300',
+  green: 'bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300',
+  gray: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
+  blue: 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300',
+  purple: 'bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300',
 };
 
 const sizeClasses = {

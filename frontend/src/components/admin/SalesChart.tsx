@@ -17,6 +17,7 @@ import {
   ComposedChart,
 } from 'recharts';
 import { cn } from '../../lib/utils';
+import { useTheme } from '../../hooks/useTheme';
 import type { SalesChartPoint } from '../../types';
 
 interface SalesChartProps {
@@ -35,14 +36,14 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-xl border border-gray-100 shadow-strong p-3 min-w-[160px]"
+      className="min-w-[160px] rounded-xl border border-gray-100 bg-white p-3 shadow-strong dark:border-gray-700 dark:bg-gray-800 dark:shadow-none"
     >
-      <p className="font-semibold text-gray-700 mb-2">{label}</p>
+      <p className="mb-2 font-semibold text-gray-700 dark:text-gray-100">{label}</p>
       {payload.map((entry, index) => (
         <div key={index} className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }} />
-          <span className="text-body-sm text-gray-600">{entry.name}:</span>
-          <span className="font-semibold text-gray-900">
+          <span className="text-body-sm text-gray-600 dark:text-gray-300">{entry.name}:</span>
+          <span className="font-semibold text-gray-900 dark:text-gray-100">
             {entry.name === 'Receita'
               ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(entry.value)
               : entry.value.toLocaleString('pt-BR')}
@@ -61,10 +62,12 @@ export function SalesChart({
   showRevenue = true,
   showOrders = true,
 }: SalesChartProps) {
+  const isDark = useTheme((state) => state.isDark);
+
   if (!data.length) {
     return (
-      <div className={cn('flex items-center justify-center h-[300px] bg-gray-50 rounded-2xl', className)}>
-        <div className="text-center text-gray-500">
+      <div className={cn('flex h-[300px] items-center justify-center rounded-2xl bg-gray-50 dark:bg-gray-800', className)}>
+        <div className="text-center text-gray-500 dark:text-gray-400">
           <p className="font-medium">Sem dados para exibir</p>
           <p className="text-body-sm mt-1">Os dados aparecerão conforme os pedidos forem feitos</p>
         </div>
@@ -88,11 +91,11 @@ export function SalesChart({
       case 'line':
         return (
           <LineChart {...commonProps}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
-            <XAxis dataKey="date" stroke="#737373" fontSize={12} tickLine={false} axisLine={false} />
-            <YAxis stroke="#737373" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v) => v >= 1000 ? `${(v/1000).toFixed(1)}k` : v} />
+            <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#404040' : '#E5E5E5'} vertical={false} />
+            <XAxis dataKey="date" stroke={isDark ? '#A3A3A3' : '#737373'} fontSize={12} tickLine={false} axisLine={false} />
+            <YAxis stroke={isDark ? '#A3A3A3' : '#737373'} fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v) => v >= 1000 ? `${(v/1000).toFixed(1)}k` : v} />
             <Tooltip content={<CustomTooltip />} />
-            <Legend />
+            <Legend formatter={(value) => <span className={isDark ? 'text-gray-300' : 'text-gray-600'}>{value}</span>} />
             {showRevenue && (
               <Line
                 type="monotone"
@@ -109,7 +112,7 @@ export function SalesChart({
                 type="monotone"
                 dataKey="orders"
                 name="Pedidos"
-                stroke="#1A1A1A"
+                stroke={isDark ? '#A3A3A3' : '#1A1A1A'}
                 strokeWidth={2.5}
                 dot={{ r: 4, strokeWidth: 2 }}
                 activeDot={{ r: 6, strokeWidth: 2 }}
@@ -128,15 +131,15 @@ export function SalesChart({
                 <stop offset="95%" stopColor="#FFD700" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="ordersGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#1A1A1A" stopOpacity={0.15} />
-                <stop offset="95%" stopColor="#1A1A1A" stopOpacity={0} />
+                <stop offset="5%" stopColor={isDark ? '#A3A3A3' : '#1A1A1A'} stopOpacity={0.15} />
+                <stop offset="95%" stopColor={isDark ? '#A3A3A3' : '#1A1A1A'} stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
-            <XAxis dataKey="date" stroke="#737373" fontSize={12} tickLine={false} axisLine={false} />
-            <YAxis stroke="#737373" fontSize={12} tickLine={false} axisLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#404040' : '#E5E5E5'} vertical={false} />
+            <XAxis dataKey="date" stroke={isDark ? '#A3A3A3' : '#737373'} fontSize={12} tickLine={false} axisLine={false} />
+            <YAxis stroke={isDark ? '#A3A3A3' : '#737373'} fontSize={12} tickLine={false} axisLine={false} />
             <Tooltip content={<CustomTooltip />} />
-            <Legend />
+            <Legend formatter={(value) => <span className={isDark ? 'text-gray-300' : 'text-gray-600'}>{value}</span>} />
             {showRevenue && (
               <Area
                 type="monotone"
@@ -153,7 +156,7 @@ export function SalesChart({
                 type="monotone"
                 dataKey="orders"
                 name="Pedidos"
-                stroke="#1A1A1A"
+                stroke={isDark ? '#A3A3A3' : '#1A1A1A'}
                 strokeWidth={2}
                 fillOpacity={1}
                 fill="url(#ordersGradient)"
@@ -165,11 +168,11 @@ export function SalesChart({
       case 'bar':
         return (
           <BarChart {...commonProps}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
-            <XAxis dataKey="date" stroke="#737373" fontSize={12} tickLine={false} axisLine={false} />
-            <YAxis stroke="#737373" fontSize={12} tickLine={false} axisLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#404040' : '#E5E5E5'} vertical={false} />
+            <XAxis dataKey="date" stroke={isDark ? '#A3A3A3' : '#737373'} fontSize={12} tickLine={false} axisLine={false} />
+            <YAxis stroke={isDark ? '#A3A3A3' : '#737373'} fontSize={12} tickLine={false} axisLine={false} />
             <Tooltip content={<CustomTooltip />} />
-            <Legend />
+            <Legend formatter={(value) => <span className={isDark ? 'text-gray-300' : 'text-gray-600'}>{value}</span>} />
             {showRevenue && (
               <Bar
                 dataKey="revenue"
@@ -183,7 +186,7 @@ export function SalesChart({
               <Bar
                 dataKey="orders"
                 name="Pedidos"
-                fill="#1A1A1A"
+                fill={isDark ? '#A3A3A3' : '#1A1A1A'}
                 radius={[4, 4, 0, 0]}
                 maxBarSize={40}
               />
@@ -195,11 +198,11 @@ export function SalesChart({
       default:
         return (
           <ComposedChart {...commonProps}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
-            <XAxis dataKey="date" stroke="#737373" fontSize={12} tickLine={false} axisLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#404040' : '#E5E5E5'} vertical={false} />
+            <XAxis dataKey="date" stroke={isDark ? '#A3A3A3' : '#737373'} fontSize={12} tickLine={false} axisLine={false} />
             <YAxis
               yAxisId="left"
-              stroke="#737373"
+              stroke={isDark ? '#A3A3A3' : '#737373'}
               fontSize={12}
               tickLine={false}
               axisLine={false}
@@ -208,7 +211,7 @@ export function SalesChart({
             />
             <YAxis
               yAxisId="right"
-              stroke="#737373"
+              stroke={isDark ? '#A3A3A3' : '#737373'}
               fontSize={12}
               tickLine={false}
               axisLine={false}
@@ -216,7 +219,7 @@ export function SalesChart({
               hide={!showOrders}
             />
             <Tooltip content={<CustomTooltip />} />
-            <Legend />
+            <Legend formatter={(value) => <span className={isDark ? 'text-gray-300' : 'text-gray-600'}>{value}</span>} />
             {showRevenue && (
               <>
                 <Area
@@ -246,9 +249,9 @@ export function SalesChart({
                 type="monotone"
                 dataKey="orders"
                 name="Pedidos"
-                stroke="#1A1A1A"
+                stroke={isDark ? '#A3A3A3' : '#1A1A1A'}
                 strokeWidth={2.5}
-                dot={{ r: 4, strokeWidth: 2, fill: '#1A1A1A' }}
+                dot={{ r: 4, strokeWidth: 2, fill: isDark ? '#A3A3A3' : '#1A1A1A' }}
                 activeDot={{ r: 6, strokeWidth: 2 }}
                 yAxisId="right"
               />

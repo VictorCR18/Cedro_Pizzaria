@@ -67,8 +67,8 @@ export function AdminCategories() {
         className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
       >
         <div>
-          <h1 className="font-display font-bold text-display-lg text-kaleo-black">Gestão de Categorias</h1>
-          <p className="mt-1 text-body text-gray-500">Cadastre categorias antes de adicionar produtos</p>
+          <h1 className="font-display font-bold text-display-lg text-cedro-black dark:text-gray-100">Gestão de Categorias</h1>
+          <p className="mt-1 text-body text-gray-500 dark:text-gray-400">Cadastre categorias antes de adicionar produtos</p>
         </div>
         <Button onClick={openCreate} className="gap-2">
           <Plus className="h-4 w-4" />
@@ -99,14 +99,14 @@ export function AdminCategories() {
         </div>
 
         {isError ? (
-          <div className="flex min-h-48 items-center justify-center rounded-2xl border border-kaleo-red/20 bg-kaleo-red-bg">
+          <div className="flex min-h-48 items-center justify-center rounded-2xl border border-cedro-red/20 bg-cedro-red-bg dark:border-red-900 dark:bg-red-950/50">
             <div className="text-center">
-              <AlertCircle className="mx-auto h-8 w-8 text-kaleo-red" />
-              <p className="mt-2 text-body font-medium text-kaleo-red">Não foi possível carregar as categorias</p>
+              <AlertCircle className="mx-auto h-8 w-8 text-cedro-red" />
+              <p className="mt-2 text-body font-medium text-cedro-red">Não foi possível carregar as categorias</p>
             </div>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
+          <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -120,24 +120,24 @@ export function AdminCategories() {
               <TableBody>
                 {isLoading ? (
                   <TableRow>
-                    <TableCell className="h-32 text-center text-gray-500">Carregando categorias...</TableCell>
+                    <TableCell className="h-32 text-center text-gray-500 dark:text-gray-400">Carregando categorias...</TableCell>
                   </TableRow>
                 ) : filteredCategories.length === 0 ? (
                   <TableRow>
-                    <TableCell className="h-32 text-center text-gray-500">
+                    <TableCell className="h-32 text-center text-gray-500 dark:text-gray-400">
                       {search ? 'Nenhuma categoria encontrada.' : 'Nenhuma categoria cadastrada.'}
                     </TableCell>
                   </TableRow>
                 ) : (
                   filteredCategories.map((category) => (
                     <TableRow key={category.id}>
-                      <TableCell className="font-medium text-kaleo-black">{category.name}</TableCell>
+                      <TableCell className="font-medium text-cedro-black dark:text-gray-100">{category.name}</TableCell>
                       <TableCell>
                         <Badge variant="yellow">
                           {category.type === 'PIZZA' ? 'Pizza' : category.type === 'GALETO' ? 'Galeto' : category.type === 'SORVETE' ? 'Sorvete' : 'Bebida'}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-gray-500">{category.slug}</TableCell>
+                      <TableCell className="text-gray-500 dark:text-gray-400">{category.slug}</TableCell>
                       <TableCell>{category._count?.products ?? 0}</TableCell>
                       <TableCell>
                         <div className="flex justify-end gap-1">
@@ -152,7 +152,7 @@ export function AdminCategories() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="text-kaleo-red hover:bg-kaleo-red-bg"
+                            className="text-cedro-red hover:bg-cedro-red-bg"
                             onClick={() => setDeletingCategory(category)}
                             aria-label={`Excluir ${category.name}`}
                             disabled={(category._count?.products ?? 0) > 0}
@@ -187,7 +187,7 @@ export function AdminCategories() {
           <DialogHeader>
             <DialogTitle>Excluir categoria</DialogTitle>
           </DialogHeader>
-          <p className="text-body text-gray-600">
+          <p className="text-body text-gray-600 dark:text-gray-300">
             Tem certeza que deseja excluir <strong>{deletingCategory?.name}</strong>? Esta ação não pode ser desfeita.
           </p>
           <DialogFooter>

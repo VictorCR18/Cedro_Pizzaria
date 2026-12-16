@@ -53,8 +53,8 @@ export function AdminDashboard() {
         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
         <div>
-          <h1 className="font-display font-bold text-display-lg text-kaleo-black">Dashboard</h1>
-          <p className="text-body text-gray-500 mt-1">Visão geral do desempenho da pizzaria</p>
+          <h1 className="font-display font-bold text-display-lg text-cedro-black dark:text-gray-100">Dashboard</h1>
+          <p className="mt-1 text-body text-gray-500 dark:text-gray-400">Visão geral do desempenho da pizzaria</p>
         </div>
         <Button variant="outline" onClick={handleRefresh} disabled={statsLoading || ordersLoading}>
           <RefreshCw className={cn('h-4 w-4 mr-2', (statsLoading || ordersLoading) && 'animate-spin')} />
@@ -82,17 +82,17 @@ export function AdminDashboard() {
         >
           <Card className="p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-semibold text-body-lg text-kaleo-black">Vendas (últimos 30 dias)</h2>
+              <h2 className="font-semibold text-body-lg text-cedro-black dark:text-gray-100">Vendas (últimos 30 dias)</h2>
               <div className="flex items-center gap-2">
-                <span className="text-body-sm text-gray-500">Receita</span>
-                <span className="w-3 h-3 rounded-full bg-kaleo-yellow" />
-                <span className="text-body-sm text-gray-500">Pedidos</span>
-                <span className="w-3 h-3 rounded-full bg-kaleo-black" />
+                <span className="text-body-sm text-gray-500 dark:text-gray-400">Receita</span>
+                <span className="w-3 h-3 rounded-full bg-cedro-yellow" />
+                <span className="text-body-sm text-gray-500 dark:text-gray-400">Pedidos</span>
+                <span className="w-3 h-3 rounded-full bg-cedro-black" />
               </div>
             </div>
             {chartLoading ? (
               <div className="h-[300px] flex items-center justify-center">
-                <div className="animate-spin rounded-full h-8 w-8 border-2 border-kaleo-yellow border-t-transparent" />
+                <div className="animate-spin rounded-full h-8 w-8 border-2 border-cedro-yellow border-t-transparent" />
               </div>
             ) : (
               <SalesChart data={chartData} type="composed" height={300} />
@@ -108,7 +108,7 @@ export function AdminDashboard() {
         >
           <div className="space-y-4">
             <Card className="p-6">
-              <h3 className="font-semibold text-body-lg text-kaleo-black mb-4">Status dos Pedidos</h3>
+              <h3 className="mb-4 font-semibold text-body-lg text-cedro-black dark:text-gray-100">Status dos Pedidos</h3>
               <div className="space-y-3">
                 {stats?.ordersByStatus && Object.entries(stats.ordersByStatus).map(([status, count]) => (
                   <motion.div
@@ -127,16 +127,16 @@ export function AdminDashboard() {
                         status === 'CONCLUIDO' && 'bg-green-500',
                         status === 'CANCELADO' && 'bg-red-500',
                       )} />
-                      <span className="font-medium text-gray-700 capitalize">{status.toLowerCase().replace('_', ' ')}</span>
+                      <span className="font-medium capitalize text-gray-700 dark:text-gray-300">{status.toLowerCase().replace('_', ' ')}</span>
                     </div>
-                    <span className="font-bold text-body-lg text-kaleo-black">{count}</span>
+                    <span className="font-bold text-body-lg text-cedro-black dark:text-gray-100">{count}</span>
                   </motion.div>
                 ))}
               </div>
             </Card>
 
             <Card className="p-6">
-              <h3 className="font-semibold text-body-lg text-kaleo-black mb-4">Ações Rápidas</h3>
+              <h3 className="mb-4 font-semibold text-body-lg text-cedro-black dark:text-gray-100">Ações Rápidas</h3>
               <div className="space-y-2">
                 <a href="/admin/orders" className="btn-outline w-full justify-center gap-2">
                   <TrendingUp className="h-4 w-4" />
@@ -159,8 +159,8 @@ export function AdminDashboard() {
         transition={{ delay: 0.4 }}
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-semibold text-body-lg text-kaleo-black">Pedidos Recentes</h2>
-          <a href="/admin/orders" className="text-body-sm text-kaleo-yellow hover:text-kaleo-yellow-hover font-medium">
+          <h2 className="font-semibold text-body-lg text-cedro-black dark:text-gray-100">Pedidos Recentes</h2>
+          <a href="/admin/orders" className="text-body-sm text-cedro-yellow hover:text-cedro-yellow-hover font-medium">
             Ver todos →
           </a>
         </div>

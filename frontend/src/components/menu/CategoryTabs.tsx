@@ -46,8 +46,8 @@ export function CategoryTabs({ categories, activeCategory, onChange }: CategoryT
             className={cn(
               'flex min-h-11 items-center gap-2 whitespace-nowrap border border-transparent px-5 py-2.5 text-body font-semibold transition-colors duration-200',
               activeCategory === 'all'
-                ? 'bg-kaleo-yellow text-kaleo-black'
-                : 'bg-white text-kaleo-black hover:bg-gray-200'
+                ? 'bg-cedro-yellow text-cedro-black'
+                : 'bg-white text-cedro-black hover:bg-gray-200'
             )}
           >
             Todos
@@ -77,8 +77,8 @@ export function CategoryTabs({ categories, activeCategory, onChange }: CategoryT
                   className={cn(
                     'flex min-h-11 items-center gap-2 whitespace-nowrap px-5 py-2.5 text-body font-semibold transition-colors duration-200',
                     isActive
-                      ? 'bg-kaleo-yellow text-kaleo-black'
-                      : 'bg-white text-kaleo-black hover:bg-gray-200'
+                      ? 'bg-cedro-yellow text-cedro-black'
+                      : 'bg-white text-cedro-black hover:bg-gray-200'
                   )}
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
@@ -87,8 +87,8 @@ export function CategoryTabs({ categories, activeCategory, onChange }: CategoryT
                     <span className={cn(
                       'rounded-full px-2 py-0.5 text-caption font-medium',
                       isActive
-                        ? 'bg-kaleo-black text-white'
-                        : 'bg-gray-100 text-kaleo-black'
+                        ? 'bg-cedro-black text-white'
+                        : 'bg-gray-100 text-cedro-black'
                     )}>
                       {category.availableProductCount}
                     </span>

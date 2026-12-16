@@ -34,7 +34,7 @@ export const TableFooter = forwardRef<HTMLTableSectionElement, HTMLAttributes<HT
   ({ className, ...props }, ref) => (
     <tfoot
       ref={ref}
-      className={cn('border-t bg-gray-50 font-medium [&>tr]:last:border-b-0', className)}
+      className={cn('border-t bg-gray-50 font-medium [&>tr]:last:border-b-0 dark:bg-gray-900', className)}
       {...props}
     />
   )
@@ -46,7 +46,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, HTMLAttributes<HTMLTable
     <tr
       ref={ref}
       className={cn(
-        'border-b border-gray-100 transition-colors hover:bg-gray-50 data-[state=selected]:bg-kaleo-yellow/10',
+        'border-b border-gray-100 transition-colors hover:bg-gray-50 data-[state=selected]:bg-cedro-yellow/10 dark:border-gray-800 dark:hover:bg-gray-800/70 dark:data-[state=selected]:bg-yellow-400/10',
         className
       )}
       {...props}
@@ -60,7 +60,7 @@ export const TableHead = forwardRef<HTMLTableCellElement, HTMLAttributes<HTMLTab
     <th
       ref={ref}
       className={cn(
-        'h-12 px-4 text-left align-middle font-semibold text-gray-600 [&:has([role=checkbox])]:pr-0',
+        'h-12 px-4 text-left align-middle font-semibold text-gray-600 [&:has([role=checkbox])]:pr-0 dark:text-gray-300',
         className
       )}
       {...props}

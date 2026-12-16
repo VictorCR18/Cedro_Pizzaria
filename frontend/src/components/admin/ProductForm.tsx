@@ -247,14 +247,14 @@ export function ProductForm({ isOpen, onClose, onSuccess, product, categories }:
           </div>
 
           {/* Disponibilidade */}
-          <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+          <div className="flex items-center gap-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-800">
             <input
               type="checkbox"
               id="isAvailable"
               {...register('isAvailable')}
-              className="h-5 w-5 rounded border-gray-300 text-kaleo-yellow focus:ring-kaleo-yellow"
+              className="h-5 w-5 rounded border-gray-300 text-cedro-yellow focus:ring-cedro-yellow"
             />
-            <label htmlFor="isAvailable" className="font-medium text-gray-700 cursor-pointer">
+            <label htmlFor="isAvailable" className="cursor-pointer font-medium text-gray-700 dark:text-gray-200">
               Produto disponível no cardápio
             </label>
           </div>

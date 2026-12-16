@@ -1,8 +1,8 @@
 {
-  "name": "kaleo-backend",
+  "name": "cedro-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "API da Kaleo Pizzaria - Delivery",
+  "description": "API da Cedro Pizzaria - Delivery",
   "scripts": {
     "postinstall": "prisma generate",
     "dev": "tsx watch src/server.ts",

@@ -9,14 +9,14 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', isLoading, disabled, children, ...props }, ref) => {
-    const baseClasses = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-none font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50';
+    const baseClasses = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-none font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950 disabled:cursor-not-allowed disabled:opacity-50';
 
     const variantClasses = {
-      primary: 'bg-kaleo-yellow text-kaleo-black hover:bg-kaleo-yellow-hover active:bg-yellow-500 focus-visible:ring-kaleo-yellow',
-      secondary: 'bg-kaleo-black text-white hover:bg-kaleo-black-light active:bg-black focus-visible:ring-kaleo-black',
-      outline: 'border-2 border-kaleo-black text-kaleo-black hover:bg-kaleo-black hover:text-white active:bg-black focus-visible:ring-kaleo-black',
-      ghost: 'text-kaleo-black hover:bg-gray-100 active:bg-gray-200 focus-visible:ring-gray-400',
-      danger: 'bg-kaleo-red text-white hover:bg-kaleo-red-light active:bg-red-800 focus-visible:ring-kaleo-red',
+      primary: 'bg-cedro-yellow text-cedro-black hover:bg-cedro-yellow-hover active:bg-yellow-500 focus-visible:ring-cedro-yellow',
+      secondary: 'bg-cedro-black text-white hover:bg-cedro-black-light active:bg-black focus-visible:ring-cedro-black',
+      outline: 'border-2 border-cedro-black text-cedro-black hover:bg-cedro-black hover:text-white active:bg-black focus-visible:ring-cedro-black dark:border-gray-500 dark:text-gray-100 dark:hover:border-gray-100 dark:hover:bg-gray-100 dark:hover:text-gray-900',
+      ghost: 'text-cedro-black hover:bg-gray-100 active:bg-gray-200 focus-visible:ring-gray-400 dark:text-gray-100 dark:hover:bg-gray-800 dark:active:bg-gray-700',
+      danger: 'bg-cedro-red text-white hover:bg-cedro-red-light active:bg-red-800 focus-visible:ring-cedro-red',
     };
 
     const sizeClasses = {

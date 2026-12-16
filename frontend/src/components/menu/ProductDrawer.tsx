@@ -57,14 +57,14 @@ export function ProductDrawer({ product, isOpen, onClose, onAddToCart }: Product
           >
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-gray-100 sticky top-0 bg-white z-10">
-              <h2 id="product-drawer-title" className="font-semibold text-body-lg text-kaleo-black">
+              <h2 id="product-drawer-title" className="font-semibold text-body-lg text-cedro-black">
                 Detalhes do produto
               </h2>
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={onClose}
-                className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-kaleo-black transition-colors"
+                className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-cedro-black transition-colors"
                 aria-label="Fechar detalhes"
               >
                 <X className="h-5 w-5" />
@@ -82,8 +82,8 @@ export function ProductDrawer({ product, isOpen, onClose, onAddToCart }: Product
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-kaleo-yellow/20 to-kaleo-yellow/5">
-                    <svg className="h-24 w-24 text-kaleo-yellow/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cedro-yellow/20 to-cedro-yellow/5">
+                    <svg className="h-24 w-24 text-cedro-yellow/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                       <path d="M12 2L2 7l10 5 10-5-10-5z" />
                       <path d="M2 17l10 5 10-5" />
                       <path d="M2 12l10 5 10-5" />
@@ -106,13 +106,13 @@ export function ProductDrawer({ product, isOpen, onClose, onAddToCart }: Product
 
               {/* Nome e Preço */}
               <div>
-                <h3 className="font-bold text-display-sm text-kaleo-black">{product.name}</h3>
-                <p className="mt-2 font-bold text-display-md text-kaleo-yellow">{formatCurrency(product.price)}</p>
+                <h3 className="font-bold text-display-sm text-cedro-black">{product.name}</h3>
+                <p className="mt-2 font-bold text-display-md text-cedro-yellow">{formatCurrency(product.price)}</p>
               </div>
 
               {/* Descrição */}
               <div>
-                <h4 className="font-semibold text-body text-kaleo-black mb-2">Descrição</h4>
+                <h4 className="font-semibold text-body text-cedro-black mb-2">Descrição</h4>
                 <p className="text-body text-gray-600 leading-relaxed">{product.description}</p>
               </div>
 
@@ -143,19 +143,19 @@ export function ProductDrawer({ product, isOpen, onClose, onAddToCart }: Product
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       disabled={quantity <= 1}
-                      className="p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                      className="p-3 text-cedro-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                       aria-label="Diminuir quantidade"
                     >
                       <Minus className="h-5 w-5" />
                     </motion.button>
-                    <span className="px-4 font-bold text-body-lg text-kaleo-black min-w-[3rem] text-center select-none">
+                    <span className="px-4 font-bold text-body-lg text-cedro-black min-w-[3rem] text-center select-none">
                       {quantity}
                     </span>
                     <motion.button
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setQuantity((q) => q + 1)}
                       disabled={quantity >= 50}
-                      className="p-3 text-kaleo-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                      className="p-3 text-cedro-black hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                       aria-label="Aumentar quantidade"
                     >
                       <Plus className="h-5 w-5" />
@@ -169,8 +169,8 @@ export function ProductDrawer({ product, isOpen, onClose, onAddToCart }: Product
 
               {/* Subtotal */}
               <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="font-semibold text-body text-kaleo-black">Subtotal</span>
-                <span className="font-bold text-display-sm text-kaleo-yellow">
+                <span className="font-semibold text-body text-cedro-black">Subtotal</span>
+                <span className="font-bold text-display-sm text-cedro-yellow">
                   {formatCurrency(product.price * quantity)}
                 </span>
               </div>

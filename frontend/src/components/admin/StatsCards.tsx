@@ -17,8 +17,8 @@ const STAT_CONFIG = [
     key: 'totalRevenue',
     label: 'Faturamento Total',
     icon: DollarSign,
-    iconBg: 'bg-kaleo-yellow/10',
-    iconColor: 'text-kaleo-yellow',
+    iconBg: 'bg-cedro-yellow/10',
+    iconColor: 'text-cedro-yellow',
     trend: '+12%',
     trendUp: true,
   },
@@ -26,8 +26,8 @@ const STAT_CONFIG = [
     key: 'totalOrders',
     label: 'Total de Pedidos',
     icon: ShoppingBag,
-    iconBg: 'bg-blue-100',
-    iconColor: 'text-blue-600',
+    iconBg: 'bg-blue-100 dark:bg-blue-950',
+    iconColor: 'text-blue-600 dark:text-blue-300',
     trend: '+8%',
     trendUp: true,
   },
@@ -35,8 +35,8 @@ const STAT_CONFIG = [
     key: 'avgTicket',
     label: 'Ticket Médio',
     icon: Users,
-    iconBg: 'bg-purple-100',
-    iconColor: 'text-purple-600',
+    iconBg: 'bg-purple-100 dark:bg-purple-950',
+    iconColor: 'text-purple-600 dark:text-purple-300',
     trend: '+3%',
     trendUp: true,
   },
@@ -44,8 +44,8 @@ const STAT_CONFIG = [
     key: 'ordersByStatus.PENDENTE',
     label: 'Pedidos Pendentes',
     icon: TrendingUp,
-    iconBg: 'bg-yellow-100',
-    iconColor: 'text-yellow-600',
+    iconBg: 'bg-yellow-100 dark:bg-yellow-950',
+    iconColor: 'text-yellow-600 dark:text-yellow-300',
     trend: 'Atenção',
     trendUp: false,
   },
@@ -57,9 +57,9 @@ export function StatsCards({ stats, isLoading }: StatsCardsProps) {
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {STAT_CONFIG.map((config) => (
           <Card key={config.key} className="animate-pulse">
-            <div className="h-6 w-3/4 bg-gray-200 rounded mb-4" />
-            <div className="h-8 w-1/2 bg-gray-200 rounded" />
-            <div className="h-4 w-1/3 bg-gray-200 rounded mt-4" />
+            <div className="mb-4 h-6 w-3/4 rounded bg-gray-200 dark:bg-gray-700" />
+            <div className="h-8 w-1/2 rounded bg-gray-200 dark:bg-gray-700" />
+            <div className="mt-4 h-4 w-1/3 rounded bg-gray-200 dark:bg-gray-700" />
           </Card>
         ))}
       </div>
@@ -91,15 +91,15 @@ export function StatsCards({ stats, isLoading }: StatsCardsProps) {
             <Card className="p-6">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-body-sm text-gray-500 mb-2">{config.label}</p>
-                  <p className="font-bold text-display-sm text-kaleo-black">
+                  <p className="mb-2 text-body-sm text-gray-500 dark:text-gray-400">{config.label}</p>
+                  <p className="font-bold text-display-sm text-cedro-black dark:text-gray-100">
                     {isCurrency ? formatCurrency(value) : value.toLocaleString('pt-BR')}
                   </p>
                   <div className="mt-3 flex items-center gap-2">
                     <config.icon
                       className={cn('h-5 w-5', config.iconColor, config.iconBg, 'rounded-lg p-1')}
                     />
-                    <span className={cn('text-body-sm font-medium', config.trendUp ? 'text-green-600' : 'text-yellow-600')}>
+                    <span className={cn('text-body-sm font-medium', config.trendUp ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-300')}>
                       {config.trend} vs mês anterior
                     </span>
                   </div>

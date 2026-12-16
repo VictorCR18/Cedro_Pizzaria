@@ -1,6 +1,6 @@
 'use client';
 
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion } from 'framer-motion';
@@ -12,7 +12,7 @@ import { checkoutSchema, type CheckoutFormData } from '../../lib/validations';
 import { useCart } from '../../hooks/useCart';
 import { api } from '../../services/api';
 import { toast } from 'sonner';
-import { formatCurrency, getErrorMessage } from '../../lib/utils';
+import { digitsOnly, formatCurrency, formatPhone, getErrorMessage } from '../../lib/utils';
 
 interface CheckoutFormProps {
   onSuccess?: () => void;
@@ -33,6 +33,7 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
 
   const {
     register,
+    control,
     handleSubmit,
     watch,
     setValue,
@@ -103,8 +104,8 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
         animate={{ opacity: 1, y: 0 }}
         className="bg-gray-50 rounded-2xl p-6"
       >
-        <h2 className="font-semibold text-body-lg text-kaleo-black mb-4 flex items-center gap-2">
-          <Truck className="h-5 w-5 text-kaleo-yellow" aria-hidden="true" />
+        <h2 className="font-semibold text-body-lg text-cedro-black mb-4 flex items-center gap-2">
+          <Truck className="h-5 w-5 text-cedro-yellow" aria-hidden="true" />
           Resumo do pedido ({itemCount} item{itemCount !== 1 ? 's' : ''})
         </h2>
         <div className="space-y-3 max-h-60 overflow-y-auto pr-2">
@@ -117,14 +118,14 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
               className="flex items-center justify-between gap-3 py-2 border-b border-gray-200 last:border-0"
             >
               <div className="flex-1 min-w-0">
-                <p className="font-medium text-body text-kaleo-black truncate">
+                <p className="font-medium text-body text-cedro-black truncate">
                   {item.quantity}x {item.product.name}
                 </p>
                 {item.observation && (
                   <p className="text-body-sm text-gray-500 truncate">{item.observation}</p>
                 )}
               </div>
-              <span className="font-semibold text-body text-kaleo-black shrink-0">
+              <span className="font-semibold text-body text-cedro-black shrink-0">
                 {formatCurrency(item.product.price * item.quantity)}
               </span>
             </motion.div>
@@ -132,17 +133,17 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
 
           <div className="flex items-center justify-between pt-2 border-t border-gray-200">
             <span className="font-medium text-gray-600">Subtotal</span>
-            <span className="font-semibold text-body-lg text-kaleo-black">{formatCurrency(subtotal)}</span>
+            <span className="font-semibold text-body-lg text-cedro-black">{formatCurrency(subtotal)}</span>
           </div>
           {/* 
           <div className="flex items-center justify-between text-gray-600">
             <span className="flex items-center gap-2">
-              <Truck className="h-4 w-4 text-kaleo-yellow" aria-hidden="true" />
+              <Truck className="h-4 w-4 text-cedro-yellow" aria-hidden="true" />
               Taxa de entrega
             </span>
             <span className="font-medium">
               {subtotal >= 50 ? (
-                <span className="text-kaleo-yellow flex items-center gap-1">
+                <span className="text-cedro-yellow flex items-center gap-1">
                   <CheckCircle className="h-4 w-4" aria-hidden="true" />
                   Grátis
                 </span>
@@ -153,8 +154,8 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
           </div>
           */}
           <div className="flex items-center justify-between pt-2 border-t border-gray-200">
-            <span className="font-bold text-body-lg text-kaleo-black">Total</span>
-            <span className="font-bold text-display-sm text-kaleo-yellow">{formatCurrency(total)}</span>
+            <span className="font-bold text-body-lg text-cedro-black">Total</span>
+            <span className="font-bold text-display-sm text-cedro-yellow">{formatCurrency(total)}</span>
           </div>
         </div>
       </motion.section>
@@ -165,8 +166,8 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <h2 className="font-semibold text-body-lg text-kaleo-black mb-4 flex items-center gap-2">
-          <User className="h-5 w-5 text-kaleo-yellow" aria-hidden="true" />
+        <h2 className="font-semibold text-body-lg text-cedro-black mb-4 flex items-center gap-2">
+          <User className="h-5 w-5 text-cedro-yellow" aria-hidden="true" />
           Seus dados
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -178,14 +179,26 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
             autoComplete="name"
             icon={<User className="h-5 w-5 text-gray-400" />}
           />
-          <Input
-            label="Telefone com DDD *"
-            placeholder="(85) 99999-9999"
-            error={errors.customerPhone?.message}
-            {...register('customerPhone')}
-            autoComplete="tel"
-            icon={<Phone className="h-5 w-5 text-gray-400" />}
-            inputMode="tel"
+          <Controller
+            name="customerPhone"
+            control={control}
+            render={({ field }) => (
+              <Input
+                label="Telefone com DDD *"
+                placeholder="(85) 99999-9999"
+                error={errors.customerPhone?.message}
+                name={field.name}
+                ref={field.ref}
+                value={formatPhone(field.value ?? '')}
+                onChange={(event) => field.onChange(digitsOnly(event.target.value, 11))}
+                onBlur={field.onBlur}
+                type="tel"
+                autoComplete="tel"
+                icon={<Phone className="h-5 w-5 text-gray-400" />}
+                inputMode="tel"
+                maxLength={15}
+              />
+            )}
           />
         </div>
 
@@ -242,15 +255,15 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-body-sm text-gray-500">
           <div className="flex items-center gap-1">
-            <CheckCircle className="h-4 w-4 text-kaleo-yellow" aria-hidden="true" />
+            <CheckCircle className="h-4 w-4 text-cedro-yellow" aria-hidden="true" />
             <span>Pagamento seguro</span>
           </div>
           <div className="flex items-center gap-1">
-            <CheckCircle className="h-4 w-4 text-kaleo-yellow" aria-hidden="true" />
+            <CheckCircle className="h-4 w-4 text-cedro-yellow" aria-hidden="true" />
             <span>Sem taxas extras</span>
           </div>
           <div className="flex items-center gap-1">
-            <CheckCircle className="h-4 w-4 text-kaleo-yellow" aria-hidden="true" />
+            <CheckCircle className="h-4 w-4 text-cedro-yellow" aria-hidden="true" />
             <span>Cancelamento grátis</span>
           </div>
         </div>

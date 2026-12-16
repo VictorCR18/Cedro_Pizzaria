@@ -54,7 +54,7 @@ export function Checkout() {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-kaleo-black transition-colors"
+              className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-cedro-black transition-colors"
               aria-label="Voltar ao cardápio"
             >
               <ArrowLeft className="h-5 w-5" />
@@ -93,8 +93,8 @@ export function Checkout() {
               <div className="sticky top-28 space-y-6">
                 {/* Card resumo */}
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-soft p-6 space-y-4">
-                  <h2 className="font-semibold text-body-lg text-kaleo-black flex items-center gap-2">
-                    <Truck className="h-5 w-5 text-kaleo-yellow" aria-hidden="true" />
+                  <h2 className="font-semibold text-body-lg text-cedro-black flex items-center gap-2">
+                    <Truck className="h-5 w-5 text-cedro-yellow" aria-hidden="true" />
                     Seu pedido
                   </h2>
 
@@ -102,14 +102,14 @@ export function Checkout() {
                     {items.map((item) => (
                       <div key={item.product.id} className="flex items-start justify-between gap-3 py-2 border-b border-gray-100 last:border-0">
                         <div className="flex-1 min-w-0">
-                          <p className="font-medium text-body-sm text-kaleo-black truncate">
+                          <p className="font-medium text-body-sm text-cedro-black truncate">
                             {item.quantity}x {item.product.name}
                           </p>
                           {item.observation && (
                             <p className="text-caption text-gray-500 truncate">{item.observation}</p>
                           )}
                         </div>
-                        <span className="font-semibold text-body-sm text-kaleo-black shrink-0">
+                        <span className="font-semibold text-body-sm text-cedro-black shrink-0">
                           {formatCurrency(item.product.price * item.quantity)}
                         </span>
                       </div>
@@ -119,17 +119,17 @@ export function Checkout() {
                   <div className="space-y-2 pt-2 border-t border-gray-100">
                     <div className="flex justify-between text-body-sm text-gray-600">
                       <span>Subtotal ({itemCount} itens)</span>
-                      <span className="font-medium text-kaleo-black">{formatCurrency(subtotal)}</span>
+                      <span className="font-medium text-cedro-black">{formatCurrency(subtotal)}</span>
                     </div>
                     {/* 
                     <div className="flex justify-between text-body-sm text-gray-600">
                       <span className="flex items-center gap-1">
-                        <Truck className="h-4 w-4 text-kaleo-yellow" aria-hidden="true" />
+                        <Truck className="h-4 w-4 text-cedro-yellow" aria-hidden="true" />
                         Entrega
                       </span>
                       <span className="font-medium">
                         {subtotal >= 50 ? (
-                          <span className="text-kaleo-yellow flex items-center gap-1">
+                          <span className="text-cedro-yellow flex items-center gap-1">
                             <CheckCircle className="h-3.5 w-3.5" aria-hidden="true" />
                             Grátis
                           </span>
@@ -140,15 +140,15 @@ export function Checkout() {
                     </div>
                     */}
                     <div className="flex justify-between pt-2 border-t border-gray-100">
-                      <span className="font-bold text-body-lg text-kaleo-black">Total</span>
-                      <span className="font-bold text-display-sm text-kaleo-yellow">{formatCurrency(total)}</span>
+                      <span className="font-bold text-body-lg text-cedro-black">Total</span>
+                      <span className="font-bold text-display-sm text-cedro-yellow">{formatCurrency(total)}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Benefícios */}
-                <div className="bg-kaleo-yellow/5 rounded-2xl p-6 space-y-3">
-                  <h3 className="font-semibold text-body text-kaleo-black">Por que pedir na Kaleo?</h3>
+                <div className="bg-cedro-yellow/5 rounded-2xl p-6 space-y-3">
+                  <h3 className="font-semibold text-body text-cedro-black">Por que pedir na Cedro?</h3>
                   <ul className="space-y-2" role="list">
                     <BenefitItem icon={<ShieldCheck />} text="Ingredientes frescos e selecionados" />
                     <BenefitItem icon={<Truck />} text="Entrega rápida em até 45 min" />
@@ -159,7 +159,7 @@ export function Checkout() {
 
                 {/* Contato rápido */}
                 <div className="bg-gray-50 rounded-2xl p-6">
-                  <h3 className="font-semibold text-body text-kaleo-black mb-3">Precisa de ajuda?</h3>
+                  <h3 className="font-semibold text-body text-cedro-black mb-3">Precisa de ajuda?</h3>
                   <a
                     href="https://wa.me/5585999458074"
                     target="_blank"
@@ -192,8 +192,8 @@ function StepIndicator({ step, label, active, completed }: { step: number; label
     <div className="flex flex-col items-center gap-1">
       <div className={cn(
         'w-10 h-10 rounded-full flex items-center justify-center text-body-sm font-bold transition-all',
-        completed ? 'bg-kaleo-yellow text-kaleo-black' :
-        active ? 'bg-kaleo-yellow text-kaleo-black shadow-glow-yellow' :
+        completed ? 'bg-cedro-yellow text-cedro-black' :
+        active ? 'bg-cedro-yellow text-cedro-black shadow-glow-yellow' :
         'bg-gray-100 text-gray-400'
       )}>
         {completed ? (
@@ -204,7 +204,7 @@ function StepIndicator({ step, label, active, completed }: { step: number; label
       </div>
       <span className={cn(
         'text-caption font-medium hidden sm:block',
-        completed || active ? 'text-kaleo-black' : 'text-gray-500'
+        completed || active ? 'text-cedro-black' : 'text-gray-500'
       )}>
         {label}
       </span>
@@ -216,7 +216,7 @@ function StepConnector({ completed }: { completed?: boolean }) {
   return (
     <div className={cn(
       'hidden sm:block w-16 h-0.5 rounded',
-      completed ? 'bg-kaleo-yellow' : 'bg-gray-200'
+      completed ? 'bg-cedro-yellow' : 'bg-gray-200'
     )} />
   );
 }
@@ -224,7 +224,7 @@ function StepConnector({ completed }: { completed?: boolean }) {
 function BenefitItem({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
     <li className="flex items-start gap-3 text-body-sm text-gray-600">
-      <span className="flex-shrink-0 text-kaleo-yellow mt-0.5">{icon}</span>
+      <span className="flex-shrink-0 text-cedro-yellow mt-0.5">{icon}</span>
       <span>{text}</span>
     </li>
   );

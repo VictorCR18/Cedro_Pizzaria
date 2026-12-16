@@ -10,7 +10,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     const variantClasses = {
       default: 'card',
       hover: 'card-hover',
-      outlined: 'rounded-2xl border border-gray-200 bg-white transition-shadow hover:shadow-medium',
+      outlined: 'rounded-2xl border border-gray-200 bg-white transition-shadow hover:shadow-medium dark:border-gray-800 dark:bg-gray-900 dark:hover:shadow-none',
     };
 
     return (
@@ -29,7 +29,7 @@ Card.displayName = 'Card';
 
 export const CardHeader = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('px-6 py-4 border-b border-gray-100', className)} {...props} />
+    <div ref={ref} className={cn('border-b border-gray-100 px-6 py-4 dark:border-gray-800', className)} {...props} />
   )
 );
 
@@ -39,7 +39,7 @@ export const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadi
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn('text-display-sm font-semibold text-kaleo-black', className)}
+      className={cn('text-display-sm font-semibold text-cedro-black dark:text-gray-100', className)}
       {...props}
     />
   )
@@ -49,7 +49,7 @@ CardTitle.displayName = 'CardTitle';
 
 export const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
   ({ className, ...props }, ref) => (
-    <p ref={ref} className={cn('mt-1 text-body-sm text-gray-500', className)} {...props} />
+    <p ref={ref} className={cn('mt-1 text-body-sm text-gray-500 dark:text-gray-400', className)} {...props} />
   )
 );
 
@@ -67,7 +67,7 @@ export const CardFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEleme
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('flex items-center px-6 py-4 border-t border-gray-100', className)}
+      className={cn('flex items-center border-t border-gray-100 px-6 py-4 dark:border-gray-800', className)}
       {...props}
     />
   )

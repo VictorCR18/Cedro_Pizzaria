@@ -48,7 +48,7 @@ export function Home() {
     <div className="min-h-screen bg-white">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-kaleo-yellow focus:px-5 focus:py-3 focus:font-semibold focus:text-kaleo-black"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-cedro-yellow focus:px-5 focus:py-3 focus:font-semibold focus:text-cedro-black"
       >
         Pular para o conteúdo
       </a>
@@ -68,10 +68,10 @@ export function Home() {
               transition={{ duration: 0.6 }}
               className="mb-12 grid gap-4 lg:grid-cols-2 lg:items-end"
             >
-              <h2 id="menu-heading" className="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-[-0.035em] text-kaleo-black">
+              <h2 id="menu-heading" className="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-[-0.035em] text-cedro-black">
                 Cardápio
               </h2>
-              <p className="max-w-md text-body-lg text-kaleo-black lg:justify-self-end">
+              <p className="max-w-md text-body-lg text-cedro-black lg:justify-self-end">
                 Pizzas artesanais, sorvetes cremosos e bebidas geladas, todos com ingredientes selecionados.
               </p>
             </motion.div>
@@ -116,7 +116,7 @@ export function Home() {
         </section>
 
         {/* Chamada para pedir */}
-        <section className="section bg-kaleo-black text-white" aria-labelledby="cta-heading">
+        <section className="section bg-cedro-black text-white" aria-labelledby="cta-heading">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -140,7 +140,7 @@ export function Home() {
                   href="https://wa.me/5585999458074"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-lg border-2 border-white text-white hover:bg-white hover:text-kaleo-black"
+                  className="btn btn-lg border-2 border-white text-white hover:bg-white hover:text-cedro-black"
                 >
                   Pedir pelo WhatsApp
                 </a>
@@ -159,10 +159,10 @@ export function Home() {
                 viewport={{ once: true }}
                 className="lg:col-span-2"
               >
-                <h2 id="about-heading" className="font-display font-extrabold text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.03em] text-kaleo-black mb-8">
-                  Sobre a Kaleo
+                <h2 id="about-heading" className="font-display font-extrabold text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.03em] text-cedro-black mb-8">
+                  Sobre a Cedro
                 </h2>
-                <div className="space-y-4 max-w-xl text-body-lg text-kaleo-black">
+                <div className="space-y-4 max-w-xl text-body-lg text-cedro-black">
                   <p>
                     Nasceu da paixão por pizzas artesanais feitas como na Itália:
                     massa fermentada por 24h, molho de tomates San Marzano,
@@ -187,31 +187,31 @@ export function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
               >
-                <h3 className="font-display font-bold text-display-sm text-kaleo-black mb-4">Horários</h3>
-                <dl className="space-y-3 text-body text-kaleo-black">
+                <h3 className="font-display font-bold text-display-sm text-cedro-black mb-4">Horários</h3>
+                <dl className="space-y-3 text-body text-cedro-black">
                   <div className="flex justify-between">
                     <dt>Terça a Quinta</dt>
-                    <dd className="font-medium text-kaleo-black">18h às 23h</dd>
+                    <dd className="font-medium text-cedro-black">18h às 23h</dd>
                   </div>
                   <div className="flex justify-between">
                     <dt>Sexta e Sábado</dt>
-                    <dd className="font-medium text-kaleo-black">18h às 00h</dd>
+                    <dd className="font-medium text-cedro-black">18h às 00h</dd>
                   </div>
                   <div className="flex justify-between">
                     <dt>Domingo</dt>
-                    <dd className="font-medium text-kaleo-black">18h às 22h</dd>
+                    <dd className="font-medium text-cedro-black">18h às 22h</dd>
                   </div>
                   <div className="flex justify-between pt-3">
                     <dt>Segunda</dt>
-                    <dd className="font-medium text-kaleo-red">Fechado</dd>
+                    <dd className="font-medium text-cedro-red">Fechado</dd>
                   </div>
                 </dl>
 
-                <h3 id="contato" className="scroll-mt-24 font-display font-bold text-display-sm text-kaleo-black mt-10 mb-4">Contato</h3>
-                <address className="not-italic text-body text-kaleo-black space-y-3">
+                <h3 id="contato" className="scroll-mt-24 font-display font-bold text-display-sm text-cedro-black mt-10 mb-4">Contato</h3>
+                <address className="not-italic text-body text-cedro-black space-y-3">
                   <p className="flex items-start gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />Rua das Pizzas, 123 - Centro</p>
                   <p className="flex items-center gap-3"><Phone className="h-5 w-5 shrink-0" aria-hidden="true" /><a href="tel:+5585999458074" className="underline underline-offset-4">(85) 99945-8074</a></p>
-                  <p className="flex items-center gap-3"><Mail className="h-5 w-5 shrink-0" aria-hidden="true" /><a href="mailto:contato@kaleopizzaria.com" className="underline underline-offset-4">contato@kaleopizzaria.com</a></p>
+                  <p className="flex items-center gap-3"><Mail className="h-5 w-5 shrink-0" aria-hidden="true" /><a href="mailto:contato@cedropizzaria.com" className="underline underline-offset-4">contato@cedropizzaria.com</a></p>
                 </address>
               </motion.div>
             </div>

@@ -14,6 +14,21 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'Senha é obrigatória'),
 });
 
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Informe sua senha atual'),
+    newPassword: z.string().min(8, 'A nova senha deve ter pelo menos 8 caracteres'),
+    confirmPassword: z.string().min(1, 'Confirme a nova senha'),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: 'As senhas não coincidem',
+    path: ['confirmPassword'],
+  })
+  .refine((data) => data.newPassword !== data.currentPassword, {
+    message: 'A nova senha deve ser diferente da atual',
+    path: ['newPassword'],
+  });
+
 export const productSchema = z.object({
   name: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres').max(100),
   description: z.string().min(10, 'Descrição deve ter pelo menos 10 caracteres').max(500),
@@ -33,5 +48,6 @@ export const categorySchema = z.object({
 
 export type CheckoutFormData = z.infer<typeof checkoutSchema>;
 export type LoginFormData = z.infer<typeof loginSchema>;
+export type ChangePasswordFormData = z.infer<typeof changePasswordSchema>;
 export type ProductFormData = z.infer<typeof productSchema>;
 export type CategoryFormData = z.infer<typeof categorySchema>;

@@ -64,7 +64,7 @@ interface Hero3DProps {
 
 export function Hero3D({ className }: Hero3DProps) {
   return (
-    <section className={cn('bg-kaleo-black text-white', className)} aria-labelledby="hero-heading">
+    <section className={cn('bg-cedro-black text-white', className)} aria-labelledby="hero-heading">
       <div className="container-main grid min-h-[calc(100svh-4rem)] items-center gap-8 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:py-16">
         <div>
           <motion.h1
@@ -85,7 +85,7 @@ export function Hero3D({ className }: Hero3DProps) {
             </a>
             <a
               href="#cardapio"
-              className="btn btn-lg border-2 border-white text-white hover:bg-white hover:text-kaleo-black"
+              className="btn btn-lg border-2 border-white text-white hover:bg-white hover:text-cedro-black"
             >
               Ver cardápio
             </a>

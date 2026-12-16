@@ -36,6 +36,7 @@ exports.productQuerySchema = zod_1.z.object({
         categoryType: zod_1.z.enum(['PIZZA', 'GALETO', 'SORVETE', 'BEBIDA']).optional(),
         isAvailable: zod_1.z.enum(['true', 'false']).transform((value) => value === 'true').optional(),
         search: zod_1.z.string().optional(),
+        sortBy: zod_1.z.enum(['popular']).optional(),
         page: zod_1.z.coerce.number().int().positive().default(1),
         limit: zod_1.z.coerce.number().int().positive().max(50).default(20),
     }),

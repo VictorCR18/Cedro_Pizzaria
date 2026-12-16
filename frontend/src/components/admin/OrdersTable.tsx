@@ -131,18 +131,18 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
         {isLoading ? (
           <div className="p-8">
             <div className="animate-pulse space-y-4">
               {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="h-12 bg-gray-100" />
+                <div key={i} className="h-12 bg-gray-100 dark:bg-gray-800" />
               ))}
             </div>
           </div>
         ) : filteredOrders.length === 0 ? (
           <div className="p-12 text-center">
-            <p className="text-gray-500">Nenhum pedido encontrado</p>
+            <p className="text-gray-500 dark:text-gray-400">Nenhum pedido encontrado</p>
           </div>
         ) : (
           <Table>
@@ -176,23 +176,23 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
                   </TableCell>
                   <TableCell>
                     <div>
-                      <p className="font-medium text-kaleo-black">{order.customerName}</p>
-                      <p className="text-body-sm text-gray-500">{order.customerPhone}</p>
+                      <p className="font-medium text-cedro-black dark:text-gray-100">{order.customerName}</p>
+                      <p className="text-body-sm text-gray-500 dark:text-gray-400">{order.customerPhone}</p>
                     </div>
                   </TableCell>
-                  <TableCell className="text-body-sm text-gray-600">
+                  <TableCell className="text-body-sm text-gray-600 dark:text-gray-300">
                     {order.items.length} item{order.items.length !== 1 ? 's' : ''}
                   </TableCell>
-                  <TableCell className="font-semibold text-kaleo-black">
+                  <TableCell className="font-semibold text-cedro-black dark:text-gray-100">
                     {formatCurrency(order.total)}
                   </TableCell>
                   <TableCell>
                     <StatusBadge status={order.status} />
                   </TableCell>
-                  <TableCell className="text-body-sm text-gray-600">
+                  <TableCell className="text-body-sm text-gray-600 dark:text-gray-300">
                     {formatDate(order.createdAt)}
                   </TableCell>
-                  <TableCell className="text-body-sm text-gray-600 capitalize">
+                  <TableCell className="text-body-sm capitalize text-gray-600 dark:text-gray-300">
                     {order.paymentMethod.replace('_', ' ').toLowerCase()}
                   </TableCell>
                   <TableCell>
@@ -226,11 +226,11 @@ export function OrdersTable({ orders, isLoading, onRefresh, showRefresh = true }
             <DialogTitle>Alterar status do pedido #{editingOrder?.id.slice(0, 8).toUpperCase()}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
-            <p className="text-body text-gray-600">
+            <p className="text-body text-gray-600 dark:text-gray-300">
               Status atual:{' '}
-              <span className="font-semibold text-kaleo-black">{editingOrder?.status}</span>
+              <span className="font-semibold text-cedro-black dark:text-gray-100">{editingOrder?.status}</span>
             </p>
-            <p className="text-body-sm text-gray-500">
+            <p className="text-body-sm text-gray-500 dark:text-gray-400">
               Selecione o novo status:
             </p>
             <div className="grid gap-2 sm:grid-cols-2">

@@ -58,6 +58,14 @@ export interface Order {
   whatsappUrl?: string;
 }
 
+export interface AdminNotification {
+  id: string;
+  type: 'new-order';
+  title: string;
+  description: string;
+  createdAt: string;
+}
+
 export interface PaginatedResponse<T> {
   data: T[];
   pagination: {

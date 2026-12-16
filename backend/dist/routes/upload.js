@@ -36,4 +36,8 @@ router.post('/', auth_1.authRequired, upload.single('file'), async (req, res) =>
         throw error;
     }
 });
+router.delete('/:id', auth_1.authRequired, async (req, res) => {
+    await (0, r2_1.deleteUploadedImage)(req.params.id);
+    res.status(204).send();
+});
 exports.default = router;

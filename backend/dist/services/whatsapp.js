@@ -31,7 +31,7 @@ function formatDate(date) {
 }
 function buildWhatsAppMessage(order) {
     const lines = [];
-    lines.push('🍕 *NOVO PEDIDO - KALEO PIZZARIA*');
+    lines.push('🍕 *NOVO PEDIDO - CEDRO PIZZARIA*');
     lines.push('');
     lines.push(`📋 *Pedido:* #${order.id.slice(0, 8).toUpperCase()}`);
     lines.push(`📅 *Data:* ${formatDate(order.createdAt)}`);
@@ -60,7 +60,7 @@ function buildWhatsAppMessage(order) {
     lines.push(`Total: ${formatCurrency(Number(order.total))}`);
     lines.push('');
     lines.push('---');
-    lines.push('🍕 Kaleo Pizzaria - Delivery');
+    lines.push('🍕 Cedro Pizzaria - Delivery');
     return lines.join('\n');
 }
 function buildWhatsAppUrl(message) {

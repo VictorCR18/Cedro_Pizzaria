@@ -43,7 +43,7 @@ export const useAuth = create<AuthState>()(
       },
     }),
     {
-      name: 'kaleo-auth',
+      name: 'cedro-auth',
       partialize: (state) => ({ token: state.token }),
       onRehydrateStorage: () => (state) => {
         if (state?.token) {

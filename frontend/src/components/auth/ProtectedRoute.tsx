@@ -26,7 +26,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
         className="min-h-screen flex items-center justify-center"
       >
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-kaleo-yellow" />
+          <Loader2 className="h-10 w-10 animate-spin text-cedro-yellow" />
           <p className="text-body text-gray-500">Verificando acesso...</p>
         </div>
       </motion.div>

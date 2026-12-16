@@ -76,11 +76,11 @@ export function CartDrawer() {
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-gray-100 sticky top-0 bg-white z-10">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-kaleo-yellow/10">
-              <ShoppingCart className="h-6 w-6 text-kaleo-yellow" aria-hidden="true" />
+            <div className="p-2 rounded-xl bg-cedro-yellow/10">
+              <ShoppingCart className="h-6 w-6 text-cedro-yellow" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="font-semibold text-body-lg text-kaleo-black">Seu carrinho</h2>
+              <h2 className="font-semibold text-body-lg text-cedro-black">Seu carrinho</h2>
               <p className="text-body-sm text-gray-500">{itemCount} item{itemCount !== 1 ? 's' : ''}</p>
             </div>
           </div>
@@ -88,7 +88,7 @@ export function CartDrawer() {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={closeCart}
-            className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-kaleo-black transition-colors"
+            className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-cedro-black transition-colors"
             aria-label="Fechar carrinho"
           >
             <X className="h-5 w-5" />
@@ -144,15 +144,15 @@ function EmptyCartState() {
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-        className="w-24 h-24 rounded-full bg-kaleo-yellow/10 flex items-center justify-center mb-6"
+        className="w-24 h-24 rounded-full bg-cedro-yellow/10 flex items-center justify-center mb-6"
       >
-        <ShoppingCart className="h-12 w-12 text-kaleo-yellow/50" aria-hidden="true" />
+        <ShoppingCart className="h-12 w-12 text-cedro-yellow/50" aria-hidden="true" />
       </motion.div>
       <motion.h3
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="font-semibold text-body-lg text-kaleo-black mb-2"
+        className="font-semibold text-body-lg text-cedro-black mb-2"
       >
         Carrinho vazio
       </motion.h3>

@@ -21,7 +21,7 @@ export function Header() {
   const isHome = location.pathname === '/';
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 bg-kaleo-black text-white">
+    <header className="fixed left-0 right-0 top-0 z-50 bg-cedro-black text-white">
       <nav className="container-main" aria-label="Navegação principal">
         <div className="flex h-16 items-center justify-between gap-4">
           <Logo />
@@ -29,7 +29,7 @@ export function Header() {
           <ul className="hidden items-center gap-8 md:flex">
             {LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="text-body font-medium text-white transition-colors hover:text-kaleo-yellow">
+                <a href={link.href} className="text-body font-medium text-white transition-colors hover:text-cedro-yellow">
                   {link.label}
                 </a>
               </li>
@@ -53,7 +53,7 @@ export function Header() {
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0, opacity: 0 }}
-                    className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-kaleo-red px-1 text-caption font-bold text-white"
+                    className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-cedro-red px-1 text-caption font-bold text-white"
                   >
                     {itemCount > 99 ? '99+' : itemCount}
                   </motion.span>
@@ -82,7 +82,7 @@ export function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden bg-kaleo-black px-4 pb-4 md:hidden"
+            className="overflow-hidden bg-cedro-black px-4 pb-4 md:hidden"
           >
             {LINKS.map((link) => (
               <li key={link.href}>
@@ -105,7 +105,7 @@ export function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="bg-kaleo-black-light px-4 py-2 md:hidden"
+            className="bg-cedro-black-light px-4 py-2 md:hidden"
           >
             <div className="flex items-center justify-between text-body-sm">
               <span className="font-medium">

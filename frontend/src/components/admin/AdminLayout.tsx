@@ -1,17 +1,35 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AdminSidebar } from './AdminSidebar';
 import { AdminHeader } from './AdminHeader';
 import { cn } from '../../lib/utils';
+import { useTheme } from '../../hooks/useTheme';
 
 export function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isDark = useTheme((state) => state.isDark);
   const location = useLocation();
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const sidebarRef = useRef<HTMLDivElement | null>(null);
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const previousThemeColor = themeColor?.content;
+
+    root.classList.toggle('dark', isDark);
+    root.style.colorScheme = isDark ? 'dark' : 'light';
+    themeColor?.setAttribute('content', isDark ? '#171717' : '#FAFAFA');
+
+    return () => {
+      root.classList.remove('dark');
+      root.style.colorScheme = 'light';
+      themeColor?.setAttribute('content', previousThemeColor ?? '#FAFAFA');
+    };
+  }, [isDark]);
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -37,7 +55,7 @@ export function AdminLayout() {
   }, [sidebarOpen]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100">
       {/* Mobile Overlay */}
       <AnimatePresence>
         {sidebarOpen && (
