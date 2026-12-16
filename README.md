@@ -126,7 +126,7 @@ As variaveis do backend podem ficar na raiz do projeto ou em `backend/.env`. A c
 
 ### Acompanhamento de pedidos
 
-Cada pedido tem uma pagina publica em `/pedido/:id` que atualiza o status automaticamente a cada 10 segundos. O link de acompanhamento tambem vai na mensagem do pedido enviada para a pizzaria no WhatsApp, e o site guarda o ultimo pedido no navegador para exibir o atalho "Acompanhar pedido".
+Cada pedido tem uma pagina publica em `/pedido/:id` que atualiza o status automaticamente a cada 10 segundos. O link de acompanhamento tambem vai na mensagem do pedido enviada para a pizzaria no WhatsApp. O site guarda os ultimos 10 pedidos no navegador (`cedro-orders`) e os lista em `/meus-pedidos`, acessivel pelo atalho "Meus pedidos" no cabecalho.
 
 Defina `FRONTEND_URL` com a URL publica do site, por exemplo `https://cedropizzaria.vercel.app`, para que os links gerados pelo backend apontem para o endereco correto.
 

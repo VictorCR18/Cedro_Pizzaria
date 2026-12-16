@@ -12,6 +12,7 @@ import {
   Clock,
   Loader2,
   MessageCircle,
+  Package,
   RefreshCw,
   XCircle,
 } from 'lucide-react';
@@ -22,7 +23,7 @@ import { Container } from '../components/layout/Container';
 import { Button } from '../components/ui/Button';
 import { StatusBadge } from '../components/admin/StatusBadge';
 import { useOrderTracking } from '../hooks/useOrderTracking';
-import { saveLastOrderId } from '../lib/lastOrder';
+import { saveOrderId } from '../lib/orderHistory';
 import { cn, formatCurrency, formatDate, formatTime } from '../lib/utils';
 import type { OrderStatus } from '../types';
 
@@ -65,14 +66,18 @@ export function OrderTracking() {
   const { id } = useParams<{ id: string }>();
   const prefersReducedMotion = useReducedMotion();
   const { data: order, isLoading, isError, error, refetch, isFetching } = useOrderTracking(id);
+  const loadedOrderId = order?.id;
   const previousStatus = useRef<OrderStatus | null>(null);
   const [liveMessage, setLiveMessage] = useState('');
 
   useEffect(() => {
     previousStatus.current = null;
     setLiveMessage('');
-    if (id) saveLastOrderId(id);
   }, [id]);
+
+  useEffect(() => {
+    if (loadedOrderId) saveOrderId(loadedOrderId);
+  }, [loadedOrderId]);
 
   useEffect(() => {
     if (!order) return;
@@ -150,13 +155,22 @@ export function OrderTracking() {
               animate={{ opacity: 1, y: 0 }}
               className="space-y-6"
             >
-              <Link
-                to="/"
-                className="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-body-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-cedro-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cedro-yellow"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Voltar ao cardápio
-              </Link>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-body-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-cedro-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cedro-yellow"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  Voltar ao cardápio
+                </Link>
+                <Link
+                  to="/meus-pedidos"
+                  className="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-body-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-cedro-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cedro-yellow"
+                >
+                  <Package className="h-4 w-4" aria-hidden="true" />
+                  Meus pedidos
+                </Link>
+              </div>
 
               <section
                 aria-labelledby="order-tracking-heading"

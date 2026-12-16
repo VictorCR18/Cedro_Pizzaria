@@ -13,7 +13,7 @@ import { useCart } from '../../hooks/useCart';
 import { api } from '../../services/api';
 import { toast } from 'sonner';
 import { digitsOnly, formatCurrency, formatPhone, getErrorMessage } from '../../lib/utils';
-import { saveLastOrderId } from '../../lib/lastOrder';
+import { saveOrderId } from '../../lib/orderHistory';
 
 interface CheckoutFormProps {
   onSuccess?: (orderId: string) => void;
@@ -78,7 +78,7 @@ export function CheckoutForm({ onSuccess }: CheckoutFormProps) {
       // Chama API
       const response = await api.createOrder(orderData);
 
-      saveLastOrderId(response.id);
+      saveOrderId(response.id);
 
       // Limpa carrinho
       clearCart();

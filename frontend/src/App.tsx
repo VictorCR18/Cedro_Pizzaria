@@ -4,6 +4,7 @@ import { Toaster } from 'sonner';
 import { Home } from './pages/Home';
 import { Checkout } from './pages/Checkout';
 import { OrderTracking } from './pages/OrderTracking';
+import { MyOrders } from './pages/MyOrders';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { AdminLogin } from './pages/Admin/Login';
@@ -35,6 +36,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/pedido/:id" element={<OrderTracking />} />
+          <Route path="/meus-pedidos" element={<MyOrders />} />
 
           {/* Admin Login (Public) */}
           <Route path="/admin/login" element={<AdminLogin />} />

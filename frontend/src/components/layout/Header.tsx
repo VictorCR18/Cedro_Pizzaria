@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingCart, Menu, X, Package } from 'lucide-react';
 import { useCart } from '../../hooks/useCart';
-import { getLastOrderId } from '../../lib/lastOrder';
+import { getOrderIds, HISTORY_UPDATED_EVENT } from '../../lib/orderHistory';
 import { Button } from '../ui/Button';
 import { Logo } from './Logo';
 
@@ -20,7 +20,13 @@ export function Header() {
   const itemCount = getItemCount();
   const total = getFormattedTotal();
   const isHome = location.pathname === '/';
-  const lastOrderId = getLastOrderId();
+  const [orderCount, setOrderCount] = useState(() => getOrderIds().length);
+
+  useEffect(() => {
+    const updateOrderCount = () => setOrderCount(getOrderIds().length);
+    window.addEventListener(HISTORY_UPDATED_EVENT, updateOrderCount);
+    return () => window.removeEventListener(HISTORY_UPDATED_EVENT, updateOrderCount);
+  }, []);
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 bg-cedro-black text-white">
@@ -36,14 +42,14 @@ export function Header() {
                 </a>
               </li>
             ))}
-            {lastOrderId && (
+            {orderCount > 0 && (
               <li>
                 <Link
-                  to={`/pedido/${lastOrderId}`}
+                  to="/meus-pedidos"
                   className="inline-flex items-center gap-1.5 text-body font-medium text-cedro-yellow transition-colors hover:text-cedro-yellow-hover"
                 >
                   <Package className="h-4 w-4" aria-hidden="true" />
-                  Acompanhar pedido
+                  Meus pedidos
                 </Link>
               </li>
             )}
@@ -108,15 +114,15 @@ export function Header() {
                 </a>
               </li>
             ))}
-            {lastOrderId && (
+            {orderCount > 0 && (
               <li>
                 <Link
-                  to={`/pedido/${lastOrderId}`}
+                  to="/meus-pedidos"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-2 py-3 text-body-lg font-medium text-cedro-yellow"
                 >
                   <Package className="h-5 w-5" aria-hidden="true" />
-                  Acompanhar pedido
+                  Meus pedidos
                 </Link>
               </li>
             )}
